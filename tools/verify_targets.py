@@ -118,6 +118,14 @@ EXCLUDED: dict[str, str] = {
     "check-ch": "needs a CH= chapter selector this smoke test cannot supply",
     "verify-ch": "needs a CH= chapter selector this smoke test cannot supply",
     "hint": "needs CH= and N= selectors this smoke test cannot supply",
+    "reading-pass-prep": "needs CH= chapters, and writes a pass's scratch "
+                         "folder under build/",
+    "reading-pass-check": "reads a pass's records under build/, local "
+                          "state another checkout lacks",
+    "reading-pass-fix": "applies DIR/fixes.json to Chapters/ when a pass "
+                        "is in progress",
+    "reading-pass-commit": "needs MODEL=, and writes commit messages for "
+                           "a pass in progress",
     "pyright": "the raw run prints the baseline disagreements with ty and "
                "exits nonzero by design; pyright-review is the check",
     **{name: "needs a Rust toolchain, which no other task requires"

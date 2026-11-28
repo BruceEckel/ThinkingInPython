@@ -996,10 +996,25 @@ A split re-keys every baselined keep in its sentence (20 overclaims
 entries that day), which the scoped accepts take in after a read. An
 edit can also turn a keep far from it into a survey hit: Solutions
 34's new "The quotient rule produces" made "rule" a term head, and
-`[HEAD]` then listed "The rule" two exercises earlier. The driver
-scripts (`prep.py`, `build_prompts.py`, `check_changes.py`,
-`session_fix.py`, `make_commits.py`) are in
-`build/reading-rest-2026-11-28/`, gitignored and on this machine.
+`[HEAD]` then listed "The rule" two exercises earlier.
+Since that evening the pass's driver is a tracked tool,
+`tools/reading_pass.py`, with four tasks. `tip reading-pass-prep
+CH="02-10" ARGS=--direct` writes each chapter's inputs and its prompt
+into `build/reading-pass` (`DIR=` names another folder), and it skips
+a chapter that has an open `edit-start-NN` tag. `tip
+reading-pass-check` rebuilds each working file from HEAD plus its
+`changesNN.json` and prints the before-and-after pairs;
+`ARGS="--base REV"` checks a pass that is committed, and
+`ARGS=--stats` prints the totals. `tip reading-pass-fix` applies the
+session's repairs from `DIR/fixes.json` and keeps the records true.
+`tip reading-pass-commit MODEL="..."` writes one commit message per
+chapter, and `ARGS=--commit` commits. The notes each prompt carries,
+by part and by chapter, are in `tools/data/reading_pass_notes.toml`.
+An Opus agent built the tool from the five scratch scripts of that
+day's pass (`build/reading-rest-2026-11-28/`, gitignored), and its
+smoke test checked that pass's 41 records against `bafe6a3f`: 136
+changes, every chapter OK. The four tasks are in
+`verify_targets.EXCLUDED`, since each needs a pass in progress.
 `tip italics` (`tools/italics.py`, 2026-10-23) lists italics that break
 the introduce-once rule: `[EMPHASIS]` a span of function words ("*is*",
 "defers *how*"), `[REPEAT]` a term italicized again in the same file,

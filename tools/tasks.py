@@ -815,6 +815,85 @@ def protected(v: Vars) -> None:
     py("tools.protected_lines", *prose_files(v), *v.words("ARGS"))
 
 
+def pass_dir(v: Vars) -> list[str]:
+    """`--dir DIR` for tools/reading_pass.py when DIR= is set; without
+    it the tool uses build/reading-pass."""
+    return ["--dir", v.get("DIR")] if v.get("DIR") else []
+
+
+@task('Prepare a reading-level clarity pass: worklists, protected lines, '
+      'and one agent prompt per chapter (CH="02 03")')
+def reading_pass_prep(v: Vars) -> None:
+    """Prepare a reading-level clarity pass (tools/reading_pass.py prep).
+    For each chapter in CH= (`02`, `2`, or a range `02-10`) it writes
+    the files tools/data/reading_level_brief.md names into DIR, default
+    build/reading-pass: the worklist, the protected lines, the prose
+    check before any edit, the chapter's italic terms, a scratch folder,
+    and the agent's prompt, promptNN.md. It then rewrites summary.json
+    and launch.txt, the short prompt for each agent, over every chapter
+    prepared in DIR. The notes in each prompt come from
+    tools/data/reading_pass_notes.toml, by part and by chapter.
+    ARGS=--direct words the prompts for fixes made with no review page;
+    without it the prompts say the author reads every change on one. A
+    chapter with an open editing pass (an edit-start-NN tag) is skipped
+    unless ARGS=--include-open; ARGS="--jobs 8" prepares eight chapters
+    at once (default 4). It edits nothing under Chapters/ or Solutions/.
+    """
+    py("tools.reading_pass", "prep", *v.words("CH"), *pass_dir(v),
+       *v.words("ARGS"))
+
+
+@task("Check a reading-level pass's records against the files (repair "
+      "with `tip reading-pass-fix`, then `tip reading-pass-commit`)")
+def reading_pass_check(v: Vars) -> None:
+    """Check each chapter's changesNN.json in DIR (tools/reading_pass.py
+    check). For each file of the chapter, every `before` occurs in the
+    base text and every `after` in the working file, the base text with
+    every replacement applied equals the working file, no changed line
+    is protected, and no heading, listing, block quote, or figure line
+    differs. It prints the problems, writes every change to reviewNN.txt
+    for your read, and exits 1 when a chapter has a problem. CH= picks
+    chapters (default: every chapter in DIR/summary.json); DIR= is the
+    scratch folder (default build/reading-pass); ARGS="--base REV" reads
+    the base text at REV instead of HEAD, for a pass that is committed;
+    ARGS=--stats prints the totals of the records; ARGS=--cards writes
+    cards.json for a review page when every check passes.
+    """
+    py("tools.reading_pass", "check", *v.words("CH"), *pass_dir(v),
+       *v.words("ARGS"))
+
+
+@task("Apply the session's repairs in DIR/fixes.json and keep the "
+      "records true", secondary=True)
+def reading_pass_fix(v: Vars) -> None:
+    """Apply each repair in DIR/fixes.json to its file and update the
+    matching changesNN.json entry (tools/reading_pass.py fix). A repair
+    that brings an entry back to its base wording drops the entry, and a
+    repair on text no agent changed adds an entry of its own. A repair
+    whose new text is in the file is skipped, so a rerun applies each
+    one once. It exits 1 when a repair's old text is absent or occurs
+    twice. DIR= is the scratch folder (default build/reading-pass).
+    """
+    py("tools.reading_pass", "fix", *pass_dir(v))
+
+
+@task('Write a commit message per chapter of a reading-level pass '
+      '(MODEL="Claude Opus 5.5")', secondary=True)
+def reading_pass_commit(v: Vars) -> None:
+    """Write DIR/commitNN.txt for each chapter whose record holds changes
+    (tools/reading_pass.py commit): a title with the count, a lead
+    paragraph, one bullet per change from the record's `why`, and the
+    trailer `Co-Authored-By: MODEL <noreply@anthropic.com>`. MODEL= is
+    required. CH= picks chapters (default: every chapter in
+    DIR/summary.json); DIR= is the scratch folder (default
+    build/reading-pass); ARGS="--lead FILE" reads the lead paragraph
+    from FILE; ARGS=--commit stages each chapter's files by name and
+    commits them with its message.
+    """
+    py("tools.reading_pass", "commit", *v.words("CH"), *pass_dir(v),
+       "--model", v.get("MODEL"), *v.words("ARGS"))
+
+
 @task("Report public class names that only their class uses "
       "(report-only; accept with `tip internal-names-accept`)")
 def internal_names(v: Vars) -> None:

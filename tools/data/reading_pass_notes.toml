@@ -1,0 +1,65 @@
+# Notes for the prompts of a reading-level clarity pass (tools/reading_pass.py).
+#
+# One table per part, named as tools/build_site.py's PARTS names it, plus
+# `intro` for chapter 01, which belongs to no part. One table per chapter
+# number, written with two digits, for a chapter that has notes of its own.
+# Each table holds `notes`, a list of sentences; `prep` puts the part's
+# notes first and the chapter's after them, one bullet each, under
+# "## Chapter notes" in the chapter's prompt.
+
+[intro]
+notes = [
+    "This chapter is the author's own voice, in first person, and it has no listings and no Solutions file. Its history, its opinions, and its asides stay as he wrote them. Change a sentence here only when a reader must reread it to get its meaning, and keep his words on both sides of any split.",
+    "A claim about the book's history, another language, or a person cannot be rechecked here. Keep every fact, name, and qualifier, and change the structure alone.",
+]
+
+[Foundations]
+notes = [
+    'Part I addresses a programmer who is new to Python. The first `ty` the chapter keeps reads "the type checker (`ty`)"; keep that form, and write "the type checker" in any sentence of yours.',
+]
+
+[Techniques]
+notes = []
+
+[Patterns]
+notes = [
+    'This is a design-pattern chapter. Every pattern name is capitalized and italic on every mention (*State*, *Proxy*, *Observer*, *Template Method*), in prose and in link text, and a gate fails on a plain one. The lowercase word keeps its ordinary sense ("a proxy object", "the state", "an observer registers"). Keep each as you find it.',
+    "Leave every figure line, caption, and quotation from *GoF Design Patterns* as written.",
+]
+
+[Functional]
+notes = [
+    "A claim about a third-party library (`toolz`, `returns`, `hypothesis`, and the like) is checked against its source under `.venv/Lib/site-packages/` or by a run under `uv run`, never from memory.",
+]
+
+[Effects]
+notes = [
+    "A claim about Stateless is checked against its source under `.venv/Lib/site-packages/stateless/` or by a run under `uv run`, never from memory.",
+    'An Effect signature stays written out in full, and the two channels keep their names: "the Ability channel" and "the error channel", each with its modifier.',
+]
+
+["18"]
+notes = [
+    'This chapter reports measurements. Never touch a number, a unit, a ratio, a threshold, or the qualifier on a measured claim ("about", "on this machine", "at this writing"). Run no benchmark listing to recheck one; the author measured them.',
+]
+
+["19"]
+notes = [
+    "This chapter's listings depend on timing. Never touch a number, a sleep duration, or a threshold, and keep every qualifier on a claim about scheduling or the GIL.",
+    "Its claims about other languages (Go, Java) and about CPython's history were verified against sources. Keep every fact, name, and version number, and change the structure alone.",
+]
+
+["21"]
+notes = [
+    "This chapter is built around figures and a taxonomy table. Leave every figure line, caption, table row, and principle name as written.",
+]
+
+["38"]
+notes = [
+    "This chapter's listings are simulations with measured readings. Never touch a number or the qualifier on a reading.",
+]
+
+["39"]
+notes = [
+    "This chapter is a catalog, and it has no Solutions file. Its entries are terse on purpose: leave a short entry short, and never merge or reorder entries.",
+]

@@ -1,16 +1,19 @@
 # Reading-level clarity pass: the brief for one chapter's agent
 
-The session that runs a pass makes a scratch folder under `build/`, written DIR below,
-and puts three files per chapter in it:
-`worklistNN.txt` from `uv run tip reading-level CH=NN ARGS=--worklist`,
-`protectedNN.txt` from `uv run tip protected CH=NN ARGS="--out DIR/protectedNN.txt"`,
-and `proseNN.before.log` from `uv run tip prose CH=NN`.
-It then starts one `prose-clarity-opus` agent per chapter with a prompt that names this brief,
-DIR, the chapter number, the two files, the chapter's terms, and its notes.
+The session that runs a pass prepares it with `uv run tip reading-pass-prep CH="02 03"` (`tools/reading_pass.py`).
+That task writes each chapter's files into a scratch folder under `build/`, written DIR below
+(`build/reading-pass`, unless `DIR=` names another):
+`worklistNN.txt`, the output of `tip reading-level CH=NN ARGS=--worklist`,
+`protectedNN.txt`, the output of `tip protected CH=NN`,
+`proseNN.before.log`, the output of `tip prose CH=NN`,
+`termsNN.txt`, the chapter's italic terms,
+and `promptNN.md`, the chapter's prompt, with its notes from `tools/data/reading_pass_notes.toml`.
+The session then starts one `prose-clarity-opus` agent per chapter with the short prompt that `DIR/launch.txt` holds for it.
+When the agents finish, `tip reading-pass-check` verifies each record against the files,
+`tip reading-pass-fix` applies the session's repairs,
+and `tip reading-pass-commit` writes one commit message per chapter.
 This brief ran on chapters 44, 45, and 47, on chapters 25 and 33,
 and on the other 41 chapters, all on 2026-11-28.
-On the 41-chapter run each chapter's prompt was a file, `DIR/promptNN.md`,
-and its terms were the chapter's italic spans, listed in `DIR/termsNN.txt`.
 
 You are one of several agents, one per chapter.
 Your prompt gives DIR and your chapter number, written NN below.
@@ -203,7 +206,8 @@ There, keep every fact, name, version number, and qualifier, and change the stru
   A changed file that is not one of your two belongs to someone else, so leave it alone.
 - Never run `tip verify`, `tip gate`, `tip sweep`, an `-accept` task, or an upgrade task.
 - Python and `tip` run through `uv run` from the repo root, `C:\git\ThinkingInPython`.
-- Chapter 46 has an open editing pass by the author. Read it if you need it, and do not edit it.
+- Your prompt names each chapter that has an open editing pass by the author.
+  Read such a chapter if you need it, and do not edit it.
 
 ## Checks, in this order
 
