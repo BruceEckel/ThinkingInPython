@@ -909,8 +909,9 @@ but the type checker then applies `Answer | None` to every `yield` expression.
 The generator must handle a `None` at each `yield` whose value it uses as an `Answer`.
 That `None` exists only in the type,
 because the priming `None` arrives before the generator reaches its first `yield`.
-`interview()` binds each received value to a local annotated `Answer`,
-so under the wider `SendType` the type checker rejects all three assignments as `invalid-assignment`,
+`interview()` binds each received value to a local annotated `Answer`.
+Under the wider `SendType`,
+the type checker rejects all three assignments as `invalid-assignment`,
 and the generator would need a `None` test at each `yield`.
 Priming with `next()` keeps the `SendType` at `Answer`.
 The one call that cannot carry a value comes from the one function that cannot pass one.
@@ -1210,8 +1211,8 @@ print(drive(
 ```
 
 `proxy()` ignores `known`.
-`yield from inner` relays every request `inner` yields up to `drive()` and passes every answer back down,
-and while that happens `proxy()`'s body waits inside the `yield from` expression.
+`yield from inner` relays every request from `inner` up to `drive()` and passes every answer back down.
+While that happens, `proxy()`'s body waits inside the `yield from` expression.
 The body resumes when `inner` finishes,
 with `inner`'s `Result` as the expression's value,
 and by then `drive()` has answered every request.
@@ -1222,8 +1223,8 @@ so the `Result` is the chapter's unproxied one.
 To answer one request and relay the rest,
 a generator must see each request before it goes up.
 That means driving `inner` with `next()` and `send()` in a loop of its own,
-answering from `known` when it can and yielding the request otherwise,
-which is the chapter's `proxy()`.
+answering from `known` when it can and yielding the request otherwise.
+That loop is the chapter's `proxy()`.
 The chapter's relaying `yield` hands one request to the driver and receives one answer;
 a `yield from` would hand over the whole conversation.
 

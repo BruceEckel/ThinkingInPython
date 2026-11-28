@@ -1097,8 +1097,9 @@ All three generators end in `GEN_CLOSED`.
 A generator yields a request and waits while the driver carries out the request.
 When the attempt succeeds, the driver calls `send()` with the answer.
 When the attempt fails, say the file the generator asks for is missing,
-the driver calls `throw()` with the exception the attempt raises,
-so the generator learns which failure occurred and chooses what to do about it.
+the driver calls `throw()` with the exception the attempt raises.
+From that exception,
+the generator learns which failure occurred and chooses what to do about it.
 The generator either handles the exception and yields again,
 or lets it propagate.
 An exception that propagates out of a generator ends that generator.
