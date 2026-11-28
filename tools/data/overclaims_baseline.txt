@@ -208,7 +208,7 @@ Chapters/17_Techniques--Metaprogramming.md	[BOUND] Python reports it as a single
 Chapters/17_Techniques--Metaprogramming.md	[BOUND] The CODE helper wraps the message across three lines to fit the page
 Chapters/17_Techniques--Metaprogramming.md	[BOUND] The CODE module adds two functions for a CODE class, both new in Python 3.13
 Chapters/17_Techniques--Metaprogramming.md	[BOUND] The calls at CODE and CODE display the same class two ways
-Chapters/17_Techniques--Metaprogramming.md	[BOUND] The checker learns about a class from two sources alone
+Chapters/17_Techniques--Metaprogramming.md	[BOUND] The checker neither imports nor executes your code, so it learns about a class from two sources alone
 Chapters/17_Techniques--Metaprogramming.md	[BOUND] The one hook missing from its trace is CODE, which runs later still, each time someone calls the finished class
 Chapters/17_Techniques--Metaprogramming.md	[BOUND] Three ways suppress the type checker's reports, from narrowest to broadest
 Chapters/18_Techniques--Performance.md	[BOUND] 3.11 alone measured 1.25x faster than 3.10 across the CODE suite, with gains from 10% to 60% depending on the workload

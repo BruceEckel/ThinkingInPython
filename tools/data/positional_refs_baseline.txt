@@ -49,7 +49,6 @@ Chapters/17_Techniques--Metaprogramming.md	The last call	The last call drops tha
 Chapters/17_Techniques--Metaprogramming.md	The next lookup	The next lookup of that name finds the stored class, so `__missing__()` builds each class once.
 Chapters/17_Techniques--Metaprogramming.md	the first call	`__new__()` and `__init__()` run once per class, on the first call.
 Chapters/17_Techniques--Metaprogramming.md	the first lookup	On the first lookup of an event type, `EventMakers` builds the class and registers it under its name, so `LightOn` gets one `Creating` line though `SCHEDULE` names it twice.
-Chapters/17_Techniques--Metaprogramming.md	the lines that	The type checker never runs the metaclass, so it reports the lines that use those changes as errors.
 Chapters/18_Techniques--Performance.md	The first call	The first call stops to compile.
 Chapters/18_Techniques--Performance.md	each pass	`timeit` compiles the string into the body of its timing loop, so each pass runs the snippet inline.
 Chapters/18_Techniques--Performance.md	second pass	Fitting the whole data set in memory gives you more than a second pass.
