@@ -240,8 +240,8 @@ If you leave out the `case _` arm of `happy()`,
 `ty` reports an `invalid-implicit-return`,
 because the function can fall off its end and return `None`.
 The demo still prints the same lines,
-since every input that reaches `HAPPY` has a `case` there,
-but if a second `CALM` in a row reaches `HAPPY`, `happy()` returns `None`,
+since every input that reaches `HAPPY` has a `case` there.
+But if a second `CALM` in a row reaches `HAPPY`, `happy()` returns `None`,
 and `step()`'s call to `run()` raises an `AttributeError`.
 Each function in the solution ends with a `case _` that returns its own member,
 so an input a mood ignores keeps the machine where it is.
@@ -422,8 +422,8 @@ not a `KeyError`.
 If `next_state()` indexes the table with `transitions[word]`, the first word,
 `push` while locked, raises `KeyError: 'push'`.
 A turnstile stays in its state on a word missing from that state's table,
-so each table carries a `"*"` entry that names its own state,
-and the lookup falls back on it through `.get()`.
+so each table carries a `"*"` entry that names its own state.
+The lookup falls back on that entry through `.get()`.
 
 ```python
 # exercise_3.py
@@ -473,8 +473,8 @@ and `Turnstile[name]` turns a name into the member,
 so the enum replaces the `dict` of name to state object a controller would otherwise keep.
 
 **Wrap the function in a tuple.**
-A function has a `__get__()`, which makes it a descriptor,
-and `Enum` leaves a name whose value is a descriptor as a method rather than a member,
+A function has a `__get__()`, which makes it a descriptor.
+`Enum` leaves a name whose value is a descriptor as a method rather than a member,
 so each value is a one-element tuple holding the function.
 `Enum` unpacks the tuple into the row's constructor,
 as it unpacks the tuples in `trap_states.py`.
@@ -667,9 +667,8 @@ or two `ESCAPES` in a row.
 
 If you pick from every `Mouse` member and ignore `previous`,
 the seeded run prints `RUNS_AWAY TRAPPED APPEARS ENTERS` and `APPEARS ESCAPES ESCAPES ESCAPES`.
-The mouse runs away before it appears and escapes three times in a row,
-and the type checker passes the variant,
-since each move is a valid `Mouse` member.
+The mouse runs away before it appears and escapes three times in a row.
+The type checker passes the variant, since each move is a valid `Mouse` member.
 The solution looks up the legal successors of `previous` in `NEXT_ACTIONS`,
 so each pick depends on the move before it.
 
@@ -730,8 +729,8 @@ so every sequence this generator produces is legal by construction.
 The machine's state is `previous`,
 a local variable in the generator's suspended [execution frame](../../Chapters/05_Foundations--Functions.md#names-inside-a-function).
 `yield` leaves the execution frame alive between one move and the next,
-so the variable survives with it,
-and the loop over `range(count)` is the engine: each pass reads the state,
+so the variable survives with it.
+The loop over `range(count)` is the engine: each pass reads the state,
 picks a successor, and stores the pick back.
 `trap_states.py` keeps its state outside any execution frame.
 The current state is a `TrapState` member held in the `StateMachine`'s `current_state` field,
@@ -1206,8 +1205,8 @@ Moving that group's unconditional rule to the top sends every reading to that ru
 If you put the unconditional rule to `HVACState.IDLE` first under `(IDLE, TemperatureReading)`,
 every reading prints `IDLE`, from `15 IDLE` to `19 IDLE`.
 `handle()` takes the first rule whose condition passes,
-and a rule with no condition always passes,
-so the machine stops there and does not reach the `too_cold()` and `too_hot()` rules below it.
+and a rule with no condition always passes.
+The machine therefore stops at the unconditional rule and does not reach the `too_cold()` and `too_hot()` rules below it.
 The solution lists the conditional rules first and keeps the unconditional rule last,
 as the fallback.
 
@@ -1273,8 +1272,8 @@ for degrees in [15, 17, 21, 30, 20, 19]:
 
 **Decide among three outcomes.**
 The `(IDLE, TemperatureReading)` key holds three rules,
-so a single reading leads to heating, cooling, or staying idle,
-and the two conditions decide which, as the exercise requires.
+so a single reading leads to heating, cooling, or staying idle.
+The two conditions decide which, as the exercise requires.
 The run sends three readings from idle, `15`, `30`, and `19`,
 and they lead to heating, cooling, and idle.
 

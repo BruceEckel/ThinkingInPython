@@ -48,8 +48,8 @@ because a bare `input` shadows the builtin `input()`.
 The state plus input decides the next state.
 
 `State` is generic in `I`, the type of input the machine reads,
-so one engine serves machines with different input types,
-and each machine's transition functions declare the input type they accept.
+so one engine serves machines with different input types.
+Each machine's transition functions declare the input type they accept.
 
 This is a *Moore machine*, where what a state does depends on the state alone.
 `run()` calls `self.action()` with no arguments.
