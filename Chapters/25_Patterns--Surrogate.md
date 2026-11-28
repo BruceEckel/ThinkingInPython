@@ -582,15 +582,15 @@ Guarded(Document(), admin=True).erase()
 ```
 
 The protection is a convention, like the underscore on `_doc`.
-Normal lookup finds `guest._doc`, so Python skips `__getattr__()` and its check,
-and `guest._doc.erase()` reaches the document.
+Normal lookup finds `guest._doc`, so Python skips `__getattr__()` and its check.
+`guest._doc.erase()` therefore reaches the document.
 A protection proxy guards against mistakes,
 not against a caller who reads `_doc`.
 
 `hasattr()` catches `AttributeError` and lets every other exception propagate.
 `guest.__getattr__()` raises `PermissionError`,
-so `hasattr(guest, "erase")` raises `PermissionError` too,
-where a missing name on an ordinary object returns `False`.
+so `hasattr(guest, "erase")` raises `PermissionError` too.
+On an ordinary object, `hasattr()` returns `False` for a missing name.
 A surrogate fails `isinstance()` for a [different reason](#a-surrogate-is-not-its-implementation).
 
 ### Smart Reference
@@ -851,8 +851,8 @@ with *State* adding a method to change the implementation.
 *GoF Design Patterns* gives *Proxy* a shared base,
 written in `proxy_interface.py` as the `Service` ABC.
 When other people write the implementations,
-that base states which methods an implementation must supply,
-and Python refuses to construct one that lacks any of them.
+that base states which methods an implementation must supply.
+Python refuses to construct an implementation that lacks any of them.
 When you write both sides,
 the single generic surrogate in `state_surrogate.py` forwards to any implementation with one `__getattr__()` and no base class.
 
