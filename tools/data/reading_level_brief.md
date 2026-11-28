@@ -7,7 +7,10 @@ and puts three files per chapter in it:
 and `proseNN.before.log` from `uv run tip prose CH=NN`.
 It then starts one `prose-clarity-opus` agent per chapter with a prompt that names this brief,
 DIR, the chapter number, the two files, the chapter's terms, and its notes.
-This brief ran on chapters 44, 45, and 47 and on chapters 25 and 33, all on 2026-11-28.
+This brief ran on chapters 44, 45, and 47, on chapters 25 and 33,
+and on the other 41 chapters, all on 2026-11-28.
+On the 41-chapter run each chapter's prompt was a file, `DIR/promptNN.md`,
+and its terms were the chapter's italic spans, listed in `DIR/termsNN.txt`.
 
 You are one of several agents, one per chapter.
 Your prompt gives DIR and your chapter number, written NN below.
@@ -27,8 +30,9 @@ The survey picks the places, and you judge each sentence.
 The goal is prose a reader takes in at one reading.
 A lower grade is a side effect, never the goal.
 
-The author sees every changed sentence on a review page before anything is committed,
-so each change needs a reason you can state to him in one sentence.
+The author sees every changed sentence on a review page before anything is committed.
+When he asks for the fixes to be made directly, the session reads each one in his place.
+Either way, each change needs a reason you can state in one sentence.
 
 ## Read first
 
@@ -116,6 +120,29 @@ Check every sentence you write against them.
    "instead of throwing it back into the Effect it wraps".
    One target per pronoun per clause, and the noun for the other.
 4. A swapped connective or verb that broke a parallel with a sentence nearby.
+
+## Four more, from the pass on the other 41 chapters
+
+That pass changed 136 passages, and the session reworded four of them and put one back.
+
+5. A split that strands a pointer in the sentence after it.
+   Solutions 32 had "... fits there, while this grid needs exercise 9's callable cells."
+   The split gave the grid its own sentence, "In this grid, that weapon needs ...",
+   and the "there" of the next sentence then followed "this grid".
+   After every split, reread the sentence after the seam:
+   a "there", an "it", or an "also" that reached past a subordinate clause now meets a full sentence.
+6. A verb the noun cannot perform: "a class that lacks `draw()` still registers and constructs".
+   A class registers, and code constructs an instance of it.
+7. A rewrite heavier than the sentence it replaces.
+   Chapter 36's "so a one-element change copies as much as a rewrite of every element"
+   came back as a comparison of two snapshots, each with a participle.
+   The original read at one pass, so it stayed.
+   When a repair adds a clause to both sides of a comparison, keep the author's sentence.
+8. A gapped clause: "Another module does that at import time, and a test at runtime."
+   The second clause takes its verb: "and a test does it at runtime".
+
+A sentence of yours that names an exercise by number ("exercise 8") fails the `exercise-refs` check
+until the session reads it against that exercise's title. Report it under "re-keyed".
 
 ## Style rules that bind your sentences
 

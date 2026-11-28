@@ -4408,8 +4408,9 @@ the sleeps run one after another ...". Three clauses with one
 subject. A sentence the next one points at ("in that sentence"). A
 colon that introduces a list.
 
-**Sightings.** 10, five chapters. Promoted by Bruce 2026-11-28 (his
-"do the first two suggestions"); was C114. All eight are from the
+**Sightings.** 10 quoted from five chapters, and 96 more in the
+41-chapter pass listed last. Promoted by Bruce 2026-11-28 (his
+"do the first two suggestions"); was C114. The first eight are from the
 reading-level pass of 2026-11-28 (three Opus agents and the
 session), each approved by Bruce on the Reading-Level Rewrites page:
 - `44_Effects--Effect_Management`: "That makes a suspended generator
@@ -4461,6 +4462,50 @@ session), each approved by Bruce on the Reading-Level Rewrites page:
   Neither sentence reached 30 words. Both sat in a section above
   grade 8, so the length in the test says where to look and is not a
   condition.
+- Reading-level pass 2026-11-28 on the other 41 chapters (Bruce: "Go
+  ahead and make the fixes directly, do not ask me about them"; one
+  Opus agent per chapter, and the session read every change in its
+  context). 136 passages changed in 38 chapters, 96 of them a chain
+  or a split of this shape, 17 a pointer with two candidates (R12).
+  `03_Foundations--Containers`: "Each `remove()` shifts the following
+  elements one place to the left, and the loop then advances its
+  index, so it steps over the element that moved into the vacated
+  slot." -> "... one place to the left. The loop then advances its
+  index, so ...". `19_Techniques--Concurrency`: "A blocking call
+  freezes an event loop, while a thread pool gives each blocking call
+  its own thread, so the calls wait side by side." -> "A blocking
+  call freezes an event loop. A thread pool gives ...".
+  Solutions `38_Patterns--Simulation`: "..., so `next()` raises a
+  `StopIteration` inside the coroutine, and Python turns it into a
+  `RuntimeError` ..." -> "... inside the coroutine. Python turns that
+  `StopIteration` into a `RuntimeError` ...".
+- In that pass a "so" that skipped a step got the step, which is a
+  second repair for this shape. `23_Patterns--Singleton`: "... the
+  attribute the inner object holds under each name, so `Any` is the
+  one annotation that fits every name ..." -> "... under each name,
+  so the return type differs from one name to the next. `Any` is the
+  one annotation ...". `08_Foundations--Static_Types`: "An
+  `__init__()` must return `None`, so every `__init__()` in this
+  chapter's listings carries that annotation."
+- Three chains in that pass hid a wrong claim, and the split exposed
+  it. Chapter 15's "so a borrower facing an empty pool gets a
+  `queue.Empty` exception" followed three refinements and belongs to
+  the third, the timeout. Chapter 14's trailing participle said
+  `count_calls` prints around the call, which `trace` does. Chapter
+  30's "the list of responders that every subclass shares" read as
+  one shared list, and `broadcasting.py` keeps a list per instance.
+
+**After the split.** Reread the sentence after the seam. A pointer
+there ("there", "it", "also") that reached past a subordinate clause
+now meets a full sentence. Solutions 32, in the 41-chapter pass:
+"... so a weapon whose result depends on its state fits there, while
+this grid needs exercise 9's callable cells." became two sentences,
+the second "In this grid, that weapon needs ...", and the next
+sentence's "can also override one combination there" then followed
+"this grid". It is now "In exercise 8's version, a subclass of one
+weapon can also override one combination and inherit the rest." My
+observation, from repairing an agent's split: the first split was
+right, and the fault was one sentence later.
 
 **Home.** `straighten` (Accrued patterns, "The overloaded sentence") |
 `super-prose` pass 3 | `tip reading-level`, which lists the long

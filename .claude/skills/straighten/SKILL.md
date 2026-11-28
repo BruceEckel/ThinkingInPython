@@ -525,4 +525,18 @@ before/after pair, and it becomes part of every future pass.
   The grade picks the place and does not judge the sentence. Five of
   that pass's 21 repairs changed no sentence boundary: they put a
   noun where a pronoun had two candidates (R12).
+  The pass over the other 41 chapters that day changed 136 passages,
+  96 at this shape and 17 at a pointer.
+  Where the "so" skips a step, write the step before you split:
+  "..., so the return type differs from one name to the next. `Any`
+  is the one annotation that fits every name".
+  After a split, reread the sentence after the seam: a "there", an
+  "it", or an "also" that reached past a subordinate clause now meets
+  a full sentence. In Solutions 32 a split made "In this grid, ..."
+  a sentence, and the next sentence's "there" then pointed at the
+  grid; it now names exercise 8's version.
+  A repair that adds a clause to both sides of a comparison is
+  heavier than the sentence it replaces, so that sentence stays
+  (chapter 36's "a one-element change copies as much as a rewrite of
+  every element").
   R72 in `bruce_edit_db.md`.

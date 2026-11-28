@@ -689,7 +689,10 @@ scope's line range:
   place and the pass's test decides: the 2026-11-28 pass over
   chapters 44, 45, and 47 read 41 long sentences and 12 sections and
   changed 21 passages, eight at a claim with two more clauses and
-  five at a pronoun with two candidates)
+  five at a pronoun with two candidates; the pass over the other 41
+  chapters that day changed 136, 96 at a chain or a split and 17 at
+  a pointer, and after each split the sentence after the seam gets a
+  reread for a pointer the split stranded)
 - `tip positional CH=NN ARGS=--survey` (for `ambiguity`: `count+unit`,
   the survey hits on `call` and `time`, `construct xN`, `ordinal+span`;
   for `alternative`: `survey alternative`, a sentence in a walkthrough

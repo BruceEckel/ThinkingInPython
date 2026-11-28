@@ -975,6 +975,31 @@ Bruce approved card by card, and `tools/data/reading_level_brief.md`
 is the brief each chapter's agent reads. The pass on chapters 25 and
 33 that day, the two that graded highest, changed six passages, which
 Bruce asked to have committed without a review page.
+The pass then ran on the other 41 chapters (Bruce: "make the fixes
+directly, do not ask me about them"), one `prose-clarity-opus` agent
+per chapter, 20 at a time with each slot refilled as a report
+arrived. It changed 136 passages in 38 chapters, 96 in chapters and
+40 in Solutions files, and left chapters 05, 24, and 39 as they were.
+96 repairs were a chain or a split (R72), 17 a pointer with two
+candidates, and three chains hid a wrong claim that the split exposed
+(chapter 14's `count_calls`, chapter 15's `queue.Empty`, chapter 30's
+list of responders). Sections above grade 8 went from 153 to 137,
+and the long sentences on those worklists from 266 to 192; the book
+still reads 8.3. Each agent wrote its changes to a record, and
+`check_changes.py` rebuilt the working file from HEAD plus the
+record, so the session read 136 before-and-after pairs in place of 54
+diffs. It reworded four of them and put one back, for the faults the
+brief now lists as 5 to 8. The first is new: a split that promotes a
+subordinate clause strands a pointer in the sentence after it, so
+that sentence gets a reread. Two things to expect after such a pass.
+A split re-keys every baselined keep in its sentence (20 overclaims
+entries that day), which the scoped accepts take in after a read. An
+edit can also turn a keep far from it into a survey hit: Solutions
+34's new "The quotient rule produces" made "rule" a term head, and
+`[HEAD]` then listed "The rule" two exercises earlier. The driver
+scripts (`prep.py`, `build_prompts.py`, `check_changes.py`,
+`session_fix.py`, `make_commits.py`) are in
+`build/reading-rest-2026-11-28/`, gitignored and on this machine.
 `tip italics` (`tools/italics.py`, 2026-10-23) lists italics that break
 the introduce-once rule: `[EMPHASIS]` a span of function words ("*is*",
 "defers *how*"), `[REPEAT]` a term italicized again in the same file,
