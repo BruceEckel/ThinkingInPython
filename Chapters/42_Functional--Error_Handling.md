@@ -447,8 +447,8 @@ as `map()` does to the answer inside an `Ok`.
 A second mistake: mixing error types.
 `Result[A, E]` specifies one error type for the whole chain.
 If one step's `Err` carries a type different from an earlier step's `Err`,
-the chain returns a union of both types,
-and that union is wider than the annotation you wrote.
+the chain returns a union of both types.
+That union is wider than the annotation you wrote.
 Keep a chain's error type the same at every step,
 or annotate the chain with the union each step can produce.
 
@@ -526,8 +526,8 @@ because each step's function receives one argument, the previous answer.
 Short-circuiting is right for a dependent chain,
 where each step needs the previous step's answer,
 as in `composing_with_bind.py` above.
-In `combining.py`, the three steps take their inputs from `i` and `j` rather than from an earlier step's answer,
-so stopping at the first `Err` discards the errors the later steps would have found.
+In `combining.py`, the three steps take their inputs from `i` and `j` rather than from an earlier step's answer.
+Stopping at the first `Err` therefore discards the errors the later steps would have found.
 For `(1, 2)`, `func_b(2)` and `func_c(3)` would fail too.
 The result reports `func_a(1)` alone (see exercise 3).
 The exception in `exceptions_lose_data.py` does the same.
@@ -620,8 +620,8 @@ which is all an `except Exception` clause says.
 `@safe` catches `Exception` because it writes one `try`/`except` for every function it wraps,
 and the base class is the narrowest type that covers every ordinary exception those functions raise.
 A `try`/`except` written for one function can be narrower.
-`func_c()` in `steps.py` catches `ZeroDivisionError` alone,
-and a `parse()` that catches `ValueError` the same way can return `Result[int, ValueError]`.
+`func_c()` in `steps.py` catches `ZeroDivisionError` alone.
+A `parse()` that catches `ValueError` the same way can return `Result[int, ValueError]`.
 Write the wrapper yourself when the caller needs to know which exception type the `Err` holds,
 and use `@safe` when `Exception` tells the caller enough.
 
@@ -723,9 +723,9 @@ the locals that explain it are out of reach.
 
 Most code catches the exception and raises a new one with a better message.
 The new exception replaces the original type.
-A caller who wants the original must read it from the new exception's `__cause__`,
-which `raise New(...) from e` sets, or from `__context__`,
-which Python sets when a handler raises an exception without `from`.
+A caller who wants the original must read it from the new exception's `__cause__` or `__context__`.
+`raise New(...) from e` sets `__cause__`,
+and Python sets `__context__` when a handler raises an exception without `from`.
 `BaseException.add_note()`, new in Python 3.11,
 adds context to the original exception instead of replacing it.
 It attaches a line that the traceback prints after the original message:
@@ -842,9 +842,9 @@ so read `__notes__` with `getattr(error, "__notes__", [])`.
 A library can supply `Result` for you.
 The [returns](https://github.com/dry-python/returns)
 library provides a `Result` type whose two cases are `Success` and `Failure`,
-a `@safe` decorator like the one in `safe.py`, and do-notation,
-which combines multiple results in one flat expression instead of nested binds.
-Its `@safe` takes an `exceptions` argument specifying the types to catch,
+a `@safe` decorator like the one in `safe.py`, and do-notation.
+Do-notation combines multiple results in one flat expression instead of nested binds.
+The library's `@safe` takes an `exceptions` argument specifying the types to catch,
 the production form that exercise 4 builds.
 
 ## Which Failures Get a Result
