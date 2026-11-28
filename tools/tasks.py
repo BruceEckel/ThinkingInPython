@@ -1954,6 +1954,21 @@ def links(v: Vars) -> None:
     py("tools.check_links")
 
 
+@task("Check the book's links to the effect-checker repo against the "
+      "local clone (report-only, in no gate)")
+def effect_links(v: Vars) -> None:
+    """Check each https://github.com/BruceEckel/effect-checker URL in
+    Chapters/ and Solutions/ against the local clone of that repo
+    (tools/external_repo_links.py), with no network access: a `/blob/main/`
+    path must be a file in the clone, and a `#anchor` on a Markdown file
+    must be the GitHub slug of one of its headings. The clone is the
+    sibling directory `effect-checker` beside this repo; ARGS="--clone
+    PATH" names another. Without a clone it prints one line and exits 0.
+    It exits 1 on a broken link and is not part of `verify`/`gate`/`ci`.
+    """
+    py("tools.external_repo_links", *v.words("ARGS"))
+
+
 @task("List TODO(tag): ... markers left in the book (advisory)")
 def todos(v: Vars) -> None:
     """Advisory only, like `links` above: lists `TODO(tag): ...` HTML-comment

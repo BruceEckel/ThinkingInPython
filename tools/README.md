@@ -2853,6 +2853,28 @@ The tag groups related markers that share one underlying blocker, and
 doubles as a plain `grep -rn "TODO(free-threaded-default)" Chapters/` when you care
 about only one of them. It always exits 0, being informational.
 
+## external_repo_links.py
+
+Two former appendices live in the effect-checker repo, and chapters
+link to it by full GitHub URL. `check_links.py` asks the network whether
+a page answers, and GitHub answers a missing anchor with the page, so a
+file or heading renamed there breaks the book's link silently.
+`tip effect-links` checks each `https://github.com/BruceEckel/effect-checker`
+URL in `Chapters/` and `Solutions/` against the local clone instead,
+with no network access. A `/blob/main/` path must be a file in the
+clone, and a `#anchor` on a Markdown file must be the GitHub slug of one
+of its headings (`github_slug()` has the rule; a `# name.py` line inside
+a fenced listing is not a heading). Another URL shape prints as an
+unchecked form and passes. The clone is the sibling directory
+`effect-checker`, and `--clone PATH` names another; without a clone the
+check prints one line and exits 0. It exits 1 on a broken link and runs
+in no gate.
+
+```
+tip effect-links                            # against ../effect-checker
+tip effect-links ARGS="--clone some/path"   # against another clone
+```
+
 ## Review pages and author reports
 
 Five tools put work in front of the author and gate nothing. Two print a

@@ -75,9 +75,15 @@ Bruce moved them into an open-source project of their own,
 CC BY-NC-ND license would have kept readers from reusing the checker.
 The book has no appendix now. Chapters 01, 44, and 47 link the
 project and its two essays, `docs/effect_tracking.md` and
-`docs/effect_checker.md`, by full GitHub URL, and no gate follows an
-external link: after a rename or a moved heading over there, grep
-`Chapters/` for `effect-checker` and fix the URLs. That repo's `.py`
+`docs/effect_checker.md`, by full GitHub URL, and so does the root
+`README.md`. No gate follows an external link. `tip effect-links`
+(`tools/external_repo_links.py`, 2026-11-28, report-only and in no
+gate) checks each of those URLs in `Chapters/` and `Solutions/`
+against the local clone with no network access: a `/blob/main/` path
+must be a file there, and a `#anchor` must be the GitHub slug of a
+heading in that file. Run it after a file or a heading is renamed
+over there. It exits 1 on a broken link, and on a machine without the
+clone it prints one line and exits 0. That repo's `.py`
 files are its source of truth (the reverse of this one), it carries
 its own copies of `utils/record.py` and `utils/result.py`, and its
 `CLAUDE.md` holds the self-check rule that used to be a trap here. An
