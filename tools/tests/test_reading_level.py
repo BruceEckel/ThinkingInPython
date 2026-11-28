@@ -1,6 +1,7 @@
 """Tests for tools/reading_level.py, on in-memory documents and tmp files."""
 
 import math
+from collections.abc import Sequence
 from pathlib import Path
 import pytest
 from tools import reading_level
@@ -483,3 +484,148 @@ def test_scores_use_the_documented_formulas() -> None:
         0.39 * 3 + 11.8 * 1 - 15.59)
     assert smog(c) == pytest.approx(3.1291)
     assert math.isfinite(coleman_liau(c))
+
+
+# The worklist.
+
+PAD = "Go on now. " * 40
+
+
+def sentence(count: int, word: str) -> str:
+    return " ".join([word.capitalize(), *[word] * (count - 1)]) + "."
+
+
+def chapter_text() -> str:
+    return "\n".join([
+        "## Hard", "", sentence(40, "extraordinarily"), "",
+        "## Easy", "", PAD, "", sentence(31, "alpha"), "",
+        sentence(29, "beta"), "", sentence(31, "epsilon"), "",
+        "## Exercises", "", PAD, "", sentence(31, "gamma"), "",
+        "## Ladder", "", PAD, "",
+        "<details>", "<summary>Where to look</summary>", "",
+        "Hint: " + sentence(31, "delta"), "", "</details>", "",
+        "<details>", "<summary>Done when</summary>", "",
+        "Done when: " + sentence(31, "zeta"), "", "</details>", "",
+    ])
+
+
+def worklist_lines(
+    capsys: pytest.CaptureFixture[str], tmp_path: Path, *options: str,
+    protect: reading_level.Protector | None = None,
+    name: str = "44_Test.md", text: str | None = None,
+) -> list[str]:
+    path = write(tmp_path, name, chapter_text() if text is None else text)
+    kept = protect if protect is not None else (lambda paths: {})
+    assert main([path, "--worklist", *options], protect=kept) == 0
+    return output(capsys)
+
+
+def entries(lines: list[str]) -> list[str]:
+    return [ln for ln in lines if " words) [" in ln]
+
+
+def test_worklist_lists_hard_sections_with_their_grade(
+        tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    lines = worklist_lines(capsys, tmp_path)
+    assert lines[0] == "Worklist for chapter 44"
+    assert lines[2] == "== Sections above grade 8 (read every sentence in them)"
+    marked = [ln for ln in lines if "  (grade " in ln]
+    assert [ln.split(": ", 1)[1].split("  (")[0] for ln in marked] == ["Hard"]
+
+
+def test_worklist_lists_a_long_sentence_outside_the_sections(
+        tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    lines = worklist_lines(capsys, tmp_path, "--no-protected")
+    assert any(ln.startswith("== Long sentences outside those sections "
+                             "(30 words or more): 2") for ln in lines)
+    found = entries(lines)
+    assert any("(31 words) [Easy]" in ln and "Alpha" in lines[i + 1]
+               for i, ln in enumerate(lines) if ln in found)
+    assert not any("Beta" in ln for ln in lines)
+
+
+def test_worklist_counts_a_long_sentence_inside_a_section(
+        tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    lines = worklist_lines(capsys, tmp_path)
+    assert not any("Extraordinarily" in ln for ln in lines)
+    assert lines[-1] == ("(1 more long sentences sit inside the sections "
+                         "above.)")
+
+
+def test_worklist_sets_aside_three_reasons(
+        tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    lines = worklist_lines(capsys, tmp_path, "--no-protected")
+    reasons = [ln.strip() for ln in lines if "left as written" in ln
+               and ln.startswith("    ->")]
+    assert reasons == [
+        "-> left as written: exercise statement",
+        "-> left as written: hint",
+        "-> left as written: done-when criterion",
+    ]
+    assert "== Long sentences left as written: 3" in lines
+
+
+def test_worklist_sets_aside_protected_lines(
+        tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    text = chapter_text()
+    at = next(i for i, ln in enumerate(text.splitlines(), 1)
+              if ln.startswith("Epsilon"))
+    seen: list[list[str]] = []
+
+    def protect(paths: Sequence[str]) -> dict[tuple[str, int], str]:
+        seen.append(list(paths))
+        return {(paths[0], at): "hand abcd1234"}
+
+    lines = worklist_lines(capsys, tmp_path, protect=protect)
+    assert len(seen) == 1 and seen[0][0].endswith("/44_Test.md")
+    assert "== Long sentences left as written: 4" in lines
+    assert any(ln.strip() == "-> left as written: protected" for ln in lines)
+    assert any(ln.startswith("    Epsilon") for ln in lines)
+    skipped = worklist_lines(capsys, tmp_path, "--no-protected",
+                             protect=protect)
+    assert "== Long sentences left as written: 3" in skipped
+    assert len(seen) == 1
+
+
+def test_worklist_long_option_moves_the_threshold(
+        tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    lines = worklist_lines(capsys, tmp_path, "--long", "29")
+    assert any("(29 words) [Easy]" in ln for ln in lines)
+    lines = worklist_lines(capsys, tmp_path, "--long", "50")
+    assert entries(lines) == []
+    assert lines[-1].startswith("(0 more long sentences")
+
+
+def test_worklist_target_option_moves_the_sections(
+        tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    lines = worklist_lines(capsys, tmp_path, "--target", "100")
+    assert not any("  (grade " in ln for ln in lines)
+    assert "== Sections above grade 100 (read every sentence in them)" in lines
+    assert any("Extraordinarily" in ln for ln in lines)
+
+
+def test_worklist_counts_code_spans_as_it_by_default(
+        tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    text = "## Names\n\n" + " ".join(
+        ["`ParallelStateTransformerFactory`"] * 12) + ".\n"
+    plain = worklist_lines(capsys, tmp_path, text=text)
+    assert not any("  (grade " in ln for ln in plain)
+    named = worklist_lines(capsys, tmp_path, "--code", "words", text=text)
+    assert any("Names  (grade " in ln for ln in named)
+
+
+def test_worklist_does_not_set_aside_exercises_in_solutions(
+        tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    (tmp_path / "Solutions" / "44_Test").mkdir(parents=True)
+    lines = worklist_lines(
+        capsys, tmp_path / "Solutions" / "44_Test", "--no-protected",
+        name="README.md",
+        text="## Exercises\n\n" + PAD + "\n" + sentence(31, "gamma") + "\n")
+    assert not any("exercise statement" in ln for ln in lines)
+
+
+def test_set_aside_reads_a_block_quote_line() -> None:
+    lines = ["> " + sentence(31, "quoted")]
+    assert reading_level.set_aside("x.md", lines, "Easy", 1, {}) == (
+        "block quote")
+    assert reading_level.set_aside("x.md", ["Plain."], "Easy", 1, {}) == ""

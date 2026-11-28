@@ -794,6 +794,27 @@ def reading_level(v: Vars) -> None:
     py("tools.reading_level", *prose_files(v), *v.words("ARGS"))
 
 
+@task("List the prose lines that carry the author's own wording "
+      "(report-only)")
+def protected(v: Vars) -> None:
+    """List the prose lines of a chapter and its Solutions file that
+    carry the author's wording (tools/protected_lines.py), so a clarity
+    pass leaves them as written. A line is `hand` when `git blame` of
+    HEAD gives it to a commit with no Co-Authored-By trailer dated on or
+    after 2026-09-01 (ARGS="--since DATE" moves the date), `approved`
+    when its commit is in tools/data/approved_commits.txt, and
+    `recorded` when it shares a run of seven words (ARGS="--run N")
+    with bruce_edit_db.md, a CLAUDE.md, or a skill. Each line prints as
+    `path:line: [reason] text`, then a summary per file and the
+    commits behind the `hand` and `approved` lines. CH=NN picks one
+    chapter and its Solutions file; DOCS=path picks any Markdown path;
+    ARGS="--out FILE" also writes the list lines to a file. The
+    worklist of `tip reading-level ARGS=--worklist` reads the same
+    list. It reports and gates nothing.
+    """
+    py("tools.protected_lines", *prose_files(v), *v.words("ARGS"))
+
+
 @task("Report public class names that only their class uses "
       "(report-only; accept with `tip internal-names-accept`)")
 def internal_names(v: Vars) -> None:

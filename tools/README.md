@@ -1897,6 +1897,65 @@ tip reading-level DOCS=HighLevel.md                # one file
 tip reading-level CH=44 ARGS="--code it --target 8"
 tip reading-level ARGS=--summary                   # the whole book
 tip reading-level ARGS="--calibrate --write"       # update the syllable table
+tip reading-level CH=44 ARGS=--worklist            # the clarity pass's worklist
+```
+
+`--worklist` prints the worklist for a clarity pass over one chapter
+instead of the tables. It counts code spans as "it" and uses a target of
+8 unless you pass `--code` or `--target`. The first part lists each `##`
+section above the target, per file, with its grade. The second part
+lists each sentence of `--long N` words or more (default 30) outside
+those sections, as `path:line (N words) [section]` with the sentence on
+the next line. The third part, "left as written", lists the long
+sentences a pass leaves alone and gives a reason for each: `block quote`,
+`exercise statement` (a chapter file's `## Exercises` section), `hint`
+and `done-when criterion` (the paragraph under the matching `<summary>`
+line of a Solutions ladder), or `protected` (a source line of the
+sentence is on the list that `protected_lines.py` makes). A closing line
+counts the long sentences that sit inside the sections of the first part,
+which the pass reads in full anyway. `--no-protected` skips the
+protected lookup, so the run needs no git history.
+
+## protected_lines.py
+
+A report of the prose lines that carry the author's own wording, so a
+clarity pass leaves them as written. It reports and gates nothing, and
+it keeps no baseline. A prose line is any line outside a fence that is
+not blank, a heading, a block quote, an HTML line, an image, a table
+row, or a footnote definition. Each protected line prints as
+`path:line: [reason] text`, with one of three reasons.
+
+`hand` means `git blame` of HEAD gives the line to a commit that has no
+`Co-Authored-By:` trailer, is dated on or after the cut-off (`--since
+DATE`, default 2026-09-01), and has a subject that does not start with
+`Merge `. Before the cut-off the author committed assisted work himself,
+so a missing trailer says nothing there. `approved` means the line's
+commit is listed in `tools/data/approved_commits.txt`, which holds one
+short hash per line and allows `#` comments. These are session commits
+whose wording the author approved one card at a time. `recorded` means
+the line shares a run of seven words (`--run N`) with a file that
+quotes the author's rulings: `bruce_edit_db.md`, the repo `CLAUDE.md`,
+`~/.claude/CLAUDE.md` when it exists, and every
+`.claude/skills/*/SKILL.md`. Each reference file is read with its line
+breaks joined, because a quoted sentence can wrap. The reasons apply in
+that order, and a line that matches two sources reports the first run
+in the line, from the first source that holds it.
+
+A summary line per file follows the list (prose lines, then the `hand`,
+`approved`, and `recorded` counts), and under it the commits behind the
+`hand` and `approved` lines with their counts, dates, and subjects.
+`--out FILE` also writes the list lines to a file. The exit status is
+always 0.
+
+Other tools call `protected(paths)`, which returns a dictionary from
+`(path, line)` to the reason. The git access (`blame` and `info`), the
+reference texts, and the approved set are parameters, so the tests
+inject them and need no repository history.
+
+```
+tip protected CH=44                                # lines and summary
+tip protected CH=44 ARGS="--out build/p44.txt"     # also write the list
+tip protected CH=44 ARGS="--since 2026-10-01"      # a later cut-off
 ```
 
 ## check_all.py

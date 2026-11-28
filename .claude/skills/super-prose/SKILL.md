@@ -682,7 +682,9 @@ scope's line range:
 - `tip pointers CH=NN` (for `antecedents`)
 - `tip reading-level CH=NN ARGS="--code it --target 8 --longest 40"`
   (for `straighten` and `antecedents`: each section above grade 8,
-  and each sentence of 30 words or more, R72; exercise statements,
+  and each sentence of 30 words or more, R72; `ARGS=--worklist`
+  prints that list with what it sets aside, and `tip protected
+  CH=NN` lists the author's own lines; exercise statements,
   hints, and done-when criteria stay as written; the grade picks the
   place and the pass's test decides: the 2026-11-28 pass over
   chapters 44, 45, and 47 read 41 long sentences and 12 sections and

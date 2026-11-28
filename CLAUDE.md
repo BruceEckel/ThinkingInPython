@@ -935,6 +935,16 @@ grade picks the places and the sentence test decides. A record
 script proved the page complete: with whitespace collapsed, HEAD
 plus the cards equals the working file. The book has 487 sentences
 of 30 words or more.
+Since the same day two tasks build a pass's inputs. `tip
+reading-level CH=NN ARGS=--worklist` prints the worklist, with the
+long sentences it sets aside and the reason for each, and `tip
+protected CH=NN` (`tools/protected_lines.py`) lists the protected
+lines as `hand`, `approved`, or `recorded`.
+`tools/data/approved_commits.txt` names session commits whose wording
+Bruce approved card by card, and `tools/data/reading_level_brief.md`
+is the brief each chapter's agent reads. The pass on chapters 25 and
+33 that day, the two that graded highest, changed six passages, which
+Bruce asked to have committed without a review page.
 `tip italics` (`tools/italics.py`, 2026-10-23) lists italics that break
 the introduce-once rule: `[EMPHASIS]` a span of function words ("*is*",
 "defers *how*"), `[REPEAT]` a term italicized again in the same file,

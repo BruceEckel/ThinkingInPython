@@ -1,0 +1,4 @@
+# Commits whose wording the author approved, one short hash per line.
+# `tip protected` treats their lines as the author's own, like a hand
+# commit. Add a hash only when the author read the wording.
+61a00578  # chapter 44: ten rewrites approved on the Framing Proposals page, 2026-11-26

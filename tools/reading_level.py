@@ -89,11 +89,20 @@ Flags:
   gets right is dropped, so a run over one chapter keeps the rest of
   the book's entries. When the dictionary cannot start, calibration
   says so on stderr and exits 0.
+- `--worklist`: print the clarity pass's worklist instead of the tables,
+  with `--code it` and `--target 8` unless given: the sections above the
+  target; each sentence of `--long N` words or more (default 30) outside
+  them; and the long sentences left as written, each with its reason
+  (`block quote`, `exercise statement`, `hint`, `done-when criterion`,
+  or `protected`, a line on `tools.protected_lines`'s list;
+  `--no-protected` skips that lookup). A closing line counts the long
+  sentences inside the sections above.
 
     uv run python -m tools.reading_level HighLevel.md
     uv run python -m tools.reading_level --summary
     uv run python -m tools.reading_level --calibrate --write
     uv run tip reading-level CH=44 ARGS="--target 8"
+    uv run tip reading-level CH=44 ARGS=--worklist
 """
 
 import argparse
@@ -104,15 +113,22 @@ import re
 import subprocess
 import sys
 from collections import Counter
-from collections.abc import Callable, Iterable, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
 from typing import Final, NamedTuple
 from tools.config import ROOT
 from tools.markdown import Document
+from tools.protected_lines import protected
 from tools.reflow_prose import split_sentences
-from tools.repo import add_paths_arg, md_files, write_text_lf
+from tools.repo import (
+    add_paths_arg,
+    chapter_stem,
+    is_solutions_file,
+    md_files,
+    write_text_lf,
+)
 from tools.stranded_prepositions import display
 from tools.word_stutter import ATTRS, FOOTNOTE_REF, IMAGE, LINK, paragraphs
 
@@ -131,6 +147,9 @@ CODE_SPAN: Final = re.compile(r"(``[^`]+``|`[^`]+`)")
 IDENT: Final = re.compile(r"(?<![A-Za-z0-9_])[A-Za-z_][A-Za-z0-9_]*")
 IDENT_PART: Final = re.compile(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+")
 SECTION: Final = re.compile(r"^## +(.*?)\s*$")
+ATTR_ID: Final = re.compile(r"\s*\{#[^}]*\}\s*$")
+SENTENCE_END: Final = re.compile(r"[.?!][\"')\]`*]*$")
+SUMMARY: Final = re.compile(r"^<summary>(.*)</summary>$")
 
 HAND: Final[dict[str, int]] = {
     # Spoken by ear. An acronym read letter by letter gets one syllable
@@ -595,13 +614,130 @@ def calibrate(
     return 0
 
 
+Protector = Callable[[Sequence[str]], Mapping[tuple[str, int], str]]
+"""Repo-relative paths in; (path, line) to a reason for each protected line."""
+
+
+def raw_titles(doc: Document) -> list[str]:
+    """Per line, the heading of its `##` section, backticks kept."""
+    fenced = doc.in_fence()
+    titles: list[str] = []
+    current = OPENING
+    for index, line in enumerate(doc.lines):
+        if not fenced[index] and (m := SECTION.match(line)):
+            current = ATTR_ID.sub("", m.group(1)).strip()
+        titles.append(current)
+    return titles
+
+
+def sentence_lines(lines: list[str], line: int) -> tuple[int, str]:
+    """The last source line and the text of the sentence at `line`."""
+    last = line
+    while (last < len(lines) and lines[last].strip()
+           and not SENTENCE_END.search(lines[last - 1].strip())):
+        last += 1
+    return last, " ".join(s.strip() for s in lines[line - 1:last])
+
+
+def ladder_step(lines: list[str], line: int) -> str:
+    """The `<summary>` label directly above the paragraph at `line`.
+
+    `tip steps` folds a `Hint:` paragraph under "Where to look" and a
+    `Done when:` paragraph under "Done when", and drops the prefix.
+    """
+    n = line
+    while n > 1 and lines[n - 2].strip():
+        n -= 1
+    above = lines[n - 3].strip() if n >= 3 else ""
+    m = SUMMARY.match(above)
+    return m[1] if m else ""
+
+
+def set_aside(
+    path: str, lines: list[str], section: str, line: int,
+    protect: Mapping[tuple[str, int], str],
+) -> str:
+    """Why a long sentence stays as written; empty when it does not."""
+    last, _ = sentence_lines(lines, line)
+    step = ladder_step(lines, line)
+    if lines[line - 1].strip().startswith(">"):
+        return "block quote"
+    if not is_solutions_file(path) and section == "Exercises":
+        return "exercise statement"
+    if step == "Where to look":
+        return "hint"
+    if step == "Done when":
+        return "done-when criterion"
+    if any((path, k) in protect for k in range(line, last + 1)):
+        return "protected"
+    return ""
+
+
+def worklist(
+    pairs: Sequence[tuple[Document, FileReport]], target: float,
+    long_words: int, protect: Protector | None,
+) -> list[str]:
+    """The clarity pass's worklist for one chapter, as output lines."""
+    shown = [display(doc.path) for doc, _ in pairs]
+    protect_map = protect(shown) if protect is not None else {}
+    marked: list[dict[str, float]] = []
+    for _, r in pairs:
+        grades = {label: flesch_kincaid(c) for label, c in r.sections.items()}
+        marked.append({k: v for k, v in grades.items() if v > target})
+    work: list[str] = []
+    left: list[str] = []
+    inside = 0
+    for index, (doc, r) in enumerate(pairs):
+        path = shown[index]
+        titles = raw_titles(doc)
+        ranked = sorted(r.sentences, key=lambda s: (-len(s.units), s.line))
+        longs = sorted((s for s in ranked if len(s.units) >= long_words),
+                       key=lambda s: s.line)
+        for s in longs:
+            _, text = sentence_lines(doc.lines, s.line)
+            title = titles[s.line - 1]
+            entry = f"{path}:{s.line} ({len(s.units)} words) [{title}]\n    {text}"
+            reason = set_aside(path, doc.lines, title, s.line, protect_map)
+            if reason:
+                left.append(f"{entry}\n    -> left as written: {reason}")
+            elif s.section in marked[index]:
+                inside += 1
+            else:
+                work.append(entry)
+    numbers = dict.fromkeys(chapter_stem(p).split("_", 1)[0] for p in shown)
+    out = [f"Worklist for chapter {', '.join(numbers)}", "",
+           f"== Sections above grade {target:g} (read every sentence in them)"]
+    for index, path in enumerate(shown):
+        for label, grade in marked[index].items():
+            out.append(f"{path}: {clip(label, LABEL_WIDTH).strip()}  "
+                       f"(grade {grade:.1f})")
+    out.append("")
+    out.append(f"== Long sentences outside those sections "
+               f"({long_words} words or more): {len(work)}")
+    out.extend(work)
+    out.append("")
+    out.append(f"== Long sentences left as written: {len(left)}")
+    out.extend(left)
+    out.append("")
+    out.append(f"({inside} more long sentences sit inside the sections above.)")
+    return out
+
+
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter)
     add_paths_arg(ap)
-    ap.add_argument("--code", choices=("words", "it"), default="words",
-                    help="how a code span counts (default words)")
+    ap.add_argument("--code", choices=("words", "it"), default=None,
+                    help="how a code span counts (default words; "
+                    "it with --worklist)")
+    ap.add_argument("--worklist", action="store_true",
+                    help="print the clarity pass's worklist instead")
+    ap.add_argument("--long", type=int, default=30, metavar="N",
+                    help="with --worklist, words that make a sentence "
+                    "long (default 30)")
+    ap.add_argument("--no-protected", action="store_true",
+                    help="with --worklist, skip the protected-line lookup")
     ap.add_argument("--longest", type=int, default=10,
                     help="longest sentences listed per file (default 10)")
     ap.add_argument("--summary", action="store_true",
@@ -617,7 +753,10 @@ def build_parser() -> argparse.ArgumentParser:
     return ap
 
 
-def main(argv: list[str] | None = None, lookup: Lookup = dictionary) -> int:
+def main(
+    argv: list[str] | None = None, lookup: Lookup = dictionary,
+    protect: Protector = protected,
+) -> int:
     ap = build_parser()
     args = ap.parse_args(argv)
     if args.write and not args.calibrate:
@@ -625,9 +764,17 @@ def main(argv: list[str] | None = None, lookup: Lookup = dictionary) -> int:
     named: list[str | Path] = list(args.paths) or [
         ROOT / "Chapters", ROOT / "Solutions"]
     paths = md_files(named)
+    mode: str = args.code or ("it" if args.worklist else "words")
     if args.calibrate:
-        return calibrate(paths, args.code, lookup, args.write)
-    reports = [report(Document.parse(p), args.code) for p in paths]
+        return calibrate(paths, mode, lookup, args.write)
+    docs = [Document.parse(p) for p in paths]
+    reports = [report(d, mode) for d in docs]
+    if args.worklist:
+        goal = 8.0 if args.target is None else args.target
+        for line in worklist(list(zip(docs, reports)), goal, args.long,
+                             None if args.no_protected else protect):
+            print(line)
+        return 0
     target: float | None = args.target
     out: list[str] = []
     if not args.summary:
