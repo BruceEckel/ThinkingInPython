@@ -439,8 +439,8 @@ print(FrozenColor(1, 2, 3) == (1, 2, 3))
 the same answer `Dimensions` gives, and for the same reason.
 A `NamedTuple` inherits `tuple.__eq__()`,
 which compares length and elements and ignores both classes.
-Adding a third `NamedTuple` adds a third type that compares equal to `Color` and `Dimensions`,
-so the set of types whose instances equal `(1, 2, 3)` grows with every three-integer `NamedTuple` in the program.
+Adding a third `NamedTuple` adds a third type that compares equal to `Color` and `Dimensions`.
+So the set of types whose instances equal `(1, 2, 3)` grows with every three-integer `NamedTuple` in the program.
 The field names serve the reader.
 The `==` operator ignores them.
 
@@ -530,8 +530,9 @@ A `@dataclass` also has a place for the validation this scenario requires.
 makes `__post_init__()` the place to check each value the JSON decoder produces.
 Freezing the data class makes that check final,
 since every field keeps the value `__post_init__()` checked.
-Python raises an `AttributeError` at class creation if a `NamedTuple` class defines `__new__()` or `__init__()`,
-so a `NamedTuple` [runs its check in a factory function](../../Chapters/12_Techniques--Data_Classes_as_Types.md#namedtuple-cannot-validate)
+If a `NamedTuple` class defines `__new__()` or `__init__()`,
+Python raises an `AttributeError` at class creation.
+So a `NamedTuple` [runs its check in a factory function](../../Chapters/12_Techniques--Data_Classes_as_Types.md#namedtuple-cannot-validate)
 that a caller can bypass.
 A `TypedDict` declares the keys for the type checker and describes the `dict` that `json.loads()` returns,
 but at runtime it is a `dict`, which stores the values `json.loads()` gives it.
