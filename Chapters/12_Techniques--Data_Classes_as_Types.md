@@ -1336,8 +1336,8 @@ Both defenses reject these classes.
 The type checker reports an `invalid-frozen-dataclass-subclass` error for each class,
 which the `# type: ignore` silences so the listing can reach the runtime failure.
 
-`frozen=True` works by installing a `__setattr__()` that rejects an assignment to any field of the frozen class,
-and a subclass inherits that method.
+`frozen=True` works by installing a `__setattr__()` that rejects an assignment to any field of the frozen class.
+A subclass inherits that method.
 A plain subclass of a frozen class is half writable,
 its own fields assignable and the inherited ones not.
 A frozen subclass of a plain base is the opposite,
@@ -1577,7 +1577,7 @@ Rebuilding the value through `Person`, `FullName`,
 and `EmailAddress` runs each constructor's validation,
 so the boundary rejects an illegal value instead of passing it to the rest of the code.
 
-A custom `JSONEncoder` converts each data class that `json.dumps()` hands it into a dict,
+A custom `JSONEncoder` converts to a dict each data class that `json.dumps()` hands it,
 including one nested inside other structures:
 
 ```python
