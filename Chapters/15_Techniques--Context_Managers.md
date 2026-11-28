@@ -72,8 +72,8 @@ When the block finishes,
 `trace()` produces values alone,
 the shape that [Iterators](22_Patterns--Iterators.md#generators)
 annotates `Iterator[T]`.
-Every `@contextmanager` generator in this book carries `Generator`,
-because the decorator calls the generator's `throw()` method,
+Every `@contextmanager` generator in this book carries `Generator`.
+The decorator calls the generator's `throw()` method,
 a method of `Generator` and not of `Iterator`,
 and `ty` reports the `Iterator[str]` form as deprecated.
 
@@ -129,7 +129,7 @@ A *context manager* is any object that implements two methods: `__enter__()`,
 which runs at the start of the block, and `__exit__()`, which runs at the end.
 `@contextmanager` builds such an object from a generator function.
 
-Every hand-written context manager class in this chapter that takes arguments writes `__init__()` out rather than using `@dataclass`,
+In this chapter, every hand-written context manager class that takes arguments writes `__init__()` out rather than using `@dataclass`,
 so the constructor sits in the listing beside the two protocol methods:
 
 ```python
@@ -315,7 +315,8 @@ The `with` statement swallows the exception,
 and execution continues after the block.
 
 Any truthy value suppresses, not `True` alone.
-An `__exit__()` that returns the result of its last cleanup call suppresses the block's exception whenever that result is truthy,
+If an `__exit__()` returns the result of its last cleanup call,
+it suppresses the block's exception whenever that result is truthy,
 as a nonzero count or a nonempty status string is.
 Annotate `__exit__()` as `-> None`, the way `Trace` does,
 unless suppressing is the manager's job.
@@ -920,8 +921,8 @@ path.unlink()
 `AbstractContextManager[IO[str]]` is the type of any context manager whose `__enter__()` returns an `IO[str]`,
 so one variable can hold the open file in one branch and a `nullcontext` in the others.
 
-Exiting a `nullcontext` leaves its object as it was,
-so the same `with` block closes the file in the `Path` branch and keeps `sys.stdout` and the caller's stream open,
+Exiting a `nullcontext` leaves its object as it was.
+So the same `with` block closes the file in the `Path` branch and keeps `sys.stdout` and the caller's stream open,
 as the caller expects.
 
 `contextlib.chdir()` is a class manager like `Trace`,
@@ -1175,8 +1176,8 @@ def test_lease_hands_out_same_object() -> None:
 
 A production pool adds refinements to the `Pool` skeleton.
 It might create items lazily on first demand,
-validate an item before lending it out, or give `get()` a timeout,
-so a borrower facing an empty pool gets a `queue.Empty` exception instead of waiting forever.
+validate an item before lending it out, or give `get()` a timeout.
+With a timeout, a borrower facing an empty pool gets a `queue.Empty` exception instead of waiting forever.
 
 Those refinements all guard the pool's side.
 The borrower's side has a mistake.
