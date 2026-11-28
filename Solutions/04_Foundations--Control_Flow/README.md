@@ -401,8 +401,8 @@ The loop says how to build it,
 so the reader traces the loop to learn the contents.
 For `evens`, the comprehension is the easier read six months from now.
 
-The loop version is a better choice when the body grows past one condition and one expression,
-since a comprehension with two filters and a nested loop is harder to read than the nested `for` loops it replaces.
+The loop version is a better choice when the body grows past one condition and one expression.
+A comprehension with two filters and a nested loop is harder to read than the nested `for` loops it replaces.
 
 Before you move on, name what separates your attempt from this one:
 a different design, a detail, or an equivalent alternative.

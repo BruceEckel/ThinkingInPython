@@ -30,8 +30,9 @@ print(grade)
 
 `0 < x < 10` means `0 < x and x < 10`,
 except that Python evaluates the middle operand once.
-A C or C++ compiler reads the same expression as `(0 < x) < 10`,
-which compares a `0` or `1` against `10`, so it is always true.
+A C or C++ compiler reads the same expression as `(0 < x) < 10`.
+That reading compares a `0` or `1` against `10`,
+so the expression is always true.
 Java rejects the expression at compile time.
 
 The example also shows a *conditional expression*:
