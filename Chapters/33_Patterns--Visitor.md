@@ -113,7 +113,7 @@ In the classic pattern the `accept()`/`visit()` pair is the double dispatch.
 Every element class overrides `accept()`,
 the override resolves the element's type,
 and the `visit()` call inside it resolves the visitor's type.
-In `flower_visitors.py` one inherited `accept()` passes the concrete flower to the visitor,
+In `flower_visitors.py` one inherited `accept()` passes the concrete flower to the visitor.
 `visit()` resolves the visitor's type,
 and the `pollinate()` or `eat()` call inside `visit()` resolves the flower's type a step later.
 
@@ -126,7 +126,8 @@ If you delete the override, every flower resolves to the same `Flower.eat()`,
 so the visitor's type alone decides which method runs.
 
 `bug_visits.py`'s output shows results, not mechanism.
-Printing the qualified name of the method to which each dispatch resolves makes both dispatches visible:
+To make both dispatches visible,
+you can print the qualified name of the method to which each dispatch resolves:
 
 ```python
 # dispatch_trace.py

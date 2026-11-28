@@ -977,7 +977,7 @@ Solutions/32_Patterns--Multiple_Dispatching/README.md	[CAUS] needs tally passes:
 Solutions/32_Patterns--Multiple_Dispatching/README.md	[SAME+NEW] rule: Every exercise that adds CODE uses the same rule: CODE beats Paper and Scissors, and loses to Rock.
 Solutions/32_Patterns--Multiple_Dispatching/README.md	[SAME+NEW] test: One duel has two orders, and each order has its own cell, so the CODE cell needs the same test.
 Solutions/32_Patterns--Multiple_Dispatching/README.md	[TWO] your CODE prints one line per CODE call, and each line's wording comes from the calling inhabitant's type: a CODE addresses a CODE the same way it addresses an CODE, and swapping the two inhabitants of a pair changes the line.
-Solutions/33_Patterns--Visitor/README.md	[ADD] Because CODE works from any module, CODE can also keep a new type's registrations beside its class, and each operation's cases then sit in several modules. | after: Functions over a hierarchy keep a new operation in one place.
+Solutions/33_Patterns--Visitor/README.md	[ADD] Because CODE works from any module, CODE can also keep a new type's registrations beside its class. | after: Functions over a hierarchy keep a new operation in one place.
 Solutions/33_Patterns--Visitor/README.md	[CAN] The CODE comment suppresses the checker's report on the CODE call so the listing can show the runtime failure.
 Solutions/33_Patterns--Visitor/README.md	[CAN] You lose the visitor as an object that a variable can hold and a caller can pass to another function.
 Solutions/33_Patterns--Visitor/README.md	[CAUS] lets program choose: A CODE keyed by operation name lets a program choose an operation at runtime, as a CODE hierarchy does, without the classes.
