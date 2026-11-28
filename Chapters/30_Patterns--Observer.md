@@ -896,9 +896,9 @@ so `display` stays callable by name.
 `Broadcaster.connect()` returns `None`,
 so as a decorator it binds the function's name to `None` (see exercise 11).
 
-The two listings that follow build the `__init__()`, the announcing properties,
-and the list of responders that every subclass shares,
-so a subclass such as `Thermometer` consists of its field declarations.
+For every subclass, the two listings that follow build the `__init__()`,
+the announcing properties, and the list of responders.
+A subclass such as `Thermometer` therefore consists of its field declarations.
 The first piece builds the property that publishes a field:
 
 ```python
@@ -1014,8 +1014,8 @@ and `[4]` installs it on the class under that name,
 so `Thermometer.celsius` is now a property.
 Python looks up a [data descriptor](17_Techniques--Metaprogramming.md#a-descriptor-that-learns-its-name)
 on the class before it looks in the instance `__dict__`,
-so every `thermometer.celsius` read or write reaches the property,
-which reads or writes the `__dict__` entry of the same name behind it.
+so every `thermometer.celsius` read or write reaches the property.
+The property reads or writes the `__dict__` entry of the same name behind it.
 
 The `__init__()` generated at `[1]` takes any default the field declares as its parameter default,
 so replacing the class attribute at `[4]` leaves construction as it was.
@@ -1227,8 +1227,8 @@ asyncio.run(main())
 `slow` is still sleeping at that point,
 so this `announce()` ends while a responder still runs,
 unlike the one in `async_thermometer_demo.py`.
-The event loop keeps running `slow`'s task,
-but the `gather()` call has returned,
+The event loop keeps running `slow`'s task.
+But the `gather()` call has returned,
 so no `await` remains to collect the task's result.
 `main()` sleeps for 0.25 seconds afterward, long enough for `slow` to finish,
 but a real caller rarely adds that wait.
@@ -1826,7 +1826,7 @@ An announcement carries its type,
 and each responder connects to the type it handles.
 Instead of deciding which responders need an announcement,
 the broadcaster then labels each announcement with its event type,
-a fact its own code supplies.
+a fact the broadcaster's own code supplies.
 
 ## Exercises
 

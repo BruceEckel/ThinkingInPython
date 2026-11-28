@@ -1033,8 +1033,8 @@ so the demo's `while not game.is_complete()` loop runs forever.
 the moves it takes to make the whole field one color.
 
 `FloodGame` holds one `origin` and one `owned` set,
-so a two-player version gives each player an origin of their own,
-in opposite corners, and an owned set of their own, over one grid.
+so a two-player version gives each player an origin and an owned set of their own,
+with the origins in opposite corners of one grid.
 The players alternate turns, each recoloring their own patch,
 and after a set number of rounds whoever owns the larger patch wins.
 
