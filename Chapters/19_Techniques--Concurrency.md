@@ -114,9 +114,9 @@ Mapping every parallel task onto its own OS thread worked,
 but it left every scheduling decision to the OS and needed extra machinery
 (thread pools, pinning, tuning) to perform well.
 Languages and runtimes responded by doing the scheduling themselves.
-Go and Java multiplex lightweight tasks onto a pool of OS threads,
-while Python gives each parallel worker its own interpreter,
-in a separate process or, since 3.12, inside the current process.
+Go and Java multiplex lightweight tasks onto a pool of OS threads.
+Python gives each parallel worker its own interpreter, in a separate process or,
+since 3.12, inside the current process.
 
 ## I/O-Bound vs CPU-Bound
 
@@ -468,8 +468,8 @@ asyncio.run(main())
 but through `asyncio.to_thread()`,
 which hands the call to a worker thread and awaits its completion.
 `time.sleep()` still blocks, but it blocks a worker thread,
-not the one running the event loop,
-so the loop stays free to run the other four tasks while each sleep finishes.
+not the one running the event loop.
+The loop stays free to run the other four tasks while each sleep finishes.
 
 [Simulation](38_Patterns--Simulation.md)
 builds a full program on these mechanics:
@@ -725,7 +725,8 @@ Keeping siblings alive past a failure means catching exceptions inside each task
 ### Bounding a Wait with `asyncio.timeout()` {#bounding-a-wait-with-asynciotimeout}
 
 Every delay in this chapter so far has a set length or, in `network_io.py`,
-waits on a server in the same process, so every wait so far ends on its own.
+waits on a server in the same process.
+Each of those waits ends on its own.
 A call to a remote server can wait indefinitely.
 `asyncio.timeout()` (3.11) bounds how long a block of code may run.
 A `TaskGroup` nested inside its `async with` block falls under the same deadline:
@@ -1050,8 +1051,8 @@ and solves it by injection.
 
 A module-level global is the obvious shortcut,
 and it fails as soon as two tasks overlap.
-`async_race.py` shows why: the last write replaces every earlier one,
-so when a task stores its request ID in a global and then awaits,
+`async_race.py` shows why: the last write replaces every earlier one.
+When a task stores its request ID in a global and then awaits,
 it can resume to find another task's value.
 
 A `ContextVar` has the convenience of a global.
@@ -1243,8 +1244,8 @@ and all three appear in `parallel_cpu.py`:
 ### Raw `multiprocessing`
 
 The `multiprocessing` module underneath `ProcessPoolExecutor` exposes the raw pieces of a separate process:
-a `Process` you start and `join()`, and a `Queue` to carry results back,
-since a process cannot return a value the way a function call does:
+a `Process` you start and `join()`, and a `Queue` to carry results back.
+Each worker needs the `Queue` because a process cannot return a value the way a function call does:
 
 ```python
 # multiprocessing_raw.py
@@ -1272,8 +1273,8 @@ if __name__ == "__main__":
 ```
 
 The listing now writes out everything `pool.map()` does: starting each worker,
-waiting for it to finish, and reassembling results that can arrive in any order
-(`sorted()` restores the input order, since each result carries its `order`).
+waiting for it to finish, and reassembling results that can arrive in any order.
+`sorted()` restores the input order, since each result carries its `order`.
 
 *Draining* a queue means reading every item out of it until it is empty.
 Draining after `join()` works here because all five results are small enough to fit in the pipe,
@@ -1496,8 +1497,8 @@ Each sleeping thread releases the GIL,
 so the operating system runs another thread while the sleeping one waits.
 `asyncio` gets the same overlap from suspended tasks.
 `blocking_the_loop.py` shows the opposite result.
-A blocking call freezes an event loop,
-while a thread pool gives each blocking call its own thread,
+A blocking call freezes an event loop.
+A thread pool gives each blocking call its own thread,
 so the calls wait side by side.
 That is why `asyncio.to_thread()` hands its blocking work to this kind of pool.
 
@@ -1672,7 +1673,8 @@ Replacing its last line with `print(f"threads speedup: {seq / thr:.1f}x")` repor
 
     threads speedup: 3.8x
 
-(The speedup needs a free-threaded interpreter, and the book's build uses the standard one, so verification skips that measurement.
+(The speedup needs a free-threaded interpreter.
+The book's build uses the standard one, so verification skips that measurement.
 The number is one machine's actual output.)
 
 <!-- TODO(free-threaded-default): if free threading ever becomes
@@ -1711,8 +1713,8 @@ Free threading also suits a particular program shape.
 Threads that mostly work on their own data scale across cores,
 as `thread_compare.py`'s `threaded()` does.
 The same is true of threads that accumulate results locally and merge them once at the end,
-caches read far more often than written,
-and pipeline stages connected by queues.
+of caches read far more often than written,
+and of pipeline stages connected by queues.
 On a free-threaded interpreter, threads alone are enough for CPU-bound work,
 and they share memory without a process pool's pickling between processes.
 
@@ -1723,9 +1725,9 @@ and every increment now also acquires and releases that lock.
 ## Subinterpreters
 
 Subinterpreters run on the standard build, the one with the GIL.
-The process pool in [Parallelism](#parallelism)
-gets its speedup by giving each worker its own interpreter,
-and thus its own GIL, but it starts an operating-system process per worker.
+To get its speedup, the process pool in [Parallelism](#parallelism)
+gives each worker its own interpreter, and thus its own GIL.
+But the pool starts an operating-system process per worker.
 
 Since 3.12, CPython can create additional interpreters inside the same process
 ([PEP 684](https://peps.python.org/pep-0684/)), each with its own GIL.
@@ -1820,7 +1822,7 @@ reuses those interpreters across calls, hands back a `Future` for each call,
 and closes every interpreter when the pool shuts down.
 
 A subinterpreter runs on the standard build,
-where free threading needs a separate install.
+whereas free threading needs a separate install.
 It also starts in a fraction of the time a worker process takes.
 Those two differences make it the first thing to try for CPU-bound work,
 before a process pool or a free-threaded interpreter.
@@ -1881,8 +1883,9 @@ The pool may run the two producers on one thread or on two.
 Often one thread runs both,
 because the first producer finishes before the pool picks up the second.
 Either way, the order in which jobs enter the queue can vary with scheduling.
-Waiting for both producer futures before submitting the consumer guarantees every job is in the queue before `consume()` starts,
-so the drain still comes out in priority order under either scheduling of the producers.
+The listing waits for both producer futures before it submits the consumer,
+so every job is in the queue before `consume()` starts.
+The drain therefore still comes out in priority order under either scheduling of the producers.
 When two jobs share a priority,
 tuple comparison falls through to the second field, the description string.
 
@@ -2547,10 +2550,10 @@ is a small corner of the territory.
 - **Barriers:** Make a group of threads or tasks wait until every one of them arrives,
   then release them together.
   Python provides `threading.Barrier` and `asyncio.Barrier` (3.11).
-  Unlike `gather()` or `TaskGroup`,
-  a barrier is a rendezvous point where the running code arrives and blocks,
-  often reused across repeated phases,
-  not a supervisor waiting from outside for everything to finish.
+  A barrier is a rendezvous point where the running code arrives and blocks,
+  often reused across repeated phases.
+  `gather()` and `TaskGroup` work the other way,
+  as supervisors waiting from outside for everything to finish.
 - **Message passing and channels:** Let concurrent units exchange data by sending values instead of sharing memory.
   Actor languages and CSP, below,
   are two different disciplines that apply this idea.
@@ -2567,7 +2570,7 @@ is a small corner of the territory.
 - **Software transactional memory
   (STM):** Runs a block of code as an atomic transaction against shared memory,
   retrying automatically if another thread interferes.[^stm-status]
-- **Memory models and data races:** Define which writes by one thread another thread sees for certain,
+- **Memory models and data races:** Define when one thread is certain to see a write by another thread,
   and what the language guarantees when two threads touch the same memory with no synchronization between them.
 
 ## Exercises
