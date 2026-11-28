@@ -244,7 +244,7 @@ so compare your ratios with the solution's size by size.
 If you leave out the `tracemalloc.stop()` after the shared build,
 tracing runs straight through both builds.
 The unshared peak then counts the shared field, which is still alive,
-on top of its own, so the ratio comes out larger at every size.
+on top of the unshared field, so the ratio comes out larger at every size.
 The solution stops tracing after each build,
 so each peak measures that build's allocations alone.
 
@@ -315,8 +315,8 @@ for size in (50, 100, 200):
 Both peaks grow with the number of cells,
 because both versions build the same nested list of references.
 The two versions differ in the memory one cell takes.
-A cell in the shared field takes one reference into a pool of three `Tile` objects,
-while a cell in the unshared field takes a reference plus a new `Tile`,
+A cell in the shared field takes one reference into a pool of three `Tile` objects.
+A cell in the unshared field takes a reference plus a new `Tile`,
 roughly six times as much memory.
 That difference repeats in every cell, so the bytes saved grow with the map.
 
@@ -1042,9 +1042,9 @@ The enum adds one check.
 A misspelled or missing member, such as `Tile.DOOR`,
 is a `missing-attribute` error.
 In the `Literal` version,
-the wrapper that `@cache` returns takes any hashable argument in place of `tile()`'s `Symbol`,
-so the matching mistake, `tile("+")`,
-passes the type checker and fails at runtime with a `KeyError`.
+the wrapper that `@cache` returns takes any hashable argument in place of `tile()`'s `Symbol`.
+The matching mistake, `tile("+")`,
+therefore passes the type checker and fails at runtime with a `KeyError`.
 
 An unknown symbol that arrives as data is a runtime failure in both versions.
 The type checker passes `Tile("?")`, and the call raises a `ValueError`.

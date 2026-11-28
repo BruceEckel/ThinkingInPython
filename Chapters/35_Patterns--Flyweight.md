@@ -302,8 +302,8 @@ Step 4 shows a construction that goes around the factory.
 A `Tile` built by a direct call equals the shared tile but is a separate object.
 
 The memory saving and every `is` comparison depend on that sameness.
-A factory that evicts an entry and builds a replacement leaves two uses of one value holding two objects,
-whereas a cache that evicts an entry runs slower and returns equal results.
+A factory that evicts an entry and builds a replacement leaves two uses of one value holding two objects.
+A cache that evicts an entry runs slower and returns equal results.
 
 ## Interning in the Constructor
 
@@ -662,7 +662,7 @@ Combine mechanisms when more than one requirement applies.
 
 Compilers and interpreters intern identifiers so that scope lookups compare pointers instead of characters.
 Dataframe libraries such as pandas and Polars offer categorical types.
-A column of a million country names stores small integer codes that index into a pool of distinct strings.
+A categorical column of a million country names stores small integer codes that index into a pool of distinct strings.
 Text systems share one glyph object per character and font,
 with each occurrence supplying its own position.
 In all three, the pool grows with the number of distinct values,
