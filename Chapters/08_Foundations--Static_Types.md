@@ -92,7 +92,8 @@ so `tuple[int, str]` is a pair and `tuple[int]` is a tuple of one `int`.
 The `...` in `tuple[int, ...]` means zero or more `int`s.
 
 A function declares `-> None` when its result is `None`,
-from a `return` with no value or from reaching its end,
+from a `return` with no value or from reaching its end.
+An `__init__()` must return `None`,
 so every `__init__()` in this chapter's listings carries that annotation.
 
 ## The Type Checker: `ty`
@@ -466,9 +467,9 @@ yet the type checker accepts any `int` as a `UserId`.
 
 Because an alias is the same type under another name,
 the type checker sees through it.
-Its job is to tell the reader what a value is.
-A compound shape is the usual case,
-but a scalar gets an alias when its name says what a bare `str` or `int` cannot:
+An alias's job is to tell the reader what a value is.
+A compound shape is the usual case.
+But a scalar gets an alias when its name says what a bare `str` or `int` cannot:
 `dict[Name, int]` says the keys are names,
 where `dict[str, int]` hides what they are.
 Skip the alias when the parameter's own name says it, as `name: str` does.
