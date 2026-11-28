@@ -146,6 +146,24 @@ The `effects` job in `.github/workflows/ci.yml` installs all four
 toolchains on Ubuntu and runs `effects-test` with `REQUIRE=1`. It is
 opt-in like the full gates: run the workflow from the Actions tab with
 `run_effects` checked, or put `[effects-ci]` in a push commit message.
+From a terminal, run
+`gh workflow run ci.yml -f run_effects=true -f run_gates=false`.
+`run_gates` defaults to true on a manual run, so leaving it out also
+starts the full gates.
+
+The job also runs on a schedule, at 09:17 UTC on the first day of each
+month, alone: no site build or gates run with it. It first ran in CI on
+2026-11-28, five weeks after it was written, and failed twice before it
+passed. The monthly run keeps a runner-image or toolchain change from
+going unseen for that long. The two failures had these causes:
+
+- Koka's install script decides it needs no `sudo` once it has copied
+  the executable into `/usr/local/bin`, and `/usr/local/lib` is not
+  writable on the `ubuntu-26.04` runner image. The workflow runs the
+  script under `sudo`.
+- `VirtusLab/scala-cli-setup` installs Temurin 17 by default and
+  repoints `JAVA_HOME` and `PATH`, which replaced the Java 21 that Flix
+  needs. The workflow passes it `jvm: temurin:21`.
 
 ## Upgrading a toolchain
 

@@ -23,6 +23,9 @@ name: CI
 # "run_effects" input (default false) or the marker [effects-ci] in a push
 # commit message. It installs four toolchains, so it stays off the default
 # path; locally, `tip effects-all` does the same with whatever is installed.
+# A monthly schedule also runs it, and only it: no site build, gates, prose
+# checks, or deploy. The job went five weeks unrun after it was written, and
+# the schedule keeps a runner-image or toolchain change from going unseen.
 #
 # Tooling is managed by uv. setup-uv is pinned to a full release tag:
 # since its v8 the action publishes no moving major tag, so `@v10`
@@ -49,6 +52,12 @@ on:
         description: "Build and run chapter 44's Koka, Flix, ZIO, and TypeScript programs"
         type: boolean
         default: false
+  # A monthly run of the `effects` job alone. The job is opt-in and went
+  # five weeks without running after it was written; a runner-image or
+  # toolchain change now shows up within a month. GitHub runs a schedule
+  # on the default branch only.
+  schedule:
+    - cron: "17 9 1 * *"
 
 permissions:
   contents: read
@@ -64,6 +73,8 @@ jobs:
   # examples, type-checking, and linting. On a push to master it hands the
   # built site to the deploy job below.
   site:
+    # The monthly schedule runs the `effects` job alone.
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -236,6 +247,7 @@ jobs:
   # toolchain and is part of `tip check` in the gates job above.
   effects:
     if: >-
+      github.event_name == 'schedule' ||
       (github.event_name == 'workflow_dispatch' && inputs.run_effects) ||
       (github.event_name == 'push' &&
       contains(github.event.head_commit.message, '[effects-ci]'))

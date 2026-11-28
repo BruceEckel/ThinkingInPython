@@ -3651,8 +3651,9 @@ builds and publishes the site**. The workflow has these jobs:
 * **`effects` (opt-in only, on its own switch):** builds and runs chapter
   44's Koka, Flix, Scala (ZIO), and TypeScript (Effect) programs with
   `tip effects-test REQUIRE=1`, after installing the four toolchains. It runs
-  when the `run_effects` input is `true` on a manual run, or when a push's
-  commit message holds `[effects-ci]`.
+  when the `run_effects` input is `true` on a manual run, when a push's
+  commit message holds `[effects-ci]`, or on the monthly schedule (09:17 UTC
+  on the first of the month), where it is the only job that runs.
 
 `deploy` depends only on `site`, not on `gates` or `prose`, so publishing is
 never blocked by the opt-in checks. The trade-off is that a push can publish even if an example
