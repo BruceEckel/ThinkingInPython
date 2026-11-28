@@ -267,9 +267,15 @@ jobs:
         uses: VirtusLab/scala-cli-setup@v1
 
       # The install script at a release's own URL pins that release.
+      # It runs under sudo because of how it decides whether it needs
+      # sudo: if it can copy the executable into /usr/local/bin as the
+      # current user, it uses no sudo for the rest. On the ubuntu-26.04
+      # runner image that copy succeeds and /usr/local/lib is not
+      # writable, so the next step failed with "cannot create directory
+      # '/usr/local/lib/koka': Permission denied" (run 46178142555).
       - name: Install Koka
         run: |
-          curl -sSL https://github.com/koka-lang/koka/releases/download/v3.2.9/install.sh | sh -s -- --quiet
+          curl -sSL https://github.com/koka-lang/koka/releases/download/v3.2.9/install.sh | sudo sh -s -- --quiet
           koka --version --console=raw
 
       # flix.jar at the pinned version, and npm ci against the lockfile.
