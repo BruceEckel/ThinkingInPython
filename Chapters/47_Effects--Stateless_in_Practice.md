@@ -20,10 +20,10 @@ The rest of the chapter adds:
 
 - Handlers that make an unpredictable source testable
 - A handler that swaps implementations while a program runs
-- A cell of shared state that programs read and write through the channel
+- A cell of shared state that programs read and write through the Ability channel
 - A program whose signature is its own documentation,
   and whose body is only the success path
-- A failure that enters the channel as a value,
+- A failure that enters the error channel as a value,
   and a catch that takes the whole channel
 - Dependency graphs that go deep, and a cast of actors that goes wide
 - Decorators that add retry and parallelism to code they leave as written
@@ -876,7 +876,7 @@ Its body executes when `run()` drives that generator.
 
 The three `@throws` functions are the pattern for bringing in ordinary code.
 `fetch()` and `look_up()` call ordinary methods rather than Effects,
-and the decorator lifts what they raise into the channel.
+and the decorator lifts what they raise into the error channel.
 `topic_of()` computes its answer from its argument and a module constant,
 so it declares no Ability.
 
@@ -1172,7 +1172,7 @@ A failure that enters through `throw()` is in the type system from the moment it
 ### Catching the Whole Channel
 
 `catch()` names what it takes.
-`catch_all()` takes what the channel declares:
+`catch_all()` takes what the error channel declares:
 
 ```python
 # catch_everything.py
@@ -1222,7 +1222,7 @@ explains the difference.
 
 `catch()` and `catch_all()` differ in what they do with a new failure.
 When `research()` gains a fourth error,
-`report()`'s named `catch()` leaves it in the channel.
+`report()`'s named `catch()` leaves it in the error channel.
 `report()`'s declared type then no longer matches,
 so the type checker reports an error at the `yield from`.
 You decide whether to catch the newcomer or declare it.

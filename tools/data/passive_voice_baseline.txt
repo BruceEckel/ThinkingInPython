@@ -39,7 +39,7 @@ Chapters/45_Effects--Generators.md	[PASSIVE] is trapped: A CODE added above CODE
 Chapters/46_Effects--Stateless.md	[PASSIVE] 's bound: CODE's bound is CODE, and CODE's bound is CODE.
 Chapters/46_Effects--Stateless.md	[PASSIVE] be frozen: CODE is a record because CODE is a frozen data class, and a data class that inherits from a frozen one must be frozen too.
 Chapters/46_Effects--Stateless.md	[PASSIVE] is suspended: At that point CODE is suspended at its CODE, so its CODE call has yet to run.
-Chapters/47_Effects--Stateless_in_Practice.md	[PASSIVE] 's named: When CODE gains a fourth error, CODE's named CODE leaves it in the channel.
+Chapters/47_Effects--Stateless_in_Practice.md	[PASSIVE] 's named: When CODE gains a fourth error, CODE's named CODE leaves it in the error channel.
 Chapters/47_Effects--Stateless_in_Practice.md	[PASSIVE] is prepackaged: CODE is CODE prepackaged for CODE: a handler whose answer to CODE is the supplied instance that is a CODE.
 Solutions/04_Foundations--Control_Flow/README.md	[PASSIVE] is written: your prediction is written down, the run prints CODE, and you can say which slot the surviving CODE occupies and why the loop skipped it.
 Solutions/04_Foundations--Control_Flow/README.md	[PASSIVE] is written: your prediction is written down, the swapped CODE prints CODE, and you can say what a single value of CODE would have to do for the order of the two CODE blocks to change the output.
