@@ -416,8 +416,10 @@ so the call type-checks only when the cases above it have eliminated every membe
 The inferred type is what remains after those cases narrow `note`:
 a `Webhook` that is none of the three handled types.
 
-One new channel produces two diagnostics because adding a type to the match version requires a new `case` in every function that matches on the union,
+Adding a type to the match version requires a new `case` in every function that matches on the union,
 as the chapter describes.
+`render()` and `cost()` both match on `Notification`,
+so one new channel produces two diagnostics.
 
 Before you move on, name what separates your attempt from this one:
 a different design, a detail, or an equivalent alternative.

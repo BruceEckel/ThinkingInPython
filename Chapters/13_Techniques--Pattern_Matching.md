@@ -723,8 +723,9 @@ print(describe(301))
 #: Status 301
 ```
 
-The `or` treats a falsy value from the table like the `None` of a missing key,
-but every value in `STATUS` is a nonempty string.
+The `or` treats a falsy value from the table like the `None` of a missing key.
+Every value in `STATUS` is a nonempty string,
+so only a missing status reaches the f-string.
 
 A literal `match` compiles to a chain of comparisons, one per `case`,
 so its running time grows with the number of cases.
