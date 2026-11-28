@@ -822,9 +822,9 @@ The type's author need not hear that your protocol exists.
 This chapter emphasizes protocols because of that independence.
 
 The same independence hides membership.
-Nothing in a class's own source names the protocols it satisfies,
-so you cannot grep a codebase for every type that implements one,
-the way you can search for subclasses of a base class.
+A class's own source names its base classes but not the protocols it satisfies.
+You can grep a codebase for the subclasses of a base class,
+but not for every type that implements a protocol.
 
 #### One Class, Many Protocols
 
