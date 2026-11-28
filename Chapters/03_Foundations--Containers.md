@@ -188,8 +188,8 @@ print(xs)
 #: [2, 4]
 ```
 
-Each `remove()` shifts the following elements one place to the left,
-and the loop then advances its index,
+Each `remove()` shifts the following elements one place to the left.
+The loop then advances its index,
 so it steps over the element that moved into the vacated slot.
 The loop runs to its end as if it had visited every item.
 Build a new list, with a comprehension that keeps the items you need,
@@ -629,8 +629,8 @@ O(1) describes work that stays the same as `n` grows.
 Searching the `list` is O(n) and searching the `set` is O(1),
 so the gap keeps widening as `n` grows.
 At ten times the size the `list` search takes roughly ten times as long,
-while the `set` search takes about the same time,
-so `large_gap` comes out bigger than `small_gap`.
+while the `set` search takes about the same time.
+So `large_gap` comes out bigger than `small_gap`.
 
 `missing` holds a value absent from both containers, on purpose.
 Searching for an absent item is the `list`'s worst case,
@@ -907,8 +907,8 @@ except AttributeError as e:
 
 The type checker reports an attempt to modify an immutable container before the program runs.
 The listings in this section make that attempt on purpose,
-to show the exception Python raises when the program runs,
-so each such line carries a `# type: ignore` comment.
+to show the exception Python raises when the program runs.
+So each such line carries a `# type: ignore` comment.
 That comment silences the type checker for its line.
 
 Use the immutable form whenever a container should stay the same after you build it.
