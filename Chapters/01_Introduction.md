@@ -175,8 +175,8 @@ That project carries the MIT license, so you can use and change its code.
 asks how much Effect tracking Python's `Annotated` type can express without a library,
 and [An Effect Checker](https://github.com/BruceEckel/effect-checker/blob/main/docs/effect_checker.md)
 builds a checker for those annotations.
-The checker works without type inference,
-resolving a call by its name and by its receiver's type,
+The checker works without type inference.
+It resolves a call by its name and by its receiver's type,
 where the source writes that type out or makes it evident.
 
 ## The Examples
@@ -197,8 +197,8 @@ Some are modules that another listing imports.
 The `test_*.py` files hold tests that `pytest` runs.
 All of these files, tests included,
 live in the `Examples/` directory of the [source repository](https://github.com/BruceEckel/ThinkingInPython),
-one folder per chapter,
-so the listing starting with `# tracer.py` in [Decorators](14_Techniques--Decorators.md#maintaining-the-wrapped-interface)
+one folder per chapter.
+So the listing starting with `# tracer.py` in [Decorators](14_Techniques--Decorators.md#maintaining-the-wrapped-interface)
 is the file `Examples/14_Techniques--Decorators/tracer.py`.
 
 A helper that more than one chapter uses carries a `utils/` path in its filename comment,
@@ -277,8 +277,8 @@ because a pattern shows its value only in a program you build yourself.
 
 When a change breaks the code, read the traceback closely.
 It underlines the failing part of the line,
-down to the one operation in a long expression,
-and ends with a suggestion when you misspell a name, an attribute,
+down to the one operation in a long expression.
+The traceback ends with a suggestion when you misspell a name, an attribute,
 or a keyword argument, such as `Did you mean: 'count'?` for a name.
 
 Each chapter's Exercises section links to that chapter's solutions.
