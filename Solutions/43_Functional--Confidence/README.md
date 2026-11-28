@@ -207,8 +207,8 @@ a sort that drops the last element fails idempotence and the oracle and passes t
 <details>
 <summary>Solution</summary>
 
-If you write the oracle as `assert sorted(xs) == sorted(xs)`, the test passes,
-and it keeps passing for a sort that drops the last element,
+If you write the oracle as `assert sorted(xs) == sorted(xs)`, the test passes.
+It keeps passing for a sort that drops the last element,
 because both sides of `==` share the bug.
 A property that restates the implementation agrees with every bug in it.
 The solution therefore checks `sorted()` against `insertion_sort()`,
@@ -676,8 +676,8 @@ by reading state hidden from the caller.
 
 **Take the time without declaring it.**
 The substitution that breaks `stale()` is replacing a call with the answer it just gave.
-`made` is midnight on 1 January 2020,
-and on that day `stale(made, timedelta(hours=12))` returns `False` at 11:00 and `True` at 13:00,
+`made` is midnight on 1 January 2020.
+On that day `stale(made, timedelta(hours=12))` returns `False` at 11:00 and `True` at 13:00,
 so writing down `False` and substituting it changes the program the moment the clock passes noon.
 
 **Take a setting without declaring it.**
@@ -812,8 +812,8 @@ The difference shows in what each version repeats.
 because each `case` pattern destructures the `Err` and matches the error inside it.
 
 The `return` at `[1]` is also weaker than the `match`'s `case Err(error)`.
-That `return` is a fallthrough rather than a branch stating what it matches,
-so to deduce that `result` is an `Err`,
+That `return` is a fallthrough rather than a branch stating what it matches.
+To deduce that `result` is an `Err`,
 a reader must rule out the `Ok` branch above.
 
 In the error branches,

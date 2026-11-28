@@ -282,8 +282,8 @@ You decide how far up the spectrum to go.
    or the type written for data arriving from outside the program.
    The theorem holds only for the code where the checker verifies every type.
    Running `ty` over the examples in this book reports mistakes such as an argument of the wrong type,
-   a misspelled attribute, or a possibly-`None` value used without a check,
-   and that is most of what this rung offers.
+   a misspelled attribute, or a possibly-`None` value used without a check.
+   Reporting those mistakes is most of what this rung offers.
 4. Above that is [*property-based testing*](#property-based-testing).
    You state a law the code must obey,
    then check it against many generated inputs.
@@ -425,7 +425,7 @@ the smallest code point on which the two decodings disagree.
 Decoding those two bytes as Latin-1 returns two characters where one went in
 (`[1]`), so the round trip returns `'Â\x80'` instead of `'\x80'`.
 That code point is the unusual Unicode the hand-written loop's alphabet excludes.
-Hypothesis finds it by calling `decode()` and comparing results,
+Hypothesis finds that code point by calling `decode()` and comparing results,
 without reading its body.
 
 `derandomize=True` seeds the search from a hash of the test function,
@@ -449,7 +449,7 @@ Sorting produces an ordered list.
 *Idempotence* states that running an operation twice gives the same result as running it once.
 Sorting a sorted list returns the same order.
 An *oracle* states that two implementations agree.
-The simple version you can check by reading matches the fast one.
+The simple version, which you can check by reading, matches the fast one.
 `parallel_pure.py`'s `assert parallel == serial` makes that claim about `map()` and `pool.map()`.
 
 Avoid a law that restates the implementation.
