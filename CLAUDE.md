@@ -915,6 +915,26 @@ That day the book read Flesch-Kincaid 8.3 over 94 files, from 6.9
 (chapter 38) to 10.0 (chapters 25 and 33), and `HighLevel.md`, written
 for grade 8, read 5.4. The formulas count sentence length and word
 length, so a grade measures the sentences, not the ideas in them.
+The first clarity passes driven by it ran on 2026-11-26 (chapter 46)
+and 2026-11-28 (chapters 44, 45, and 47, one `prose-clarity-opus`
+agent per chapter, with the brief and the scripts in
+`build/reading-2026-11-28/`). A worklist is each section above grade
+8 under `--code it`, plus each sentence of 30 words or more outside
+those sections. Exercise statements, hints, and done-when criteria
+stay as written, and so does a protected line: one that `git blame`
+gives to a commit with no `Co-Authored-By` trailer dated 2026-09-01
+or later (before September Bruce committed assisted work himself, so
+a missing trailer says nothing there), or one that shares a run of
+seven words with `bruce_edit_db.md`, a CLAUDE.md, or a skill. The
+second pass read 41 long sentences and 12 sections and changed 21
+passages, which Bruce read on the Reading-Level Rewrites page and
+kept. Eight repairs ended a sentence at its claim (C114 in
+`bruce_edit_db.md`), and five put a noun where a pronoun had two
+candidates. Sections above grade 8 went from 12 of 75 to 10, so the
+grade picks the places and the sentence test decides. A record
+script proved the page complete: with whitespace collapsed, HEAD
+plus the cards equals the working file. The book has 487 sentences
+of 30 words or more.
 `tip italics` (`tools/italics.py`, 2026-10-23) lists italics that break
 the introduce-once rule: `[EMPHASIS]` a span of function words ("*is*",
 "defers *how*"), `[REPEAT]` a term italicized again in the same file,

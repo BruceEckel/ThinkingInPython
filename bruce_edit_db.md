@@ -568,6 +568,19 @@ already stated nearby, as in a summary sentence that closes a section.
   unpredictable to a reader who sees only its signature. That reader
   must ask:". "Hard to understand" was a verdict over four questions
   that each ask whether a reader can say in advance what a call does.
+- `47_Effects--Stateless_in_Practice` 2026-11-28, the session's
+  repair inside the reading-level pass, approved on the Reading-Level
+  Rewrites page: "`catch_all()` absorbs it into the result union, so
+  the guard must be code that reads the result: an annotation ..., or
+  a `match` that ends with `assert_never()`. Without such a guard,
+  ..." -> "`catch_all()` absorbs it into the result union. The type
+  checker then reports an error only in code that reads the result:
+  ... Without such code, ...". "The guard" was a role with no earlier
+  mention, standing where the passage could say what the type checker
+  does. The `catch()` half of the paragraph says it that way ("the
+  type checker reports an error at the `yield from`"), Solutions
+  exercise 11 shows the report for the annotation, and a `ty` probe
+  showed it for the `match`.
 
 **Home.** literal (Accrued patterns and the "Vague descriptions"
 section), the pass that owns figures; deep-review (prose pass, "Vague").
@@ -776,6 +789,60 @@ reads the others as "prefer the noun" will overshoot.
   it, them, this, and that found 21 others; "### Watching It Happen"
   in chapter 38 is the one whose "it" has no noun in the heading,
   left for Bruce. 36 sightings, 7 chapters.
+- Reading-level pass 2026-11-28, chapter 44: four pointers in
+  sentences the survey listed for their length, each approved on the
+  Reading-Level Rewrites page.
+  - "Tracking supplies that knowledge. With it you know what a
+    function does: whether it is safe to run in parallel with
+    another, and what it does when you call it twice in a row." ->
+    "With tracking, you know what a function does: ...". The first
+    "it" had "tracking" and "that knowledge" as candidates, and the
+    next three "it"s mean the function. The comma is the session's:
+    "With tracking you know" read "tracking you" as a verb and its
+    object, so a noun put in for a pronoun is reread as a new
+    sentence.
+  - "`Unit` is what it produces on success." -> "`Unit` is what
+    `greet` produces on success." The nearest noun was "each console
+    layer".
+  - "To delay the binding of `ask` to an implementation, it must
+    delay the call itself, so it builds a description now and runs it
+    later." -> "... the library must delay the call itself, so it
+    builds a description now and runs that description later." Three
+    "it"s, two referents.
+  - "..., and the compiler's ordinary type checking tracks it from
+    there." -> "The compiler's ordinary type checking tracks that
+    information from there." (R67 has the split.)
+  40 sightings.
+- `47_Effects--Stateless_in_Practice` 2026-11-28, the nine unjudged
+  `[HEAD]` hits for "the channel", Bruce: 'Write "the error channel"
+  or "the Ability channel" where a reader could pick the other one,
+  and record the keeps.' Five rewritten and four kept. A reader could
+  pick the other channel where the passage had it in play.
+  - The opening list used the bare term for both channels, two
+    bullets apart: "read and write through the channel" -> "through
+    the Ability channel"; "A failure that enters the channel as a
+    value" -> "enters the error channel as a value". "The whole
+    channel" later in that item stays, after its full term.
+  - "the decorator lifts what they raise into the channel" -> "into
+    the error channel", one sentence before "so it declares no
+    Ability". The chapter's earlier sentence has the full term:
+    "`@throws` lifts the `Drained` it raises into the error channel."
+  - "`catch_all()` takes what the channel declares:" -> "what the
+    error channel declares:", the first sentence under a heading
+    that says "the Whole Channel", in a subsection that goes on to
+    "The orders differ in the Ability channel".
+  - "`report()`'s named `catch()` leaves it in the channel" -> "in
+    the error channel", ten lines after that Ability channel
+    sentence.
+  The keeps: "takes all three from the channel's declaration", one
+  sentence after "all three errors"; "the failures `@throws` lifted
+  into the channel", with "failures" in the sentence and the error
+  channel named in the paragraph before; "what the channel holds at
+  the point of decoration", two sentences after "stays in the error
+  channel"; and "The channel carries only what you put into it",
+  which is true of both channels, in a section that makes the point
+  for both sides.
+  45 sightings, 8 chapters.
 
 **Home.** the `antecedents` skill, as a keep-when (its "zero ambiguous
 pointers, not zero pronouns" line). Not a separate sweep. Promoted
@@ -1196,6 +1263,16 @@ separate sentences"):
   splits at colons reads the left side first: an abstract verb whose
   content the right side supplies keeps its colon, and two sentences
   of that form can take one.
+- `44_Effects--Effect_Management` 2026-11-28 (the reading-level
+  pass, the session's repair, approved on the Reading-Level Rewrites
+  page): "Even `greet()` grows: it cannot call `ask` and then `tell`,
+  because each call produces a description, not a value, so a `for`
+  comprehension chains the two descriptions into one." -> "Even
+  `greet()` grows. It cannot call `ask` and then `tell`, because each
+  call produces a description, not a value. So a `for` comprehension
+  chains the two descriptions into one." "Because" fits after the
+  colon, and three clauses followed it, which is the weight tell.
+  C114 has the chain.
 
 **Home.** this file only; the 2026-09-12 sweep is recorded in project
 memory `colon-splice-audit-completed`. Promoted at Bruce's call
@@ -1779,6 +1856,13 @@ and apply those descriptions to a sweep of the book").
   the sequence `composing.py` repeats at every step, written once." ->
   "`bind()` is one copy of the sequence that `composing.py` repeats at
   every step."
+- `44_Effects--Effect_Management` 2026-11-28 (the reading-level
+  pass, approved on the Reading-Level Rewrites page): "A native
+  system's standard library declares its Effects in its own
+  signatures, written once, so no second copy exists." -> "...
+  declares its Effects once, in its own signatures, so no second copy
+  exists." The fourth "written once", and the lightest repair: the
+  measure moves beside its verb.
 
 **Home.** straighten (Accrued patterns).
 
@@ -2250,7 +2334,7 @@ item per bullet, numbered when the order matters.
 three jobs: it measures, it decides which changes to announce, and it
 notifies the responders" stayed inline.
 
-**Sightings.** 7, two chapters. Promoted 2026-10-21 (P3 on the chapter 44 page). First 4, one chapter (`30_Patterns--Observer`, the pass
+**Sightings.** 9, four chapters. Promoted 2026-10-21 (P3 on the chapter 44 page). First 4, one chapter (`30_Patterns--Observer`, the pass
 2e61b3e7..HEAD, approved on the fault-review page 2026-10-11)
 - Bruce's hand, twice: "Testing confirms that X, that Y, that Z." ->
   "The test file confirms that:" with one bullet per clause
@@ -2268,6 +2352,22 @@ notifies the responders" stayed inline.
 - `45_Effects--Generators` 2026-11-01, Bruce: "make bullets": two
   sentences describing `throw(exc)` and `close()` in parallel -> a
   two-item list under a colon.
+
+- `46_Effects--Stateless` 2026-11-28, Bruce's choice between two
+  proposed versions, three sentences or a list: "[Generators] covers
+  the three-parameter `Generator` annotation, a driver that answers a
+  generator's requests one `send()` at a time, and `yield from`,
+  which composes generators and evaluates to the inner generator's
+  return value." -> "[Generators] covers three topics you need here:"
+  and one bullet for each. The items are noun phrases, and two of
+  them carry a clause, which is the weight this rule's test asks for.
+  The three-sentence version needed a subject for each sentence, and
+  the chapter was the one subject available, so two sentences opened
+  by pointing back at it. A count in the lead-in bounds the set:
+  "covers three topics" alone would say chapter 45 has three, so the
+  lead-in keeps a restriction ("you need here"). C113 has the first
+  form of that restriction, which Bruce flagged. The opening's grade
+  under `tip reading-level ARGS="--code it"` went from 9.5 to 8.4.
 
 **Home.** this file; the deep-review skill (structural).
 
@@ -3869,7 +3969,7 @@ never splits a sentence on the list alone.
 it"); a consequence, which takes "so"; a deliberate pairing of two
 parallel facts ("X is young, and Y is demanding").
 
-**Sightings.** 4, 3 chapters. Promoted by Bruce 2026-11-15 (his "do
+**Sightings.** 6, 4 chapters. Promoted by Bruce 2026-11-15 (his "do
 the suggestions"); was C42. The global CLAUDE.md bullet and the
 straighten pass had the rule in force before that, and the promotion
 adds it to `/bruce-edit-apply`. The first two were approved as P6 on
@@ -3895,6 +3995,19 @@ the chapter 44 page, 2026-10-21:
   its caller, and the second clause's two pronouns had both nouns as
   candidates (R12). The split gave the second clause a subject
   position for "The calling generator" and room for the noun.
+- Reading-level pass 2026-11-28, two, each approved on the
+  Reading-Level Rewrites page:
+  - `44_Effects--Effect_Management`: "..., so the library encodes
+    Effect information into the return type of every function, and
+    the compiler's ordinary type checking tracks it from there." ->
+    "... of every function. The compiler's ordinary type checking
+    tracks that information from there."
+  - `47_Effects--Stateless_in_Practice`: "You can skip the accessor
+    and write `yield from Ask(...)` inside `greet()`, and both the
+    program and the type checker still work, because ..." -> "...
+    inside `greet()`. Both the program and the type checker still
+    work, because ...". The subject changes from "you" to the program
+    and the type checker, and a reason hangs on the second clause.
 
 **Home.** CLAUDE.md (global, the "and" bullet) | straighten (Accrued
 patterns) | `[AND]` and `[AND+REL]` in `tools/sentence_shapes.py` |
@@ -5389,6 +5502,14 @@ Claude-written (88d89eff), Bruce: "jumbled":
   delivered and chooses what to do next" -> "From the value that
   `send()` delivered, the body chooses what to do next"; nine more in
   chapters 08, 43, 44 and Solutions 12, 14, 28, 29, 45
+- Solutions `45_Effects--Generators` 2026-11-28 (the reading-level
+  pass, approved on the Reading-Level Rewrites page): "`yield from
+  inner` relays every request `inner` yields up to `drive()` and
+  passes every answer back down" -> "relays every request from
+  `inner` up to `drive()` and passes every answer back down". The
+  clause's verb took the main clause's particle as well ("yields
+  up"). A preposition phrase in place of the clause leaves one
+  subject for both verbs.
 
 **Home.** ambiguity (coordination entry, Accrued shapes) |
 `tools/sentence_shapes.py` `[REL+AND]` | this file.
@@ -7919,6 +8040,104 @@ Proposals page 2026-11-26 and approved by Bruce
 **Promotion.** Proposed: two chapters.
 
 **Home.** `literal` (Accrued patterns) | this file.
+
+### C113. A relative clause with no "that" does not open on a phrase that reads as a time or a place
+
+**Test.** After an object noun, a relative clause drops "that" and
+opens with "this", "each", or "every" and a noun that also names a
+time or a place: chapter, section, call, run, time. Cover the
+sentence from the clause's verb on. If what is left is a complete
+sentence ("[Generators] covers three topics this chapter", as in
+"covers three topics this week"), the reader has taken the phrase as
+an adverbial, and the verb arrives with no subject. Write "that", or
+give the clause a subject that cannot be an adverbial ("you"). Check
+the verb against the noun as well: a chapter does not "use" a topic.
+
+**Keep when.** The clause sits in the subject, before any main verb
+("The vocabulary this chapter builds,"). The noun is definite and
+needs its clause ("the part this chapter replaces"). The clause opens
+on a pronoun or a name ("the value it returns").
+
+**Sightings.** 1
+- `46_Effects--Stateless` 2026-11-28, Claude-written, the lead-in of
+  the list Bruce chose for the opening (R45). Bruce: 'fix " this
+  chapter uses" which is awkward'. "[Generators] covers three topics
+  this chapter uses:" -> "[Generators] covers three topics you need
+  here:". He did not say what made it awkward. The test above is my
+  reading: the adverbial, and the verb's fit.
+- The grep that day (a noun, then "this", "each", "every", or "that",
+  then one of those nouns and a verb, both trees) found 26 lines.
+  Three have the shape and stand unedited: chapter 30, "covers the
+  mechanics this section uses:"; chapter 12, "lets in the illegal
+  values this chapter exists to keep out"; Solutions 42, "take the
+  type parameters each call needs". Chapter 35's "The CPython build
+  this book uses caches up to 1024" is a neighbor: the clause's verb
+  and the main verb meet, and "uses caches" reads as a verb and its
+  object.
+
+**Home.** `ambiguity` (Accrued shapes) | this file.
+
+### C114. A claim that carries two more clauses ends at the claim
+
+**Test.** One sentence of about 30 words or more holds a claim and
+then two more clauses on "so", "because", "while", or "and", with at
+least two subjects among the three. The reader holds the claim while
+sorting out which clause depends on which. End the sentence at the
+claim. The consequence opens the next sentence and keeps its
+connective ("So a second caller can ...", "`run()` then returns
+`None`, so ..."), or the fact stands alone and its condition leads
+the next sentence ("Under the wider `SendType`, ...").
+
+**Keep when.** A claim and one consequence that read at one pass ("X,
+so Y"): the pass kept "If you fork and wait inside a single loop,
+each `wait()` blocks on the task the same iteration just created, so
+the sleeps run one after another ...". Three clauses with one
+subject. A sentence the next one points at ("in that sentence"). A
+colon that introduces a list.
+
+**Sightings.** 8, three chapters, from the reading-level pass of
+2026-11-28 (three Opus agents and the session), each approved by
+Bruce on the Reading-Level Rewrites page
+- `44_Effects--Effect_Management`: "That makes a suspended generator
+  a continuation you can resume once or discard, but not resume
+  twice, because a paused generator holds the one copy of its
+  position and local variables." -> "... resume once or discard. You
+  cannot resume it twice, because ...". Also "Even `greet()` grows:
+  ..." (R21 has the pair).
+- `45_Effects--Generators`: "..., the driver calls `throw()` with the
+  exception the attempt raises, so the generator learns which failure
+  occurred and chooses what to do about it." -> "... the attempt
+  raises. From that exception, the generator learns which failure
+  occurred and chooses what to do about it." In Solutions:
+  "`interview()` binds each received value to a local annotated
+  `Answer`, so under the wider `SendType` the type checker rejects
+  all three assignments as `invalid-assignment`, and the generator
+  would need a `None` test at each `yield`." -> "... annotated
+  `Answer`. Under the wider `SendType`, the type checker rejects
+  ...".
+- `47_Effects--Stateless_in_Practice`: "The Effect version separates
+  the handling from the logic, so a second caller can catch the same
+  three failures and choose different messages, retry the whole
+  pipeline, or let one failure through to the edge, while the
+  pipeline stays as written." -> "The Effect version separates the
+  handling from the logic. So a second caller can ...". Also the
+  fourth-error sentence ("When ..., ..., so ... and ...") and, in
+  Solutions, the `retry()` sentence (a participle, "because", and
+  "while") and the `StopIteration` sentence (an appositive, "so", and
+  "and").
+- How a pass finds it: `tip reading-level CH=NN ARGS="--code it
+  --target 8 --longest 40"` lists each file's longest sentences. The
+  worklists for chapters 44, 45, and 47 held 41 sentences of 30 words
+  or more and 12 sections above grade 8, with exercise statements,
+  hints, done-when criteria, and the author's own lines set aside,
+  and eight repairs had this shape. The book has 487 sentences of 30
+  words or more, 288 in chapters and 199 in Solutions files, before
+  anything is set aside.
+
+**Promotion.** Proposed: three chapters.
+
+**Home.** `straighten` (Accrued patterns, "The overloaded sentence") |
+this file.
 
 ## Retired
 

@@ -508,3 +508,23 @@ Shapes Bruce flags that the catalog above did not name, dated, with the sentence
   Grep the scope for `predictable (from|by)` and read each "-able
   from".
   C111 in `bruce_edit_db.md`.
+- 2026-11-28, chapter 46: a relative clause with no "that", opening
+  on a phrase that reads as a time or a place.
+  "[Generators] covers three topics this chapter uses:" (Bruce: 'fix
+  " this chapter uses" which is awkward'; the sentence was Claude's,
+  the lead-in of a list he had just chosen for the opening).
+  "Covers three topics this chapter" is a complete sentence, as
+  "covers three topics this week" is, so "uses" arrives with no
+  subject. The verb is a second fault: a chapter does not use a
+  topic.
+  Cover the sentence from the clause's verb on. If the rest stands,
+  write "that", or give the clause a subject that cannot be an
+  adverbial: "covers three topics you need here:".
+  Keep the clause in subject position ("The vocabulary this chapter
+  builds,") and after a definite noun that needs it ("the part this
+  chapter replaces").
+  Grep the scope for
+  `\w+ (this|each|every) (chapter|section|call|run|time) \w+s\b`
+  and apply the cover test to each line.
+  He did not say what made it awkward, so the test is Claude's
+  reading. C113 in `bruce_edit_db.md`.

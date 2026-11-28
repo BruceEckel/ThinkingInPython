@@ -216,6 +216,15 @@ each pass hands the next one less to do.
    An exception to a universal goes behind the claim ("No syntax in
    a Python class body allocates a per-object field, apart from
    `__slots__`, which comes up below").
+   A claim that carries two more clauses on "so", "because",
+   "while", or "and" ends at the claim, and the consequence keeps its
+   connective at the head of the next sentence ("separates the
+   handling from the logic, so a second caller can ..., while the
+   pipeline stays as written" -> "... from the logic. So a second
+   caller can ...", C114). `tip reading-level CH=NN ARGS="--code it
+   --target 8 --longest 40"` lists the candidates, the sentences of
+   30 words or more and the sections above grade 8. A claim with one
+   consequence that reads at one pass stays.
 4. `cohesion`: old before new, one topic string per paragraph, R29's
    one primary concept per paragraph. A sentence after a walkthrough
    that reports what a figure or flowchart in a cited source shows,
@@ -576,7 +585,14 @@ each pass hands the next one less to do.
    results", C111). The "from" phrase reads as evidence or as cause,
    and `roll()` takes no arguments. Grep the scope for
    `predictable (from|by)` and read each "-able from" for who cannot
-   tell what.
+   tell what. A relative clause that drops "that" and opens on a
+   phrase that reads as a time or a place ("covers three topics this
+   chapter uses", Bruce: 'fix " this chapter uses" which is awkward'
+   -> "covers three topics you need here", C113): cover the sentence
+   from the clause's verb on, and if the rest stands ("covers three
+   topics this chapter"), write "that" or give the clause a subject
+   that cannot be an adverbial. Grep the scope for
+   `\w+ (this|each|every) (chapter|section|call|run|time) \w+s\b`.
 7. `activate`: passives with a natural actor, nominalizations,
    metadiscourse, empty frames, tense drift (a relative-clause past
    in a sentence about standing behavior included: "the value that
@@ -662,6 +678,14 @@ scope's line range:
 
 - `tip negatives CH=NN` (for `positive`)
 - `tip pointers CH=NN` (for `antecedents`)
+- `tip reading-level CH=NN ARGS="--code it --target 8 --longest 40"`
+  (for `straighten` and `antecedents`: each section above grade 8,
+  and each sentence of 30 words or more, C114; exercise statements,
+  hints, and done-when criteria stay as written; the grade picks the
+  place and the pass's test decides: the 2026-11-28 pass over
+  chapters 44, 45, and 47 read 41 long sentences and 12 sections and
+  changed 21 passages, eight at a claim with two more clauses and
+  five at a pronoun with two candidates)
 - `tip positional CH=NN ARGS=--survey` (for `ambiguity`: `count+unit`,
   the survey hits on `call` and `time`, `construct xN`, `ordinal+span`;
   for `alternative`: `survey alternative`, a sentence in a walkthrough

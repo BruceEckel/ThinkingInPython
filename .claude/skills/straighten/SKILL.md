@@ -504,3 +504,25 @@ before/after pair, and it becomes part of every future pass.
   Grep the scope for
   `^(Besides|Apart from|Aside from|Beyond|In addition to) `.
   R71 in `bruce_edit_db.md`.
+- **A claim that carries two more clauses.**
+  "The Effect version separates the handling from the logic, so a
+  second caller can catch the same three failures and choose
+  different messages, retry the whole pipeline, or let one failure
+  through to the edge, while the pipeline stays as written."
+  (the reading-level pass, 2026-11-28; Bruce kept all 21 of its
+  edits on the Reading-Level Rewrites page, and eight had this shape)
+  A claim, then "so", "because", "while", or "and" twice more, with
+  two subjects or three: the reader holds the claim while sorting out
+  which clause depends on which.
+  End the sentence at the claim. The consequence opens the next
+  sentence and keeps its connective: "The Effect version separates
+  the handling from the logic. So a second caller can ...".
+  Keep a claim with one consequence that reads at one pass, three
+  clauses with one subject, and a sentence the next one points at.
+  `tip reading-level CH=NN ARGS="--code it --target 8 --longest 40"`
+  lists the candidates: read each sentence of 30 words or more, and
+  each section above grade 8.
+  The grade picks the place and does not judge the sentence. Five of
+  that pass's 21 repairs changed no sentence boundary: they put a
+  noun where a pronoun had two candidates (R12).
+  C114 in `bruce_edit_db.md`.
