@@ -298,8 +298,8 @@ so `score` still prints as `'92'`.
 `quoted()` reverses the roles of `shout()`'s two branches.
 `shout()` changes the literal text and passes each value through,
 while `quoted()` changes each value and passes the literal text through.
-Iterating over a template yields a `str` for text the author typed and an `Interpolation` for a value the program supplied,
-so a two-branch `if`, rather than a parser, decides what to do with each piece.
+Iterating over a template yields a `str` for text the author typed and an `Interpolation` for a value the program supplied.
+So a two-branch `if`, rather than a parser, decides what to do with each piece.
 
 You cannot post-process an f-string this way,
 because an f-string produces a finished `str`,

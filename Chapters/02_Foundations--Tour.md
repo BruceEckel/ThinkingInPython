@@ -3,10 +3,10 @@
 > You know a language,
 > and Python differs from it in a few places that matter more than the syntax.
 
-This chapter and the ones that follow give a programmer's tour of Python:
-syntax and the built-in numbers, strings, and `None` here, then containers,
-control flow, functions, modules, classes, static typing, class attributes,
-and object cleanup.
+This chapter and the ones that follow give a programmer's tour of Python.
+The tour starts here with syntax and the built-in numbers, strings, and `None`,
+then moves on to containers, control flow, functions, modules, classes,
+static typing, class attributes, and object cleanup.
 The tour assumes you have programming experience.
 Find supplementary information in [the official language documentation](https://www.python.org/doc/).
 
