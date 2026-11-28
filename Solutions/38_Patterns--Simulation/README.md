@@ -123,9 +123,9 @@ and `run()` returns.
 If you call `next(self.claim_results)` without the `False` default,
 the fake works for the rat's first turn and fails on its second.
 In that version the fifth `claim()` finds the script empty,
-so `next()` raises a `StopIteration` inside the coroutine,
-and Python turns it into a `RuntimeError` ("coroutine raised StopIteration")
-that fails the test.
+so `next()` raises a `StopIteration` inside the coroutine.
+Python turns that `StopIteration` into a `RuntimeError`
+("coroutine raised StopIteration") that fails the test.
 
 Before you move on, name what separates your attempt from this one:
 a different design, a detail, or an equivalent alternative.
@@ -1124,7 +1124,7 @@ Choosing the closest food each time is a greedy choice.
 It compares the lengths of the next leg alone.
 In some mazes the closest food leads to a longer total walk.
 Two pieces of food can sit close together down one dead-end corridor while a third sits one step nearer in the opposite direction,
-with the rest of the food far beyond it.
+with the rest of the food far beyond that third piece.
 Taking the single near piece first means walking to it,
 back past the start to the corridor,
 and then past the start again toward the rest.
@@ -1395,8 +1395,8 @@ so you can read the mode numbers straight off the picture.
 
 The plate's own field subtracts one product from another,
 `cos(mπx)cos(nπy)` minus `cos(nπx)cos(mπy)`.
-Each product separates on its own,
-but their difference does not factor into a function of `x` times a function of `y`.
+Each product is a function of `x` times a function of `y`,
+but their difference does not factor that way.
 The difference is zero along the curves where the two products agree,
 so the original figures are diagonals, crosses, and rings rather than a grid.
 The subtraction comes from the physics the chapter's formula approximates,
