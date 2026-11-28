@@ -1958,6 +1958,53 @@ tip protected CH=44 ARGS="--out build/p44.txt"     # also write the list
 tip protected CH=44 ARGS="--since 2026-10-01"      # a later cut-off
 ```
 
+## reading_pass.py
+
+The driver for a reading-level clarity pass, the one
+`tools/data/reading_level_brief.md` describes. A pass sends one
+`prose-clarity-opus` agent to each chapter, and each agent records the
+passages it changes in `changesNN.json`. This tool prepares the pass,
+checks the records, applies the session's repairs, and writes the commit
+messages. Its four subcommands share a scratch folder, `--dir`, which
+defaults to `build/reading-pass`. No gate runs it, and the four tasks
+are in `verify_targets.EXCLUDED`, because each needs a pass in progress.
+
+`prep` writes, for each chapter, the worklist from `reading_level.py`,
+the protected lines from `protected_lines.py`, the output of `tip prose`
+before any edit, the chapter's italic terms, and the agent's prompt,
+`promptNN.md`. The notes in a prompt come from
+`tools/data/reading_pass_notes.toml`, by part (the names in
+`build_site.PARTS`, with `intro` for chapter 01) and by chapter. It
+then writes `summary.json` and `launch.txt`, the short prompt for each
+agent. `--direct` words the prompts for fixes that go in with no review
+page. A chapter with an open `edit-start-NN` tag is the author's, so
+`prep` skips it and exits 1, unless `--include-open` is given.
+
+`check` reads each record and verifies it four ways against the base
+text (`--base REV`, default HEAD) and the working file. Every `before`
+occurs in the base text and every `after` in the working file. The
+base text with each replacement applied equals the working file, so the
+record holds the whole diff. No changed line is protected. No heading,
+listing, block quote, or figure line differs. It writes each change to
+`reviewNN.txt`, and it exits 1 when a chapter has a problem. `--stats`
+prints the totals, and `--cards` writes `cards.json` for a review page.
+
+`fix` applies the repairs in `DIR/fixes.json` and updates the record
+entry each one touches. `commit` writes `commitNN.txt` for each chapter
+from its record, with the trailer from `--model`, and `--commit` stages
+each chapter's files by name and commits them.
+
+The git access and the subprocess runner are parameters of each
+function, so the tests inject them and need no repository.
+
+```
+tip reading-pass-prep CH="02-10" ARGS=--direct     # inputs and prompts
+tip reading-pass-check                             # every chapter in DIR
+tip reading-pass-check ARGS="--base bafe6a3f --stats" DIR=build/reading-rest-2026-11-28
+tip reading-pass-fix                               # DIR/fixes.json
+tip reading-pass-commit MODEL="Claude Opus 5.5"    # messages; ARGS=--commit commits
+```
+
 ## check_all.py
 
 The checks below each have their own script and their own `tip` target,
