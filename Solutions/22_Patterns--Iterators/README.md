@@ -909,8 +909,8 @@ You can say which lines of `flatten_loop()` change.
 <summary>Solution</summary>
 
 If you add `str` to the `isinstance()` test but leave the return type as `Iterator[int]`,
-the program prints `[1, 'ab', 2]` and `[1, 'ab', 2, 3]`, as the solution does,
-and `ty` reports an `invalid-yield` at `yield item`,
+the program prints `[1, 'ab', 2]` and `[1, 'ab', 2, 3]`, as the solution does.
+In that version, `ty` reports an `invalid-yield` at `yield item`,
 whose type is now `int | str`.
 The solution widens the return type with the test,
 so the annotation declares every kind of leaf the function yields.
@@ -1129,8 +1129,8 @@ A generator can pass over an item.
 A generator pauses inside its `for` loop at each `yield` and resumes there on the next call,
 so the loop that skips is the loop that yields.
 A class's `__next__()` starts over at the top on every call,
-and every call must return a value or raise `StopIteration`,
-so `SkippingIterator` needs a loop written into the method to keep pulling until a match arrives.
+and every call must return a value or raise `StopIteration`.
+`SkippingIterator` therefore needs a loop written into the method to keep pulling until a match arrives.
 A `__next__()` that raises a `TypeError` is straight-line code.
 It reads one item and either returns that item or raises the exception.
 

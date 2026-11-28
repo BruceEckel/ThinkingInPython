@@ -224,9 +224,9 @@ print(list(Fibonacci(8)))
 ```
 
 The loop is gone.
-Its local variables `a` and `b` are the fields `_a` and `_b`,
-its `range(n)` counter is `remaining`,
-and `__next__()` tests that counter and advances the pair on every call,
+The local variables `a` and `b` of `fibonacci()` are the fields `_a` and `_b`,
+and its `range(n)` counter is `remaining`.
+`__next__()` tests that counter and advances the pair on every call,
 because the fields are the one place the position can live between calls.
 The generator keeps the loop.
 `yield a` suspends it with `a`, `b`, and the position in the `for` loop intact,
@@ -460,8 +460,8 @@ The branches of one `tee()` call also belong in a single thread.
 They share one buffer with no lock,
 so two threads advancing them at the same time can raise a `RuntimeError`.
 [Concurrency](19_Techniques--Concurrency.md#sharing-an-iterator-between-threads)
-covers `threading.concurrent_tee()`, the thread-safe version,
-along with what two threads get when they call `next()` on the same unguarded iterator:
+covers `threading.concurrent_tee()`, the thread-safe version.
+That section also shows what two threads get when they call `next()` on the same unguarded iterator:
 duplicate items from a class iterator, and a `ValueError` from a generator.
 
 ## Delegating with `yield from`
@@ -691,8 +691,8 @@ class TypedIterator[T](Iterator[T]):
 so `TypedIterator` defines `__next__()` and inherits `__iter__()`.
 
 The `dataclass` decoration carries `eq=False`.
-A mutable data class that generates `__eq__()` sets `__hash__` to `None`,
-so such a wrapper, unlike a built-in iterator or a generator,
+A mutable data class that generates `__eq__()` sets `__hash__` to `None`.
+Such a wrapper, unlike a built-in iterator or a generator,
 cannot go in a set or serve as a dict key.
 Field-by-field comparison is also the wrong question to ask about an iterator.
 Two wrappers over one source would compare equal as soon as their counts agree,
