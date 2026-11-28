@@ -222,8 +222,8 @@ Any code that reads the annotation searches the scope containing the function,
 while the class lives in the function's own locals.
 A type checker reports an unresolved reference,
 and `inspect.get_annotations()` raises a `NameError`.
-The annotation must name a type that code outside the function can reach,
-so a nested class forces a choice between dropping the annotation and defining a separate `Protocol` to name in its place.
+The annotation must name a type that code outside the function can reach.
+A nested class therefore forces a choice between dropping the annotation and defining a separate `Protocol` to name in its place.
 
 Privacy in Python is advice, not enforcement.
 [Rethinking Objects](20_Patterns--Rethinking_Objects.md#encapsulation-leaks)
@@ -506,7 +506,8 @@ adds the `__setattr__()` that forwards assignments.
 Python calls `__getattr__()` for every name it fails to find on the wrapper,
 an open set of names.
 The method's return type is the type of the attribute the inner object holds under each name,
-so `Any` is the one annotation that fits every name and still leaves the result usable.
+so the return type differs from one name to the next.
+`Any` is the one annotation that fits every name and still leaves the result usable.
 Delegation gives up static knowledge to forward every name,
 as it does throughout [*Surrogate*](25_Patterns--Surrogate.md#forwarding-with-getattr).
 
@@ -805,8 +806,8 @@ Use the lightest tool that fits:
   which the import system builds and caches for you.
 - If you want a class, hide construction behind a cached factory (`@cache`),
   or override `__new__()` as `singleton_class_variable.py` does.
-  Both create the instance on the first call,
-  so under threads build it once at import time or use the module form.
+  Both create the instance on the first call, so both have the first-call race.
+  Under threads, build the instance once at import time or use the module form.
 - If you want many objects sharing one set of state, use *Borg*,
   but only when something needs those objects to be class instances:
   an existing class-based interface, an `isinstance()` check, or subclassing.
