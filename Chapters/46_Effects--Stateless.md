@@ -16,7 +16,7 @@ If you forget to supply a dependency, the check fails.
 Those two checks enforce the Effect tracking and the delayed binding of a full EMS.
 
 Stateless implements Effects using generators.
-[Generators](45_Effects--Generators.md) covers three topics you need here:
+[Generators](45_Effects--Generators.md) covers:
 
 - The three-parameter `Generator` annotation
 - A driver that answers a generator's requests one `send()` at a time
