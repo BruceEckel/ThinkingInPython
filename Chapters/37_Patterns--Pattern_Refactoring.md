@@ -13,8 +13,8 @@ The chapter is also a Python lesson.
 Many patterns in *GoF Design Patterns* work around the limitations of statically typed languages:
 single dispatch, closed classes, and types that are not values.
 Python's classes stay open, its types are values,
-and `functools.singledispatch` adds an operation from outside a class,
-so some of those patterns become unnecessary.
+and `functools.singledispatch` adds an operation from outside a class.
+So some of those patterns become unnecessary.
 
 The example is a trash sorting simulation, and it evolves across the chapter.
 A first design works until a new requirement makes it leave trash out of its report.
@@ -572,7 +572,7 @@ Each implementation above takes the [placeholder name `_`](33_Patterns--Visitor.
 `Paper` falls through to the base function.
 
 A forgotten material gets the default answer.
-The runtime and the type checker both accept it.
+The runtime and the type checker both accept the missing registration.
 `Paper` needs no special handling, so here the fallback answer is correct.
 When the default answer is wrong for an unregistered material,
 the *Visitor* chapter advises making the base function raise `NotImplementedError`,
@@ -615,7 +615,7 @@ print(f"classes edited for one operation: {len(edited)}")
 A third operation and a fourth are one more file each.
 In `note_methods.py`,
 every new operation edits the base and each material that answers differently.
-Adding a `Plastic` material means defining the class,
+With `singledispatch`, adding a `Plastic` material means defining the class,
 plus one registration for each operation that must answer differently for plastic.
 Python still has the expression problem,
 but each side is now an addition in one place instead of an edit spread across classes.

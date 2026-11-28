@@ -424,7 +424,8 @@ for cls in Trash.registry.values():
 
 If you decorate the `Sorter` methods with `@singledispatch` instead of `@singledispatchmethod`,
 the loop prints "no special handling" for all five materials,
-`Aluminum` included, and the type checker accepts the class.
+`Aluminum` included.
+The type checker still accepts the class.
 `singledispatch` dispatches on the first argument,
 which in a method call is the `Sorter` instance.
 In the `@singledispatch` version,
@@ -530,8 +531,9 @@ and the sorting loop takes each bin's key from the piece.
 <summary>Solution</summary>
 
 A solution runs in its own folder and cannot import the chapter's files,
-so the listing reproduces the result of the edit to `trash.py` and `trash.dat`,
-with `CrushedAluminum` derived from `Aluminum` and a `pieces` list in place of the data file.
+so the listing reproduces the result of the edit to `trash.py` and `trash.dat`.
+`CrushedAluminum` derives from `Aluminum`,
+and a `pieces` list stands in for the data file.
 
 ```python
 # exercise_4.py
