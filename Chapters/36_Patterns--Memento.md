@@ -325,8 +325,9 @@ Each `draw()` builds one such tuple.
 A caretaker that stores every past state keeps every one of those tuples alive,
 as the `History` class in `history.py` does.
 When a field grows by one element per edit, the way `strokes` does,
-the `n`-th edit builds a tuple of `n` pointers,
-so `k` edits held in the history cost `O(k^2)` pointers in total, not `O(k)`.
+the `n`-th edit builds a tuple of `n` pointers.
+Summed over `k` edits held in the history,
+those tuples cost `O(k^2)` pointers in total, not `O(k)`.
 The next listing keeps every state in a list, as a `History` does,
 and counts the pointers:
 
@@ -762,9 +763,10 @@ and the load still succeeds.
 ### Schema Migrations and Safer Formats
 
 Databases have the same drift.
-Their remedy, a *schema migration*, makes the drift deliberate:
+Their remedy is a *schema migration*:
 a versioned step that changes the table shape and its data together,
 instead of leaving a query to fail on the mismatch.
+A migration makes the drift deliberate.
 
 When drift or the security risk is too much to accept,
 other libraries address both.
