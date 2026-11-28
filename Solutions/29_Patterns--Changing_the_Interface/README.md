@@ -185,7 +185,7 @@ one for the construction and one for the subclass.
 Code that holds a `Report` therefore calls its methods silently.
 
 `TextReport` replaces the type, not the method,
-so warning on the type alone matches the replacement.
+so the warning belongs on the type alone.
 A caller who wants to act on the warning must change where they get the `Report`,
 not where they call `render()`.
 
