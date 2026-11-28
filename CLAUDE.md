@@ -928,7 +928,7 @@ a missing trailer says nothing there), or one that shares a run of
 seven words with `bruce_edit_db.md`, a CLAUDE.md, or a skill. The
 second pass read 41 long sentences and 12 sections and changed 21
 passages, which Bruce read on the Reading-Level Rewrites page and
-kept. Eight repairs ended a sentence at its claim (C114 in
+kept. Eight repairs ended a sentence at its claim (R72 in
 `bruce_edit_db.md`), and five put a noun where a pronoun had two
 candidates. Sections above grade 8 went from 12 of 75 to 10, so the
 grade picks the places and the sentence test decides. A record

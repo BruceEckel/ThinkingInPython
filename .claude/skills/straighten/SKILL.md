@@ -525,4 +525,4 @@ before/after pair, and it becomes part of every future pass.
   The grade picks the place and does not judge the sentence. Five of
   that pass's 21 repairs changed no sentence boundary: they put a
   noun where a pronoun had two candidates (R12).
-  C114 in `bruce_edit_db.md`.
+  R72 in `bruce_edit_db.md`.

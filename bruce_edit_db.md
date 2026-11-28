@@ -1272,7 +1272,7 @@ separate sentences"):
   call produces a description, not a value. So a `for` comprehension
   chains the two descriptions into one." "Because" fits after the
   colon, and three clauses followed it, which is the weight tell.
-  C114 has the chain.
+  R72 has the chain.
 
 **Home.** this file only; the 2026-09-12 sweep is recorded in project
 memory `colon-splice-audit-completed`. Promoted at Bruce's call
@@ -4360,6 +4360,116 @@ Claude-written, Bruce on "Besides its result,": "awkward":
 **Home.** `super-prose` pass 3 and the `straighten` skill's Accrued
 patterns | this file. No tool lists the shape: eight of the fifteen
 openers are keeps, so the pass greps for it.
+
+### R72. A claim that carries two more clauses ends at the claim
+
+**Test.** One sentence of about 30 words or more holds a claim and
+then two more clauses on "so", "because", "while", or "and", with at
+least two subjects among the three. The reader holds the claim while
+sorting out which clause depends on which. End the sentence at the
+claim. The consequence opens the next sentence and keeps its
+connective ("So a second caller can ...", "`run()` then returns
+`None`, so ..."), or the fact stands alone and its condition leads
+the next sentence ("Under the wider `SendType`, ...").
+
+**Keep when.** A claim and one consequence that read at one pass ("X,
+so Y"): the pass kept "If you fork and wait inside a single loop,
+each `wait()` blocks on the task the same iteration just created, so
+the sleeps run one after another ...". Three clauses with one
+subject. A sentence the next one points at ("in that sentence"). A
+colon that introduces a list.
+
+**Sightings.** 8, three chapters. Promoted by Bruce 2026-11-28 (his
+"do the first two suggestions"); was C114. All eight are from the
+reading-level pass of 2026-11-28 (three Opus agents and the
+session), each approved by Bruce on the Reading-Level Rewrites page:
+- `44_Effects--Effect_Management`: "That makes a suspended generator
+  a continuation you can resume once or discard, but not resume
+  twice, because a paused generator holds the one copy of its
+  position and local variables." -> "... resume once or discard. You
+  cannot resume it twice, because ...". Also "Even `greet()` grows:
+  ..." (R21 has the pair).
+- `45_Effects--Generators`: "..., the driver calls `throw()` with the
+  exception the attempt raises, so the generator learns which failure
+  occurred and chooses what to do about it." -> "... the attempt
+  raises. From that exception, the generator learns which failure
+  occurred and chooses what to do about it." In Solutions:
+  "`interview()` binds each received value to a local annotated
+  `Answer`, so under the wider `SendType` the type checker rejects
+  all three assignments as `invalid-assignment`, and the generator
+  would need a `None` test at each `yield`." -> "... annotated
+  `Answer`. Under the wider `SendType`, the type checker rejects
+  ...".
+- `47_Effects--Stateless_in_Practice`: "The Effect version separates
+  the handling from the logic, so a second caller can catch the same
+  three failures and choose different messages, retry the whole
+  pipeline, or let one failure through to the edge, while the
+  pipeline stays as written." -> "The Effect version separates the
+  handling from the logic. So a second caller can ...". Also the
+  fourth-error sentence ("When ..., ..., so ... and ...") and, in
+  Solutions, the `retry()` sentence (a participle, "because", and
+  "while") and the `StopIteration` sentence (an appositive, "so", and
+  "and").
+- How a pass finds it: `tip reading-level CH=NN ARGS="--code it
+  --target 8 --longest 40"` lists each file's longest sentences. The
+  worklists for chapters 44, 45, and 47 held 41 sentences of 30 words
+  or more and 12 sections above grade 8, with exercise statements,
+  hints, done-when criteria, and the author's own lines set aside,
+  and eight repairs had this shape. The book has 487 sentences of 30
+  words or more, 288 in chapters and 199 in Solutions files, before
+  anything is set aside.
+
+**Home.** `straighten` (Accrued patterns, "The overloaded sentence") |
+`super-prose` pass 3 | `tip reading-level`, which lists the long
+sentences | this file.
+
+### R73. A language that "intercepts an Effect where it runs" transfers execution to a handler: say that
+
+**Test.** "Intercept" with an Effect as its object and a place for
+the Effect to "run" ("intercepts an Effect where it runs", "cannot
+intercept an Effect at the point where it runs"). The reader has to
+work out who intercepts what, and the handler performs the Effect
+after the event the sentence describes. Say what the language does
+with the call: it transfers execution from the line that requests the
+Effect to a handler. For a library, say what an ordinary call does:
+it runs the function it names, at the line where you wrote it.
+
+**Keep when.** The sentence sets up the `except` analogy and the
+transfer is stated beside it (chapter 44: "An `except` block
+intercepts exceptions ... A handler intercepts an Effect and decides
+what it means", with the transfer in the next paragraph). A special
+method that intercepts attribute access or construction keeps the
+reference's own verb (`__getattribute__()`, a metaclass's
+`__call__()`). Appendix A defines its "interception" where it uses
+the word.
+
+**Sightings.** 2, two chapters. Promoted by Bruce 2026-11-28 (his
+"do the first two suggestions"); was C112. Both Claude-written,
+proposed on the Framing Proposals page 2026-11-26 and approved by
+Bruce:
+- `44_Effects--Effect_Management`: "The machinery exists because
+  Scala cannot intercept an Effect at the point where it runs, the
+  way a native handler does." -> "The machinery exists because a
+  Scala call runs the function it names, at the line where you wrote
+  it. A library cannot send that call to a handler, the way a native
+  language does."
+- `46_Effects--Stateless`: "A language with built-in Effects
+  intercepts an Effect where it runs." -> "A language with built-in
+  Effects transfers execution from the line that requests an Effect
+  to a handler."
+- Chapter 44 gained the transfer as a paragraph of its own in the
+  Handlers section the same day ("When `greet()` reaches `ask(...)`,
+  execution leaves `greet()` and enters the `with fun ask(prompt)`
+  handler in `main()`"), and "When an Effect runs, the handler
+  receives a *continuation*" became "When a function requests an
+  Effect, the function pauses, and the handler receives a
+  *continuation*".
+- The grep that day (`intercept`, both trees) found 19 lines: these
+  two, the keeps above, and one exercise statement in chapter 47 with
+  its solution.
+
+**Home.** `literal` (Accrued patterns) | `super-prose` pass 1 | this
+file.
 
 ## Candidates
 
@@ -7994,53 +8104,6 @@ place and the adjective a relation to it ("reachable from the root",
 
 **Home.** `ambiguity` (Accrued shapes) | this file.
 
-### C112. A language that "intercepts an Effect where it runs" transfers execution to a handler: say that
-
-**Test.** "Intercept" with an Effect as its object and a place for
-the Effect to "run" ("intercepts an Effect where it runs", "cannot
-intercept an Effect at the point where it runs"). The reader has to
-work out who intercepts what, and the handler performs the Effect
-after the event the sentence describes. Say what the language does
-with the call: it transfers execution from the line that requests the
-Effect to a handler. For a library, say what an ordinary call does:
-it runs the function it names, at the line where you wrote it.
-
-**Keep when.** The sentence sets up the `except` analogy and the
-transfer is stated beside it (chapter 44: "An `except` block
-intercepts exceptions ... A handler intercepts an Effect and decides
-what it means", with the transfer in the next paragraph). A special
-method that intercepts attribute access or construction keeps the
-reference's own verb (`__getattribute__()`, a metaclass's
-`__call__()`). Appendix A defines its "interception" where it uses
-the word.
-
-**Sightings.** 2, both Claude-written, proposed on the Framing
-Proposals page 2026-11-26 and approved by Bruce
-- `44_Effects--Effect_Management`: "The machinery exists because
-  Scala cannot intercept an Effect at the point where it runs, the
-  way a native handler does." -> "The machinery exists because a
-  Scala call runs the function it names, at the line where you wrote
-  it. A library cannot send that call to a handler, the way a native
-  language does."
-- `46_Effects--Stateless`: "A language with built-in Effects
-  intercepts an Effect where it runs." -> "A language with built-in
-  Effects transfers execution from the line that requests an Effect
-  to a handler."
-- Chapter 44 gained the transfer as a paragraph of its own in the
-  Handlers section the same day ("When `greet()` reaches `ask(...)`,
-  execution leaves `greet()` and enters the `with fun ask(prompt)`
-  handler in `main()`"), and "When an Effect runs, the handler
-  receives a *continuation*" became "When a function requests an
-  Effect, the function pauses, and the handler receives a
-  *continuation*".
-- The grep that day (`intercept`, both trees) found 19 lines: these
-  two, the keeps above, and one exercise statement in chapter 47 with
-  its solution.
-
-**Promotion.** Proposed: two chapters.
-
-**Home.** `literal` (Accrued patterns) | this file.
-
 ### C113. A relative clause with no "that" does not open on a phrase that reads as a time or a place
 
 **Test.** After an object noun, a relative clause drops "that" and
@@ -8076,68 +8139,6 @@ on a pronoun or a name ("the value it returns").
   object.
 
 **Home.** `ambiguity` (Accrued shapes) | this file.
-
-### C114. A claim that carries two more clauses ends at the claim
-
-**Test.** One sentence of about 30 words or more holds a claim and
-then two more clauses on "so", "because", "while", or "and", with at
-least two subjects among the three. The reader holds the claim while
-sorting out which clause depends on which. End the sentence at the
-claim. The consequence opens the next sentence and keeps its
-connective ("So a second caller can ...", "`run()` then returns
-`None`, so ..."), or the fact stands alone and its condition leads
-the next sentence ("Under the wider `SendType`, ...").
-
-**Keep when.** A claim and one consequence that read at one pass ("X,
-so Y"): the pass kept "If you fork and wait inside a single loop,
-each `wait()` blocks on the task the same iteration just created, so
-the sleeps run one after another ...". Three clauses with one
-subject. A sentence the next one points at ("in that sentence"). A
-colon that introduces a list.
-
-**Sightings.** 8, three chapters, from the reading-level pass of
-2026-11-28 (three Opus agents and the session), each approved by
-Bruce on the Reading-Level Rewrites page
-- `44_Effects--Effect_Management`: "That makes a suspended generator
-  a continuation you can resume once or discard, but not resume
-  twice, because a paused generator holds the one copy of its
-  position and local variables." -> "... resume once or discard. You
-  cannot resume it twice, because ...". Also "Even `greet()` grows:
-  ..." (R21 has the pair).
-- `45_Effects--Generators`: "..., the driver calls `throw()` with the
-  exception the attempt raises, so the generator learns which failure
-  occurred and chooses what to do about it." -> "... the attempt
-  raises. From that exception, the generator learns which failure
-  occurred and chooses what to do about it." In Solutions:
-  "`interview()` binds each received value to a local annotated
-  `Answer`, so under the wider `SendType` the type checker rejects
-  all three assignments as `invalid-assignment`, and the generator
-  would need a `None` test at each `yield`." -> "... annotated
-  `Answer`. Under the wider `SendType`, the type checker rejects
-  ...".
-- `47_Effects--Stateless_in_Practice`: "The Effect version separates
-  the handling from the logic, so a second caller can catch the same
-  three failures and choose different messages, retry the whole
-  pipeline, or let one failure through to the edge, while the
-  pipeline stays as written." -> "The Effect version separates the
-  handling from the logic. So a second caller can ...". Also the
-  fourth-error sentence ("When ..., ..., so ... and ...") and, in
-  Solutions, the `retry()` sentence (a participle, "because", and
-  "while") and the `StopIteration` sentence (an appositive, "so", and
-  "and").
-- How a pass finds it: `tip reading-level CH=NN ARGS="--code it
-  --target 8 --longest 40"` lists each file's longest sentences. The
-  worklists for chapters 44, 45, and 47 held 41 sentences of 30 words
-  or more and 12 sections above grade 8, with exercise statements,
-  hints, done-when criteria, and the author's own lines set aside,
-  and eight repairs had this shape. The book has 487 sentences of 30
-  words or more, 288 in chapters and 199 in Solutions files, before
-  anything is set aside.
-
-**Promotion.** Proposed: three chapters.
-
-**Home.** `straighten` (Accrued patterns, "The overloaded sentence") |
-this file.
 
 ## Retired
 

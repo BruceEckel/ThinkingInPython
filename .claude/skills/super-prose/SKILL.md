@@ -114,7 +114,7 @@ each pass hands the next one less to do.
    the line that requests an Effect to a handler"; "Scala cannot
    intercept an Effect at the point where it runs" -> "a Scala call
    runs the function it names, at the line where you wrote it",
-   C112). Grep the scope for `intercept`, and keep the `except`
+   R73). Grep the scope for `intercept`, and keep the `except`
    analogy when the transfer is stated beside it, and a special
    method that intercepts attribute access.
 2. `positive`: a negation that is an accident of phrasing turns around.
@@ -221,7 +221,7 @@ each pass hands the next one less to do.
    connective at the head of the next sentence ("separates the
    handling from the logic, so a second caller can ..., while the
    pipeline stays as written" -> "... from the logic. So a second
-   caller can ...", C114). `tip reading-level CH=NN ARGS="--code it
+   caller can ...", R72). `tip reading-level CH=NN ARGS="--code it
    --target 8 --longest 40"` lists the candidates, the sentences of
    30 words or more and the sections above grade 8. A claim with one
    consequence that reads at one pass stays.
@@ -680,7 +680,7 @@ scope's line range:
 - `tip pointers CH=NN` (for `antecedents`)
 - `tip reading-level CH=NN ARGS="--code it --target 8 --longest 40"`
   (for `straighten` and `antecedents`: each section above grade 8,
-  and each sentence of 30 words or more, C114; exercise statements,
+  and each sentence of 30 words or more, R72; exercise statements,
   hints, and done-when criteria stay as written; the grade picks the
   place and the pass's test decides: the 2026-11-28 pass over
   chapters 44, 45, and 47 read 41 long sentences and 12 sections and

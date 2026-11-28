@@ -477,4 +477,4 @@ and it becomes part of every future pass.
   paragraph, and a special method that intercepts attribute access
   or construction, the reference's own verb.
   Grep the scope for `intercept`.
-  C112 in `bruce_edit_db.md`.
+  R73 in `bruce_edit_db.md`.
