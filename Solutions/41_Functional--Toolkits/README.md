@@ -575,7 +575,7 @@ With the `rng` parameter,
 the caller chooses the random source and takes on responsibility for reproducibility.
 The `seed: int = 0` version accepts only an integer.
 A caller who needs two different schedules must pass two different integers.
-A caller cannot pass in a program-wide random stream for this function to share.
+A caller who needs a program-wide random stream cannot pass it in for this function to share.
 The `rng` version serves both callers:
 the first can share one `Random` between its two calls,
 and the second can pass in the program-wide stream.

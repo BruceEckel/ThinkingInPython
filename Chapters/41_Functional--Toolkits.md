@@ -101,8 +101,8 @@ runs both versions side by side.
 
 An iterative Fibonacci, `a, b = b, a + b` in a loop,
 needs neither recursion nor a cache.
-The recursive one stays the running example here because its body is one line and its calls repeat the same arguments,
-so the cache's effect shows in the hit count.
+The recursive one stays the running example here because its body is one line and its calls repeat the same arguments.
+Each repeated call is a cache hit, so the cache's effect shows in the hit count.
 The branching and the repeated subproblem matter, not the arithmetic.
 [Recursion](#recursion) explains why `fib()` keeps its recursive form.
 
@@ -452,8 +452,8 @@ just as it does for the plain `describe()` in `functools_singledispatch.py`.
 Each `itertools` function produces values on demand instead of building a list up front.
 [Lazy Evaluation](#lazy-evaluation) revisits that property below.
 Each is also a loop you would otherwise write yourself.
-The `itertools` version of that loop runs as C code in CPython,
-and it handles the edge cases a hand-written version can get wrong:
+The `itertools` version of that loop runs as C code in CPython.
+It handles the edge cases a hand-written version can get wrong:
 the empty iterable, the single element,
 and the point where two sequences run out at different lengths.
 
@@ -1243,7 +1243,7 @@ ask whether the loop has a name in one of them.
 A running total is `accumulate()`, a width-two sliding window is `pairwise()`,
 a remainder-safe chunking is `batched()`,
 and a cached pure function is `@cache`.
-Each of those replaces a small piece of code that works on the first input you try and fails on the empty input,
+Each of those replaces a small piece of code that works on the first input you try but fails on the empty input,
 the single element, or the last partial batch.
 
 The second rule is to stack the pieces,
