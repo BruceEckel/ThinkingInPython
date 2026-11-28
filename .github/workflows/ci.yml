@@ -263,8 +263,16 @@ jobs:
           distribution: temurin
           java-version: "21"
 
+      # scala-cli-setup installs a JVM of its own, Temurin 17 unless
+      # told otherwise, and points JAVA_HOME and PATH at it. That
+      # replaced the Java 21 from the step above, and flix.jar then
+      # failed with UnsupportedClassVersionError (class file version
+      # 65.0 against a runtime that reads up to 61.0, run 46178374645).
+      # Naming 21 here keeps one Java version for Flix and ZIO.
       - name: Install scala-cli
         uses: VirtusLab/scala-cli-setup@v1
+        with:
+          jvm: temurin:21
 
       # The install script at a release's own URL pins that release.
       # It runs under sudo because of how it decides whether it needs
