@@ -198,8 +198,8 @@ This listing shows only the shape.
 [Function Objects](27_Patterns--Function_Objects.md#strategy-choosing-the-algorithm-at-runtime)
 works through three root-finding algorithms that a caller chooses between at runtime.
 
-A function with a `Callable` parameter can replace a pattern's interface and classes,
-so the chapters ahead keep asking a question from [Rethinking Objects](20_Patterns--Rethinking_Objects.md#guidelines):
+A function with a `Callable` parameter can replace a pattern's interface and classes.
+The chapters ahead therefore keep asking a question from [Rethinking Objects](20_Patterns--Rethinking_Objects.md#guidelines):
 how much of each pattern's machinery does Python still need,
 and how much of it becomes functions, data, and protocols?
 
@@ -277,7 +277,8 @@ what does one part of a program know about another?
 GoF's first chapter lists eight "common causes of redesign" and names the patterns that address each one.
 Six of the eight are a dependence of one part on another: on a class name,
 on a specific operation, on a platform, on an object's representation,
-on an algorithm, or on each other, which the list calls *tight coupling*.
+on an algorithm, or on each other.
+The list calls that last dependence *tight coupling*.
 The other two are about what a dependence makes hard once it exists:
 extending by subclassing, and altering a class.
 
