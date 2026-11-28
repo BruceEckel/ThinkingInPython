@@ -125,8 +125,8 @@ Undo needs more, because a command now answers two requests,
 `__call__()` and `undo()`, while a callable answers one.
 
 If you keep `command.py`'s `Command` alias as the type of the macro's list,
-the script still prints `15` and `0`,
-but `ty` reports `missing-attribute` on `c.undo()`,
+the script still prints `15` and `0`.
+But `ty` reports `missing-attribute` on `c.undo()`,
 because an object of type `Command` has no attribute `undo`.
 `Command` describes one call,
 so the solution gives the list a `Protocol` that declares both operations.
@@ -418,7 +418,8 @@ and Python compares tuples element by element.
 The caller supplies the interchangeable policy that decides what "in order" means for this call.
 `sorted()` compares the values `key` returns.
 Tuples, scores, and names appear in the key function, not in `sorted()`.
-Passing a different `key` swaps the ordering strategy the same way the chapter's classic *Strategy* form swaps the algorithm its Context holds.
+Passing a different `key` swaps the ordering strategy.
+The chapter's classic *Strategy* form makes the same swap when it replaces the algorithm its Context holds.
 Here the Context holding the current strategy is the call to `sorted()`.
 
 Before you move on, name what separates your attempt from this one:
