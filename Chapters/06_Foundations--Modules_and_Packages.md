@@ -209,8 +209,8 @@ If you forget `__init__.py`,
 the import still succeeds and hides the missing file.
 Any module or `__init__.py` package of the same name then takes precedence over your package,
 wherever it sits on `sys.path`, including a directory later in the search.
-This book uses an explicit `__init__.py` by default,
-because a directory with `__init__.py` is one package,
+This book uses an explicit `__init__.py` by default.
+A directory with `__init__.py` is one package,
 found at its own place on `sys.path`,
 and no module or package later in the search can replace it.
 
@@ -543,9 +543,9 @@ This book uses `test_*.py`, e.g. `test_result.py`.
 
 Give your modules names that no standard library module uses.
 A file named `random.py`, `string.py`,
-or `weakref.py` can shadow the stdlib module,
-so `import random` loads your file, even inside a standard-library module,
-because Python [searches the script's directory before the standard library](#pythonpath).
+or `weakref.py` can shadow the stdlib module.
+Python [searches the script's directory before the standard library](#pythonpath),
+so `import random` loads your file, even inside a standard-library module.
 
 Give a shared module a distinctive name.
 Python caches modules by name in `sys.modules`,
