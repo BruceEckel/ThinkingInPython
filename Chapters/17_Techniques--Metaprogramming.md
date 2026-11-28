@@ -777,8 +777,8 @@ The language devices you have met divide into four families.
 `@final` and `@override` are markers.
 At runtime each sets a single attribute, `__final__` or `__override__`,
 that the interpreter ignores and your own code can read, as `near_miss.py` does.
-The type checker enforces each marker's rule,
-and [Making a Class Final](#making-a-class-final)
+The type checker enforces each marker's rule.
+For `@final`, [Making a Class Final](#making-a-class-final)
 builds the runtime half with `__init_subclass__()`.
 
 [`@dataclass`](12_Techniques--Data_Classes_as_Types.md) is *mirrored machinery*.
@@ -842,8 +842,11 @@ This `model()` returns the class unchanged,
 so `User` keeps `object`'s constructor, which takes no arguments.
 The declaration is a claim, and this one is false.
 
-Libraries like attrs and Pydantic make the claim true by generating the methods their `@dataclass_transform` declares.
-The declaration then makes every checker that follows the typing specification synthesize each decorated class's constructor from its field declarations and check each call against that constructor.
+To make the claim true,
+libraries like attrs and Pydantic generate the methods their `@dataclass_transform` declares.
+Every checker that follows the typing specification then reads the declaration,
+synthesizes each decorated class's constructor from its field declarations,
+and checks each call against that constructor.
 The shortest `model()` that makes its claim true delegates the generation:
 
 ```python
@@ -931,8 +934,8 @@ too early to learn it.
 Python delivers that name automatically.
 When a `class` body finishes executing,
 Python calls `__set_name__(owner, name)` on every class attribute that defines it,
-descriptor or otherwise,
-passing the freshly created class as `owner` and the attribute's name as `name`.
+descriptor or otherwise.
+The call passes the freshly created class as `owner` and the attribute's name as `name`.
 `Field` pairs `__set_name__()` with `__get__()` and `__set__()`,
 the descriptor protocol, and uses the delivered name to build its storage key.
 A `print()` at the top of each method traces the descriptor's whole life,
@@ -1369,8 +1372,8 @@ At check time, its `instance-layout-conflict` rule reports the very `TypeError` 
 The comment suppresses the diagnostic only because provoking that crash is educational.
 <!-- vale proselint.Very = YES -->
 
-Python 3.15 adds the `@typing.disjoint_base` marker (PEP 800),
-which tells the type checker that a class of your own follows the same rule as `type` and `dict`:
+Python 3.15 adds the `@typing.disjoint_base` marker (PEP 800).
+The marker tells the type checker that a class of your own follows the same rule as `type` and `dict`:
 no class can inherit from it and from another unrelated disjoint base.
 The type checker reports a class that inherits from two such bases as an `instance-layout-conflict`,
 and it treats an `isinstance()` branch that requires both bases as unreachable,
@@ -1921,8 +1924,8 @@ where they are hard to find.
 Pass it as `dunder` to see those four without the surrounding noise.
 
 Under `INTERESTING_DUNDERS`, every class shows all four,
-because a class inherits `object`'s version of any it leaves out,
-and the report lists an inherited dunder the same way as one the class wrote.
+because a class inherits `object`'s version of any it leaves out.
+The report lists an inherited dunder the same way as one the class wrote.
 `REDEFINED_DUNDERS` filters harder.
 Among those same four,
 it keeps only the ones whose value differs from `object`'s version.
