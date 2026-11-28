@@ -229,9 +229,9 @@ each `Month` member's value is its month number,
 so `Month(7)` returns the existing member `JULY` rather than building a new object.
 `Month(13)` raises a `ValueError`,
 as `factory()` raises one for a name it does not recognize.
+The `Enum` class holds every member the call can return.
 Where `factory()` has a `match` that lists each class,
-the `Enum` looks up the value in a table of its members,
-because the class holds every member the call can return.
+the `Enum` looks up the value in a table of those members.
 A factory over a closed set of products reduces to a lookup.
 
 ## The Pythonic Factory: a Dictionary
@@ -293,9 +293,9 @@ Adding a `Triangle` means one new class, one new line in `SHAPES`,
 and one new member in `Kind`.
 The checker rejects a `SHAPES` key outside `Kind`,
 so a new shape name goes into the `Literal` before it can go into `SHAPES`.
-Typing `kind` as the closed `Literal` instead of `str` moves a bad name from a runtime `KeyError` to a check-time error,
-as [Explicit Registration with a Protocol](#explicit-registration-with-a-protocol)
-does for a class that lacks `draw()`.
+Typing `kind` as the closed `Literal` instead of `str` moves the failure for a bad name from a runtime `KeyError` to a check-time error.
+[Explicit Registration with a Protocol](#explicit-registration-with-a-protocol)
+makes the same move for a class that lacks `draw()`.
 
 ### Self Registration
 
@@ -585,8 +585,9 @@ because the subclass line is the registration.
 
 The runtime guard is weaker too.
 If you run the program despite the checker's report,
-a class that lacks `draw()` still registers,
-and its first `draw()` call fails with an `AttributeError` rather than its construction failing with a `TypeError`.
+a class that lacks `draw()` still registers.
+Its first `draw()` call fails with an `AttributeError`.
+A subclass of the ABC fails earlier, at construction, with a `TypeError`.
 
 Choose the failure you prefer.
 The ABC registers every subclass and catches an incomplete one at construction.
@@ -965,8 +966,9 @@ If you run the program despite the report,
 it fails with an `AttributeError` when `GameEnvironment.__init__()` calls `make_obstacle()`.
 
 Checking against a Protocol is [structural typing](08_Foundations--Static_Types.md#structural-typing-with-protocols).
-With structural typing, the checker still reports an incomplete class,
-and no concrete class inherits from an interface.
+With structural typing,
+each concrete class matches its interface by structure rather than by inheritance.
+The checker still reports an incomplete class.
 
 ## Prototype
 
@@ -1230,7 +1232,8 @@ print(family)
 
 Every combination of settings is a single call.
 The call site names each option just as the chain does.
-The fields declare the defaults, where the builder needs a second class.
+The fields declare the defaults,
+where the builder needs a second class to hold them.
 
 A second use for builder chains is to vary an existing configuration.
 For a [record](18_Techniques--Performance.md#record),
