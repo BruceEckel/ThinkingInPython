@@ -607,8 +607,8 @@ because a harness that captures stdout through Python code adds that code's func
 The two local attachments above print the same `Counter` as the `set_events()` run.
 That agreement is an artifact of the example's size.
 In a real program `set_events()` reports every Python function the process runs,
-so library code fills the `Counter` beside your own functions,
-and the callback runs on every call to each of those functions.
+so library code fills the `Counter` beside your own functions.
+The callback runs on every call to each of those functions.
 Local attachment specifies the code objects you care about and leaves the rest running at full speed.
 Global monitoring answers "what ran."
 Local monitoring answers "how often did this run,"

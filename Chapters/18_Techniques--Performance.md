@@ -305,8 +305,8 @@ not the time for one call.
 A million suits a microsecond snippet and is a long wait for anything slower,
 so always set `number` for a function you are timing for the first time.
 
-`membership.py` passes `timeit.timeit()` a `lambda` rather than a string of code,
-since a `lambda` can close over `target`, `as_list`, and `as_set`,
+`membership.py` passes `timeit.timeit()` a `lambda` rather than a string of code.
+A `lambda` can close over `target`, `as_list`, and `as_set`,
 while a string needs a `setup` argument or `globals` to reach them.
 Each timing includes the cost of calling the lambda.
 A set lookup takes nanoseconds, so that call is a sizable share of `t_set`,
@@ -455,7 +455,8 @@ since it removes the lock that otherwise serializes Python bytecode across threa
 Since 3.14, the free-threaded build runs the specializing adaptive interpreter
 ([PEP 659](https://peps.python.org/pep-0659/)),
 which the 3.13 free-threaded build had switched off.
-That change cut the build's single-threaded penalty to roughly 5-10% in 3.14,
+That change cut the build's single-threaded penalty to roughly 5-10% in 3.14.
+The penalty remains,
 so a single-threaded timing still depends on which build took it.
 
 How much does a hardware upgrade cost compared to paying programmers to solve the performance problem?
@@ -488,8 +489,8 @@ with individual programs from 14% to 40%.
 The 3.14 figure, with Clang 19,
 is 3-5%.^[The 3.14 announcement said 10-15%. Nelson Elhage's [March 2025 analysis](https://blog.nelhage.com/post/cpython-tail-call/)
 traced most of that to the baseline.
-LLVM 19 had capped its tail-duplication pass,
-which collapsed the old interpreter's 332 dispatch jumps into 3,
+LLVM 19 had capped its tail-duplication pass.
+The cap collapsed the old interpreter's 332 dispatch jumps into 3,
 so the comparison was against a compiler regression rather than a fast interpreter.
 With LLVM fixed, the gain was 1-5%, and the What's New now says 3-5%.
 The advice under [Numbers on Your Machine](#numbers-on-your-machine)
