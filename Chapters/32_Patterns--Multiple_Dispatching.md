@@ -268,8 +268,8 @@ so one lookup finds the same cell.
 
 The dashed fourth item shows what adding a class requires of each version.
 In the method version,
-a new class requires a new `eval_*()` method in every existing class,
-while the table version adds rows to `OUTCOME` and leaves the classes as they are.
+a new class requires a new `eval_*()` method in every existing class.
+The table version adds rows to `OUTCOME` and leaves the classes as they are.
 
 The lookup shares two properties with the [table-driven state machine](31_Patterns--State_Machines.md#the-engine).
 It matches classes exactly, so a subclass of `Paper` needs rows of its own.
@@ -531,7 +531,7 @@ def test_versions_match_expected(module: ModuleType,
 ```
 
 `test_paper_scissors.py` imports the two modules, not their classes.
-`getattr(module, player)` looks up the class on the module `pytest` passes to `test_versions_match_expected()`,
+`getattr(module, player)` looks up the class on the module that `pytest` passes to `test_versions_match_expected()`,
 so one dictionary of nine expected answers, `EXPECTED`,
 drives two independent sets of `Paper`, `Scissors`, and `Rock` classes.
 Iterating over `EXPECTED` yields its keys,
@@ -658,8 +658,8 @@ The `eval_*()` family and `__add__()` with `__radd__()` answer it with a second 
 a second method call that resolves the type by running a method lookup.
 The `OUTCOME` table answers it differently.
 `Item` defines `compete()` once, and every subclass inherits it.
-The body of `compete()`, `OUTCOME[type(self), type(opponent)]`,
-is one dictionary lookup keyed on both types at once,
+The body of `compete()` is one dictionary lookup,
+`OUTCOME[type(self), type(opponent)]`, keyed on both types at once,
 not a second method resolution.
 
 The operators are the one case where the interpreter performs the second dispatch.

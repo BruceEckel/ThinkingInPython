@@ -535,8 +535,8 @@ so the chapter's `isinstance(result, Outcome)` assertion fails.
 The solution's `compete()` asserts against `module.Outcome`:
 the enumeration of the module that produced the result.
 The helper's return annotation loosens from `Outcome` to `str`,
-the base class that both modules' `Outcome` enumerations share,
-but the assertion still rejects a version that returns the bare string `"win"`.
+the base class that both modules' `Outcome` enumerations share.
+The assertion still rejects a version that returns the bare string `"win"`.
 
 In the chapter's test,
 `test_versions_match_expected()` takes its cases from `EXPECTED`.
@@ -1894,7 +1894,7 @@ and a new `Item` leaves it untouched.
 
 If you delete the `isinstance()` tests in `paper_vs_rock()` and `rock_vs_paper()` and read `wet`,
 the demo prints the same five lines,
-because the lookup reaches each cell with a `Paper` in the position it reads.
+because the lookup reaches each cell with a `Paper` in the position the cell reads.
 The type checker rejects the access.
 `ty` reports a `missing-attribute` in each cell,
 since a cell's parameters are `Item`s and `Paper` alone defines `wet`.
@@ -2152,8 +2152,8 @@ finding them by name as exercise 3 does.
 If you drop `strict=True` and `Jargon`'s row of `GRID` comes up one cell short,
 the comprehension quietly builds 35 entries.
 The check then prints `35 pairs agree with exercise 8: True`,
-since it plays only the pairs the table holds,
-and the seeded meeting raises a `KeyError` for the missing `(Jargon, Schedule)`.
+since it plays only the pairs the table holds.
+The seeded meeting raises a `KeyError` for the missing `(Jargon, Schedule)`.
 The solution passes `strict=True` to both `zip()` calls,
 so the short row raises a `ValueError` when the module loads, before any duel.
 
@@ -2166,10 +2166,11 @@ the table is shorter and easier to maintain.
 
 Exercise 8's version keeps the two advantages the chapter gives the method version.
 Its `eval_*()` methods receive the competing objects,
-so a weapon whose result depends on its state fits there,
-while this grid needs exercise 9's callable cells.
-A subclass of one weapon can also override one combination there and inherit the rest,
-where the grid matches types exactly and needs a row and a column for the subclass.
+so a weapon whose result depends on its state fits there.
+In this grid, that weapon needs exercise 9's callable cells.
+In exercise 8's version,
+a subclass of one weapon can also override one combination and inherit the rest.
+The grid matches types exactly and needs a row and a column for the subclass.
 
 Before you move on, name what separates your attempt from this one:
 a different design, a detail, or an equivalent alternative.
