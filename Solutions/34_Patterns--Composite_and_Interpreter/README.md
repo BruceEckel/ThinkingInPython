@@ -964,8 +964,8 @@ Reaching `2 * x` takes a further rule, "combine like terms,"
 that this `simplify()` does not implement.
 
 Exercise 3 adds `Neg` and `Div` to `Expr`.
-Differentiating a `Div` needs the quotient rule,
-which produces a squared denominator beyond what `simplify()`'s current rules handle,
+Differentiating a `Div` needs the quotient rule.
+The quotient rule produces a squared denominator beyond what `simplify()`'s current rules handle,
 so this solution leaves differentiating a `Div` for a further exercise.
 
 Before you move on, name what separates your attempt from this one:
@@ -1241,8 +1241,9 @@ print(f"<p>{comment}</p>")
 `to_html()` is the third operation over `Template`.
 Adding it leaves `to_query()` and `to_shape()` as they were,
 in the same way that each walker the chapter adds over `Expr` leaves the earlier walkers as they were.
-`to_html()` runs the same `for piece in template` loop as those two walkers with a different body,
-because the structure separates the literal pieces from the interpolations.
+`to_html()` runs the same `for piece in template` loop as those two walkers,
+with a different body.
+One loop serves all three because the structure separates the literal pieces from the interpolations.
 
 **Escape the interpolated values.**
 `html.escape()` does the replacing,

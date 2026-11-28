@@ -462,7 +462,7 @@ The parentheses change the parse.
 Evaluation is a recursive `match` function.
 Variables need values,
 which the caller supplies in a mapping from each name to its value.
-Every recursive call passes that same `env` along:
+Every recursive call passes along that same mapping, `env`:
 
 ```python
 # evaluate.py
