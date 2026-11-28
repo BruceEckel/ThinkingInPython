@@ -91,9 +91,15 @@ jobs:
         run: uv run python -m tools.build_site
 
       # On master only, hand the built site to the deploy job below.
+      # v5 uploads with upload-artifact v7 where v3 used v4, with the
+      # same inputs and the same artifact name. GitHub's starter
+      # workflow still pairs v3 with deploy-pages v5, so if the deploy
+      # job cannot read the artifact, set this line back to @v3. From
+      # v4 on the action leaves dotfiles out of the artifact;
+      # build/site holds none (`include-hidden-files: true` keeps them).
       - name: Upload Pages artifact
         if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: build/site
 
@@ -247,12 +253,12 @@ jobs:
         run: uv sync --locked
 
       - name: Install Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "22"
 
       - name: Install Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "21"
@@ -293,4 +299,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
