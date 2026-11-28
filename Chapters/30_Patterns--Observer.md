@@ -1056,7 +1056,7 @@ Each responder finishes when its own awaits complete.
 so `announce()` returns only after every responder finishes.
 
 [Concurrency](19_Techniques--Concurrency.md#asyncio-mechanics)
-covers the mechanics this section uses: `async def`, `await`, `gather()`,
+covers the mechanics that this section uses: `async def`, `await`, `gather()`,
 and `run()`.
 
 ```python

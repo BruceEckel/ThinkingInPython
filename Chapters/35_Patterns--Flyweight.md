@@ -39,7 +39,7 @@ Each `int("100000")` call builds a fresh one.
 The cache covers a set range of values chosen at CPython build time.
 The range usually quoted is `-5` through `256`,
 but each build picks its own range.
-The CPython build this book uses caches up to 1024,
+In the CPython build that this book uses, the cache reaches 1024,
 so the listing uses `100000` rather than `257` for the fresh object.
 
 The listing parses each value from a string because the compiler pools equal constants within one code object.

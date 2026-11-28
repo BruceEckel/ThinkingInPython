@@ -53,7 +53,7 @@ A handler can read `e.subject` and `e.reason` rather than parsing them from the 
 Python strips every `assert` when you run with `-O` or `-OO`.
 `assert` is a debugging aid for an invariant the program's own logic guarantees,
 so the optimizer may remove it.
-Under those flags, validation written with `assert` disappears silently and lets in the illegal values this chapter exists to keep out.
+Under those flags, validation written with `assert` disappears silently and lets in the illegal values that this chapter exists to keep out.
 A value that arrives from outside the program needs a check that stays.
 A `raise` statement runs under every flag.
 

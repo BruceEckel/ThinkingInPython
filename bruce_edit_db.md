@@ -8121,7 +8121,7 @@ the verb against the noun as well: a chapter does not "use" a topic.
 needs its clause ("the part this chapter replaces"). The clause opens
 on a pronoun or a name ("the value it returns").
 
-**Sightings.** 1
+**Sightings.** 5, four chapters
 - `46_Effects--Stateless` 2026-11-28, Claude-written, the lead-in of
   the list Bruce chose for the opening (R45). Bruce: 'fix " this
   chapter uses" which is awkward'. "[Generators] covers three topics
@@ -8129,14 +8129,27 @@ on a pronoun or a name ("the value it returns").
   here:". He did not say what made it awkward. The test above is my
   reading: the adverbial, and the verb's fit.
 - The grep that day (a noun, then "this", "each", "every", or "that",
-  then one of those nouns and a verb, both trees) found 26 lines.
-  Three have the shape and stand unedited: chapter 30, "covers the
-  mechanics this section uses:"; chapter 12, "lets in the illegal
-  values this chapter exists to keep out"; Solutions 42, "take the
-  type parameters each call needs". Chapter 35's "The CPython build
-  this book uses caches up to 1024" is a neighbor: the clause's verb
-  and the main verb meet, and "uses caches" reads as a verb and its
-  object.
+  then one of those nouns and a verb, both trees) found 26 lines, and
+  three had the shape. Bruce asked for them the same day ("Fix the
+  three C113 sibling sites", from the suggestion that said the fix
+  would confirm the reading above). Each takes "that", since its verb
+  fits its noun:
+  - `30_Patterns--Observer`: "covers the mechanics this section
+    uses:" -> "covers the mechanics that this section uses:"
+  - `12_Techniques--Data_Classes_as_Types`: "lets in the illegal
+    values this chapter exists to keep out" -> "the illegal values
+    that this chapter exists to keep out"
+  - Solutions `42_Functional--Error_Handling`: "take the type
+    parameters each call needs" -> "the type parameters that each
+    call needs"
+- `35_Patterns--Flyweight`, a neighbor fixed with them: "The CPython
+  build this book uses caches up to 1024," -> "In the CPython build
+  that this book uses, the cache reaches 1024,". The clause's verb
+  and the main verb met, and "uses caches" read as a verb and its
+  object. The repair moves the clause into an opening phrase and
+  gives the main clause the paragraph's noun, "the cache".
+
+**Promotion.** Proposed: four chapters.
 
 **Home.** `ambiguity` (Accrued shapes) | this file.
 

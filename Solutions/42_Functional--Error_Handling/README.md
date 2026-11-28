@@ -394,7 +394,7 @@ The three steps return `Result[int, str]`, an `int` or one error string,
 while `combined()` returns `Result[str, list[str]]`,
 a finished `str` or a list of error strings.
 One generic `Ok`/`Err` pair carries both shapes,
-because `Ok` and `Err` take the type parameters each call needs.
+because `Ok` and `Err` take the type parameters that each call needs.
 
 **Narrow for the type checker.**
 The type checker verifies both instantiations.
