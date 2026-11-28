@@ -160,9 +160,8 @@ print(b.x, b2.x)
 
 Each call to `B()` runs the generated `__init__()`,
 which assigns `100` to `self.x` as a fresh instance attribute for that object.
-A constructor default creates one value per instance,
-unlike a plain class attribute,
-which creates one value shared by all instances until something shadows it.
+A constructor default creates one value per instance.
+A plain class attribute creates one value shared by all instances until something shadows it.
 
 Before you move on, name what separates your attempt from this one:
 a different design, a detail, or an equivalent alternative.

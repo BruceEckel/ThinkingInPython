@@ -89,9 +89,9 @@ Assigning to the class attribute's name on the instance raises an `AttributeErro
 because the instance has no dictionary to hold the new attribute.
 
 A method is a class attribute like any other.
-`def show(self):` in a class body stores a function object in the class dictionary,
-and `a.show()` finds it by the same fallback that finds `a.x`:
-the instance first, then the class.
+`def show(self):` in a class body stores a function object in the class dictionary.
+`a.show()` finds it by the same fallback that finds `a.x`: the instance first,
+then the class.
 Because the class dictionary holds the method,
 assigning `a.show = something` shadows the method for `a` alone.
 The inspection helper `display_object()` that [Classes](07_Foundations--Classes.md)
