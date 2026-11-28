@@ -347,7 +347,7 @@ Supporting a new operator means adding a row to the table,
 whether the literal holds that row or a later line adds it,
 as the `operations["%"]` line does here.
 The dispatch code stays the same.
-The same table, holding classes instead of functions,
+A table like this one, holding classes instead of functions,
 underlies [the dictionary factory](26_Patterns--Factory.md#the-pythonic-factory-a-dictionary)
 and the plugin registries that let you add features to a program from outside its core.
 
@@ -356,8 +356,8 @@ replaces a long `if`/`elif` chain with `match`.
 `match` and the table differ in one way that decides between them.
 A `match` is code, so adding an operator means editing the function,
 and the type checker checks each case's body.
-The table is data, so adding an operator means adding a row,
-which another module does at import time and a test does at runtime.
+The table is data, so adding an operator means adding a row.
+Another module does that at import time, and a test does it at runtime.
 Choose `match` when you know the whole set of cases as you write the function,
 and a table when code elsewhere should add cases.
 
