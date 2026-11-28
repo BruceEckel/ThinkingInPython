@@ -452,7 +452,7 @@ Each layer adds dependencies the signatures hide,
 until the whole set exceeds what any one person can know.
 
 Tracking supplies that knowledge.
-With it you know what a function does:
+With tracking, you know what a function does:
 whether it is safe to run in parallel with another,
 and what it does when you call it twice in a row.
 That knowledge lets you compose functions.
@@ -825,8 +825,8 @@ Changing languages is rarely an option.
 A team committed to Scala or TypeScript cannot use native Effects,
 so designers build *library* Effect systems on top of existing type systems.
 The compiler checks types, not Effects,
-so the library encodes Effect information into the return type of every function,
-and the compiler's ordinary type checking tracks it from there.
+so the library encodes Effect information into the return type of every function.
+The compiler's ordinary type checking tracks that information from there.
 
 Encoding Effects into return types changes the mechanism.
 In a native Effect language,
@@ -887,19 +887,20 @@ an intersection type that lists both Effects.
 `Nothing` is the error type, meaning `greet` cannot fail.
 Each console layer turns the `IOException` a read or write can raise into a defect with `orDie`,
 so the signature's error type stays `Nothing`.
-`Unit` is what it produces on success.
+`Unit` is what `greet` produces on success.
 The signature does the same job as Koka's Effect row.
 It tells you what `greet` needs, what can go wrong, and what comes back.
 
-Everything else in the listing is machinery,
-and each Effect carries its own copy: a trait for its interface,
+Everything else in the listing is machinery.
+Each Effect carries its own copy: a trait for its interface,
 a companion object to lift that interface into the `ZIO` type,
-and a `ZLayer` to package its implementation,
-plus one `provide()` call to bind them all.
+and a `ZLayer` to package its implementation.
+One `provide()` call binds them all.
 Koka declares each Effect in two lines and handles it in one `with` clause.
-Even `greet()` grows: it cannot call `ask` and then `tell`,
-because each call produces a description, not a value,
-so a `for` comprehension chains the two descriptions into one.
+Even `greet()` grows.
+It cannot call `ask` and then `tell`, because each call produces a description,
+not a value.
+So a `for` comprehension chains the two descriptions into one.
 
 The machinery exists because a Scala call runs the function it names,
 at the line where you wrote it.
@@ -991,8 +992,8 @@ The TypeScript listing does its own wrapping:
 Console, file, clock, random, and network calls each get a wrapped version,
 and you must wrap every third-party library to make it conform.
 The library needs these copies because it tracks Effects without the compiler's help.
-A native system's standard library declares its Effects in its own signatures,
-written once, so no second copy exists.
+A native system's standard library declares its Effects once,
+in its own signatures, so no second copy exists.
 
 ### The Description/Execution Split {#description-execution-split}
 
@@ -1004,7 +1005,8 @@ with no description trees and no interpreter.
 A library works with the language's ordinary calls,
 which run as soon as you make them.
 To delay the binding of `ask` to an implementation,
-it must delay the call itself, so it builds a description now and runs it later.
+the library must delay the call itself,
+so it builds a description now and runs that description later.
 
 Deferring execution adds one question to every value you handle:
 is it a description or an action?
@@ -1022,8 +1024,8 @@ Stateless implements Effects with generators,
 as Effect in TypeScript does with `function*`.
 A Python generator suspends a computation,
 hands control to whoever is driving it, and resumes with a value.
-That makes a suspended generator a continuation you can resume once or discard,
-but not resume twice,
+That makes a suspended generator a continuation you can resume once or discard.
+You cannot resume it twice,
 because a paused generator holds the one copy of its position and local variables.
 
 ## Custom AI Languages with Effects

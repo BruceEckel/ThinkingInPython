@@ -695,7 +695,7 @@ Chapters/44_Effects--Effect_Management.md	[BOUND] CODE shows that CODE tracks on
 Chapters/44_Effects--Effect_Management.md	[BOUND] CODE, CODE, and CODE each declare both parameters and use them for one thing
 Chapters/44_Effects--Effect_Management.md	[BOUND] CODE, like the one in Error Handling
 Chapters/44_Effects--Effect_Management.md	[BOUND] Every technique in Converting Effectful to Pure manages one Effect, the exception, in code you write
-Chapters/44_Effects--Effect_Management.md	[BOUND] Everything else in the listing is machinery, and each Effect carries its own copy
+Chapters/44_Effects--Effect_Management.md	[BOUND] Everything else in the listing is machinery
 Chapters/44_Effects--Effect_Management.md	[BOUND] Flix installs the CODE handler when the program starts, so CODE installs handlers for CODE and CODE alone
 Chapters/44_Effects--Effect_Management.md	[BOUND] For their purpose the other two parts, interface separation and delayed binding, are unnecessary
 Chapters/44_Effects--Effect_Management.md	[BOUND] In a native system, a function's signature carries three pieces of information
@@ -707,7 +707,6 @@ Chapters/44_Effects--Effect_Management.md	[BOUND] Purity says the outcome depend
 Chapters/44_Effects--Effect_Management.md	[BOUND] Python demonstrates that this tracking can work, and hard-codes it to a single Effect, asynchrony, rather than letting you declare your own
 Chapters/44_Effects--Effect_Management.md	[BOUND] Python tracks one Effect in function signatures
 Chapters/44_Effects--Effect_Management.md	[BOUND] Reading a single function stops working when that function calls other functions
-Chapters/44_Effects--Effect_Management.md	[BOUND] That makes a suspended generator a continuation you can resume once or discard, but not resume twice, because a paused generator holds the one copy of its position and local variables
 Chapters/44_Effects--Effect_Management.md	[BOUND] The CODE declares CODE with one parameter, CODE
 Chapters/44_Effects--Effect_Management.md	[BOUND] The CODE supplies automatic propagation, but it removes the parameter along with the two benefits the parameter provided
 Chapters/44_Effects--Effect_Management.md	[BOUND] The error type in CODE's CODE is CODE, the one failure its caller can handle, rather than CODE's catch-all CODE
@@ -715,6 +714,7 @@ Chapters/44_Effects--Effect_Management.md	[BOUND] The function reads its argumen
 Chapters/44_Effects--Effect_Management.md	[BOUND] The read leaves the environment as it was, yet two calls with the same arguments return different results
 Chapters/44_Effects--Effect_Management.md	[BOUND] Three calls down, a helper that formats currency reads a configuration service and writes to an audit log
 Chapters/44_Effects--Effect_Management.md	[BOUND] Three things pass from callee to caller
+Chapters/44_Effects--Effect_Management.md	[BOUND] You cannot resume it twice, because a paused generator holds the one copy of its position and local variables
 Chapters/45_Effects--Generators.md	[BOUND] A CODE added above CODE in CODE runs when the mouse is trapped and at no other time
 Chapters/45_Effects--Generators.md	[BOUND] A handler can do three things with a continuation
 Chapters/45_Effects--Generators.md	[BOUND] A suspended generator preserves two things

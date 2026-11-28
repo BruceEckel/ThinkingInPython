@@ -538,7 +538,6 @@ Chapters/44_Effects--Effect_Management.md	does it: and does it fail silently or 
 Chapters/44_Effects--Effect_Management.md	does it: what does it change
 Chapters/44_Effects--Effect_Management.md	even: A handler can even invoke the continuation several times
 Chapters/44_Effects--Effect_Management.md	even: Even CODE grows
-Chapters/44_Effects--Effect_Management.md	is what: CODE is what it produces on success
 Chapters/44_Effects--Effect_Management.md	itself: Could Python itself gain Effect tracking
 Chapters/44_Effects--Effect_Management.md	needs no: An Effect Checker builds the part of that tool that needs no type inference
 Chapters/44_Effects--Effect_Management.md	never: the exception never propagates to the caller
