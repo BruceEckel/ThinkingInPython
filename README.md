@@ -132,6 +132,19 @@ treating the book's solution as one correct design rather than the only one.
 The rules are there for your learning, not the book's;
 delete the file if you want an unguarded assistant.
 
+## Companion Project
+
+[effect-checker](https://github.com/BruceEckel/effect-checker)
+holds two essays that follow the book's Effects chapters, with the code they develop.
+[Effect Tracking](https://github.com/BruceEckel/effect-checker/blob/main/docs/effect_tracking.md)
+asks how much Effect tracking Python's `Annotated` type can express without a library,
+and [An Effect Checker](https://github.com/BruceEckel/effect-checker/blob/main/docs/effect_checker.md)
+builds a static checker for those annotations.
+
+Both essays began as appendices to this book.
+The book's [license](LICENSE.md) rules out commercial use and the distribution of changed versions,
+so the essays and their code moved to a project with the MIT license, where you can use and change them.
+
 ## Setup
 
 You'll need to do this to experiment with the examples and exercises.
