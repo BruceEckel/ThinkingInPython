@@ -588,9 +588,11 @@ each pass hands the next one less to do.
    tell what. A relative clause that drops "that" and opens on a
    phrase that reads as a time or a place ("covers three topics this
    chapter uses", Bruce: 'fix " this chapter uses" which is awkward'
-   -> "covers three topics you need here", C113): cover the sentence
-   from the clause's verb on, and if the rest stands ("covers three
-   topics this chapter"), write "that" or give the clause a subject
+   -> "covers three topics you need here", and then "covers:" in his
+   own hand, C113 and R11): cover the sentence from the clause's verb
+   on, and if the rest stands ("covers three topics this chapter"),
+   try the sentence with the phrase and the words it props up
+   deleted, and otherwise write "that" or give the clause a subject
    that cannot be an adverbial. Grep the scope for
    `\w+ (this|each|every) (chapter|section|call|run|time) \w+s\b`.
 7. `activate`: passives with a natural actor, nominalizations,

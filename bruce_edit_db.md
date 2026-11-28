@@ -596,7 +596,7 @@ already scopes that way. Delete the phrase.
 system ("in Python, unlike Java"), which is the usual reason it was
 written.
 
-**Sightings.** 3 (2 chapters)
+**Sightings.** 4 (3 chapters)
 - `25_Patterns--Surrogate` 2026-08-31, was Claude-written:
   "In Python both are the same few lines of `__getattr__()` delegation"
   -> "Both are the same few lines of `__getattr__()` delegation"
@@ -606,6 +606,18 @@ written.
 - `26_Patterns--Factory` 2026-09-01, was Bruce-written (older draft):
   "the only other code in the system that needs to change" -> "the only
   other code that changes"
+- `46_Effects--Stateless` 2026-11-28, Bruce's hand (`37269623`), on
+  a lead-in Claude had written an hour earlier to replace a phrase he
+  flagged: "[Generators] covers three topics you need here:" ->
+  "[Generators] covers:". "You need here" scoped the list to the
+  chapter the reader is in, and the sentence before it ("Stateless
+  implements Effects using generators") says why the list is there.
+  Claude had kept a restriction because "covers three topics:" alone
+  would bound chapter 45 at three. He cut the count as well, and with
+  no count the bound is gone. The test for a list's lead-in: delete
+  everything after the verb, and if the colon still points at the
+  items, the rest was scaffolding. A flagged phrase is tried as a
+  deletion, with the words it props up, before it is replaced.
 
 **Home.** CLAUDE.md watch list (global, Writing Style). Promoted
 2026-09-01 (C5 -> R11, widened from "In Python" to the family).
@@ -2368,6 +2380,9 @@ notifies the responders" stayed inline.
   lead-in keeps a restriction ("you need here"). C113 has the first
   form of that restriction, which Bruce flagged. The opening's grade
   under `tip reading-level ARGS="--code it"` went from 9.5 to 8.4.
+  Bruce then cut the lead-in by hand to "[Generators] covers:"
+  (`37269623`). With no count there is no bound to protect, and a
+  verb and a colon are a whole lead-in (R11 has the test).
 
 **Home.** this file; the deep-review skill (structural).
 
@@ -3428,6 +3443,14 @@ exercise statements, and the sequence idioms ("opens by", "ends by",
 - `20_Patterns--Rethinking_Objects`, the purpose reads better last:
   "Java encouraged reusing code by inheriting implementation." ->
   "Java encouraged inheriting implementation to reuse code."
+- `33_Patterns--Visitor` 2026-11-28 (the reading-level pass on
+  chapters 25 and 33), a gerund subject twelve words long: "Printing
+  the qualified name of the method to which each dispatch resolves
+  makes both dispatches visible:" -> "To make both dispatches
+  visible, you can print the qualified name of the method to which
+  each dispatch resolves:". The agent's form had "the next listing
+  prints", which points at the listing by position (R31), so the
+  session gave the action to the reader.
 
 **Home.** CLAUDE.md (dedicated bullet after "X is how Y") | activate
 (Accrued patterns) | this file.
@@ -3969,7 +3992,7 @@ never splits a sentence on the list alone.
 it"); a consequence, which takes "so"; a deliberate pairing of two
 parallel facts ("X is young, and Y is demanding").
 
-**Sightings.** 6, 4 chapters. Promoted by Bruce 2026-11-15 (his "do
+**Sightings.** 7, 5 chapters. Promoted by Bruce 2026-11-15 (his "do
 the suggestions"); was C42. The global CLAUDE.md bullet and the
 straighten pass had the rule in force before that, and the promotion
 adds it to `/bruce-edit-apply`. The first two were approved as P6 on
@@ -4008,6 +4031,12 @@ the chapter 44 page, 2026-10-21:
     inside `greet()`. Both the program and the type checker still
     work, because ...". The subject changes from "you" to the program
     and the type checker, and a reason hangs on the second clause.
+- `25_Patterns--Surrogate` 2026-11-28 (the reading-level pass on
+  chapters 25 and 33): "When other people write the implementations,
+  that base states which methods an implementation must supply, and
+  Python refuses to construct one that lacks any of them." -> "...
+  must supply. Python refuses to construct an implementation that
+  lacks any of them." The split also gave "one" its noun (R12).
 
 **Home.** CLAUDE.md (global, the "and" bullet) | straighten (Accrued
 patterns) | `[AND]` and `[AND+REL]` in `tools/sentence_shapes.py` |
@@ -4379,7 +4408,7 @@ the sleeps run one after another ...". Three clauses with one
 subject. A sentence the next one points at ("in that sentence"). A
 colon that introduces a list.
 
-**Sightings.** 8, three chapters. Promoted by Bruce 2026-11-28 (his
+**Sightings.** 10, five chapters. Promoted by Bruce 2026-11-28 (his
 "do the first two suggestions"); was C114. All eight are from the
 reading-level pass of 2026-11-28 (three Opus agents and the
 session), each approved by Bruce on the Reading-Level Rewrites page:
@@ -4418,6 +4447,20 @@ session), each approved by Bruce on the Reading-Level Rewrites page:
   and eight repairs had this shape. The book has 487 sentences of 30
   words or more, 288 in chapters and 199 in Solutions files, before
   anything is set aside.
+- Reading-level pass 2026-11-28 on chapters 25 and 33 (Bruce: "make
+  the fixes directly; do not ask me about them"), two more.
+  `25_Patterns--Surrogate`: "Normal lookup finds `guest._doc`, so
+  Python skips `__getattr__()` and its check, and
+  `guest._doc.erase()` reaches the document." -> "... and its check.
+  `guest._doc.erase()` therefore reaches the document."
+  Solutions `33_Patterns--Visitor`: "Because `register` works from
+  any module, `singledispatch` can also keep a new type's
+  registrations beside its class, and each operation's cases then sit
+  in several modules." -> "... beside its class. Each operation's
+  cases then sit in several modules."
+  Neither sentence reached 30 words. Both sat in a section above
+  grade 8, so the length in the test says where to look and is not a
+  condition.
 
 **Home.** `straighten` (Accrued patterns, "The overloaded sentence") |
 `super-prose` pass 3 | `tip reading-level`, which lists the long
@@ -8127,7 +8170,9 @@ on a pronoun or a name ("the value it returns").
   chapter uses" which is awkward'. "[Generators] covers three topics
   this chapter uses:" -> "[Generators] covers three topics you need
   here:". He did not say what made it awkward. The test above is my
-  reading: the adverbial, and the verb's fit.
+  reading: the adverbial, and the verb's fit. He then cut that
+  lead-in by hand to "[Generators] covers:" (`37269623`; R11 has the
+  lesson), so the replacement clause was more than the list needed.
 - The grep that day (a noun, then "this", "each", "every", or "that",
   then one of those nouns and a verb, both trees) found 26 lines, and
   three had the shape. Bruce asked for them the same day ("Fix the

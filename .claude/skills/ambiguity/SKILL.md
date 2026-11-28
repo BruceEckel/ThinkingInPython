@@ -528,3 +528,10 @@ Shapes Bruce flags that the catalog above did not name, dated, with the sentence
   and apply the cover test to each line.
   He did not say what made it awkward, so the test is Claude's
   reading. C113 in `bruce_edit_db.md`.
+  He then cut Claude's replacement by hand to "[Generators] covers:".
+  Try a flagged phrase as a deletion first, together with the words
+  it props up (here the count, "three topics"): if the colon still
+  points at the items, the rest was scaffolding (R11).
+  The three sibling sites, fixed the same day at his request, each
+  took "that", since each verb fits its noun ("the mechanics that
+  this section uses").

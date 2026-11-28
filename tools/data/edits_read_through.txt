@@ -2,4 +2,4 @@
 # prose commit up to and including it has been read.
 # `tip uncaptured ARGS=--mark` rewrites it after the session has
 # read the listed commits. See tools/uncaptured_edits.py.
-e147d080116bdaea6a106efd852e35be0f2e658c
+eabc8bef3a66c3c2b638d5790413542f60b58c73
