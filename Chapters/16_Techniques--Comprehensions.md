@@ -631,7 +631,7 @@ print(max(len(str(n)) for n in nums))
 Because each consumer takes the values as the generator produces them,
 memory holds one value at a time.
 `any()` also stops when it finds a match.
-`str.join()` is the exception.
+`str.join()` holds every value at once.
 It needs two passes, one to size the result and one to fill it,
 so it converts its argument to a list first.
 With `str.join()`, a generator expression and a list comprehension therefore both end up as a full list.
@@ -753,8 +753,8 @@ with one `for` clause instead of two.
 It is a shallow flatten, splicing each `row` one level deep,
 so the nested `[2, 3]` above stays a single element of the result.
 
-`**` does the same for dictionaries, merging each mapping into the result,
-where a later key's value replaces an earlier one.
+`**` does the same for dictionaries, merging each mapping into the result.
+For a repeated key, the later value replaces the earlier one.
 In `{**d for d in dicts}`,
 the third mapping's `"a": 3` replaces the first mapping's `"a": 1`.
 
