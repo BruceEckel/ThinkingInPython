@@ -64,10 +64,16 @@ yourself changing more than about one sentence in twenty, stop
 editing, keep the edits you are surest of under that budget, and
 report the rest as candidates. The author's phrasing wins every tie.
 
-Chapters: prose is one sentence per line (Semantic Line Breaks); run
-`tip reflow CH=NN` after editing. Solutions: prose is hard-wrapped;
-keep each edited paragraph at its neighbors' width, and never touch a
-`## N. ...` heading (exercise numbering is gated).
+Chapters and Solutions: prose is one sentence per line (Semantic Line
+Breaks). Run `tip reflow CH=NN` after editing a chapter; `tip verify-ch
+CH=NN ISOLATED=1` reflows the chapter and its Solutions file together
+(Solutions since e33ca13a, 2026-10-25). In a Solutions file never touch
+a `## N. ...` heading (exercise numbering is gated), a block quote (the
+generated exercise statement), a `<details>` or `<summary>` line, or a
+`# The shape of` block. The paragraph under `<summary>Where to
+look</summary>` is the hint and the one under `<summary>Done
+when</summary>` is the criterion: `tip steps` drops their `Hint:` and
+`Done when:` prefixes, so find them by the label above them.
 
 Baseline with `git show HEAD:<path> > <scratchpad>/base.md` and `vale`
 on that copy; never `git stash`. After editing run the checks the
@@ -81,6 +87,14 @@ Solutions also `tools/extract_solutions.py` and
 in check mode. Undo any warning you introduced. Never run `tip gate`,
 `tip verify`, or any git command that changes history; the caller
 gates and commits.
+
+A split can re-key a keep. When `tip verify-ch` or `tip prose` flags a
+watch word that sits in the author's part of a sentence you split, and
+the word is unchanged, the hit is an accepted keep under a new key.
+Keep your edit and report the pair (the check, the word, the `NEW`
+line, the `stale` line); the caller reads it and runs the scoped
+accept. Reverting the edit to make the gate pass loses the repair (a
+chapter 44 agent did that on 2026-11-28, over "fake prices").
 
 Return a report in this shape, under 60 lines:
 
