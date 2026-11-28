@@ -240,9 +240,9 @@ A linter can enforce a conservative version of that rule:
 flag any function annotated `Effect[...]`, `Depend[...]`, `Success[...]`,
 or `Try[...]` that contains no `yield` and whose body is more than a single `return` statement.
 That rule has false positives,
-since a pure local computation above the `return` is harmless,
-and false negatives, since a call inside the returned expression,
-as in `return success(datetime.now())`, also runs at build time.
+since a pure local computation above the `return` is harmless.
+It also has false negatives, since a call inside the returned expression,
+as in `return success(datetime.now())`, runs at build time too.
 
 A type checker cannot catch that leak because purity is not a type.
 `print()` is a call returning `None`, legal in any function.
@@ -1183,9 +1183,8 @@ A feed that is offline now may be online in a moment,
 so another attempt can succeed.
 Distinguishing `Unavailable` from `NotInteresting` needs something the library does not offer:
 a retry that selects on the error type.
-`retry()` here applies to the whole error channel,
-treating every declared failure as transient,
-because its schedule decides when to try again,
+`retry()` here applies to the whole error channel and treats every declared failure as transient.
+Its schedule decides when to try again,
 while every declared failure gets another try.
 ZIO provides that retry as `retryWhile`, which takes a predicate on the error.
 
@@ -1451,8 +1450,8 @@ and `10` after the `30` goes through.
 The test proves from both sides that `spree()` attempts all four prices.
 A `spree()` that makes a fifth `Get` request exhausts the script.
 In that version `handle()` treats the `StopIteration` from `read()` as the end of the Effect,
-the silent failure the chapter describes,
-so `run()` returns `None` and the first assertion fails on `None == 2`.
+the silent failure the chapter describes.
+`run()` then returns `None`, so the first assertion fails on `None == 2`.
 A `spree()` that stops early leaves a balance unread,
 which the final assertion catches by checking that the iterator has run out.
 
@@ -1919,8 +1918,8 @@ With the annotation, `roll("a", 6)` is `error[invalid-argument-type]`.
 Without it, the parameter's type is `Unknown`, and `roll("a", 6)` type-checks.
 At runtime, `random.randint()` raises a `TypeError` when the handler calls it from the driver.
 The traceback names `real()` and the library, and neither `roll()` nor `game()`.
-The accessor is the only place where the type checker verifies a caller's arguments,
-since once the accessor builds the request,
+The accessor is the only place where the type checker verifies a caller's arguments.
+Once the accessor builds the request,
 the arguments are fields that the handler alone reads.
 
 Deleting the annotation on the handler's parameter produces an exception whose message says what to annotate,

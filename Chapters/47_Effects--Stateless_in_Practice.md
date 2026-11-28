@@ -124,8 +124,8 @@ and the ZIO listing in [Effect Management](44_Effects--Effect_Management.md#zio)
 has an accessor object doing the same job.
 The declared `Depend[Ask, str]` types `name` as `str` inside `greet()`.
 
-You can skip the accessor and write `yield from Ask(...)` inside `greet()`,
-and both the program and the type checker still work,
+You can skip the accessor and write `yield from Ask(...)` inside `greet()`.
+Both the program and the type checker still work,
 because the checker reads the answer type from `Ask`'s base, `Ability[str]`.
 A bare `yield Ask(...)` also runs, since the handler receives the same request,
 but the answer then has the type `Any`.
@@ -178,9 +178,9 @@ the way `interview()` yields `"name"`.
 `send(Console())` then answers that request and resumes the body,
 which prints the greeting and finishes.
 Every tool in the library packages those two calls.
-`handle()` is `drive()` with a type lookup in place of the dictionary,
-`run()` is that loop applied after the last handler,
-and `supply()` is `handle()` prepackaged for `Need`:
+`handle()` is `drive()` with a type lookup in place of the dictionary.
+`run()` is that loop applied after the last handler.
+`supply()` is `handle()` prepackaged for `Need`:
 a handler whose answer to `Need[T]` is the supplied instance that is a `T`.
 
 ## Scripting an Unpredictable Source
@@ -1090,8 +1090,8 @@ is silent about all three failures,
 so adding a fourth failure leaves the signature as it is.
 And the handling interleaves with the logic.
 `research_and_report()` decides both what to do about a failure and what to say about it.
-The Effect version separates the handling from the logic,
-so a second caller can catch the same three failures and choose different messages,
+The Effect version separates the handling from the logic.
+So a second caller can catch the same three failures and choose different messages,
 retry the whole pipeline, or let one failure through to the edge,
 while the pipeline stays as written.
 
@@ -1222,15 +1222,15 @@ explains the difference.
 
 `catch()` and `catch_all()` differ in what they do with a new failure.
 When `research()` gains a fourth error,
-`report()`'s named `catch()` leaves it in the channel,
-so `report()`'s declared type no longer matches and the type checker reports an error at the `yield from`.
+`report()`'s named `catch()` leaves it in the channel.
+`report()`'s declared type then no longer matches,
+so the type checker reports an error at the `yield from`.
 You decide whether to catch the newcomer or declare it.
-`catch_all()` absorbs it into the result union,
-so the guard must be code that reads the result:
+`catch_all()` absorbs it into the result union.
+The type checker then reports an error only in code that reads the result:
 an annotation that writes out the union, as `outcome()`'s return type does,
 or a `match` that ends with `assert_never()`.
-Without such a guard,
-the new failure becomes a value that reaches the caller unexamined.
+Without such code, the new failure becomes a value that reaches the caller unexamined.
 `catch()` makes each failure a decision the source states.
 `catch_all()` decides for all of them at once.
 
