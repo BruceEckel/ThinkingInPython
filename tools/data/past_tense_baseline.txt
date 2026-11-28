@@ -225,14 +225,6 @@ Chapters/47_Effects--Stateless_in_Practice.md	[PAST] put: Add a wind turbine to 
 Chapters/47_Effects--Stateless_in_Practice.md	[PAST] raised: Add a fourth failure to CODE: a CODE raised when an article exceeds some length.
 Chapters/47_Effects--Stateless_in_Practice.md	[PAST] spread: The pipeline is in there, spread across three CODE blocks.
 Chapters/47_Effects--Stateless_in_Practice.md	[PAST] was: Each was a class with a method per product.
-Chapters/A_Effect_Tracking.md	[PAST] delayed: Stateless gets tracking, interface separation, and delayed binding with no new tool.
-Chapters/A_Effect_Tracking.md	[PAST] put: Stateless and ZIO put their rows in the return type too.
-Chapters/B_An_Effect_Checker.md	[PAST] called: CODE called CODE inside a comprehension, and now calls CODE.
-Chapters/B_An_Effect_Checker.md	[PAST] improved: Each change is small, and two of them improved the code.
-Chapters/B_An_Effect_Checker.md	[PAST] included: A key is an CODE pattern, the wildcard notation of a shell, in which CODE matches any run of characters, dots included.
-Chapters/B_An_Effect_Checker.md	[PAST] passed: A function passed as an argument.
-Chapters/B_An_Effect_Checker.md	[PAST] required: The tool required all four.
-Chapters/B_An_Effect_Checker.md	[PAST] took: Reaching that output took four changes to the checker's own code.
 Solutions/02_Foundations--Tour/README.md	[PAST] included: CODE always shows two digits after the decimal point, a trailing zero included.
 Solutions/02_Foundations--Tour/README.md	[PAST] renamed: each renamed CODE and CODE prints the same output as the original, CODE in the book's repository reports CODE on the camelCase names and accepts the uppercase ones, and you can say what each form tells a reader about whether the value changes.
 Solutions/03_Foundations--Containers/README.md	[PAST] stored: Reading CODE earlier stored that CODE under CODE.

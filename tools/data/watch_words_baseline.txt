@@ -629,28 +629,6 @@ Chapters/47_Effects--Stateless_in_Practice.md	only: so the only evidence is a bu
 Chapters/47_Effects--Stateless_in_Practice.md	price: Assert that CODE attempts every price and writes once per purchase
 Chapters/47_Effects--Stateless_in_Practice.md	provides no: Stateless provides no timeout
 Chapters/47_Effects--Stateless_in_Practice.md	provides no: Stateless provides no way to acquire a resource in one Effect and release it after a later Effect finishes
-Chapters/A_Effect_Tracking.md	by hand: Effects by Hand counts five signatures to edit when a helper four calls below CODE needs a CODE Effect
-Chapters/A_Effect_Tracking.md	by hand: such as the CODE in Effects by Hand
-Chapters/A_Effect_Tracking.md	carry no: and nearly every function on PyPI carry no row
-Chapters/A_Effect_Tracking.md	could: Effect Management asks whether Python could gain Effect tracking
-Chapters/A_Effect_Tracking.md	declares no: CODE declares no exception
-Chapters/A_Effect_Tracking.md	declares nothing: so an empty list can mean either a function declared pure or one that declares nothing
-Chapters/A_Effect_Tracking.md	has no: which has no annotations
-Chapters/A_Effect_Tracking.md	have no: since they have no Python body to analyze
-Chapters/A_Effect_Tracking.md	is where: The reason is where it puts the row
-Chapters/A_Effect_Tracking.md	names an effect: The row names an Effect
-Chapters/A_Effect_Tracking.md	never: or never
-Chapters/A_Effect_Tracking.md	records no: OCaml 5 has handlers and records no row in a function's type
-Chapters/A_Effect_Tracking.md	want: You write a row when you want a constraint
-Chapters/B_An_Effect_Checker.md	could: A row that reads CODE says the checker could not resolve a call
-Chapters/B_An_Effect_Checker.md	declares no: For a function that declares no row
-Chapters/B_An_Effect_Checker.md	has no: A built-in has no CODE and no CODE in which to store one
-Chapters/B_An_Effect_Checker.md	is what: is what the checker resolves
-Chapters/B_An_Effect_Checker.md	itself: CODE declares itself pure and calls CODE
-Chapters/B_An_Effect_Checker.md	names the effects: A second piece of metadata names the Effects the function performs and leaves out of its declared row
-Chapters/B_An_Effect_Checker.md	needs no: Much of tracking needs no type inference
-Chapters/B_An_Effect_Checker.md	needs no: This appendix builds the part that needs no type inference
-Chapters/B_An_Effect_Checker.md	recorded no: If CODE recorded no binding for the loop variable
 Solutions/02_Foundations--Tour/README.md	only: A post-processor has only the characters
 Solutions/03_Foundations--Containers/README.md	cost: CODE compares the cost of operations at the left end of a CODE and of a CODE
 Solutions/03_Foundations--Containers/README.md	costs: so the CODE loop costs O(n)

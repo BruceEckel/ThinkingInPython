@@ -1135,7 +1135,7 @@ because its compiler reads every call in the body.
 
 Could Python itself gain Effect tracking,
 so that a tool infers every declaration instead of you writing it?
-The [annotation syntax](A_Effect_Tracking.md#a-row-inside-annotated)
+The [annotation syntax](https://github.com/BruceEckel/effect-checker/blob/main/docs/effect_tracking.md#a-row-inside-annotated)
 can carry the Effect row.
 Imagine a signature that declares every Effect, as `async def` declares `async`.
 The hard part is propagation, not syntax.
@@ -1148,12 +1148,15 @@ An Effect row must cover every library in an ecosystem of untracked code.
 Gradual typing faced the same problem, and took a decade.
 
 No PEP proposes Effect tracking today.
-[Effect Tracking](A_Effect_Tracking.md) works through one candidate design:
+The open-source project [effect-checker](https://github.com/BruceEckel/effect-checker)
+holds two essays and a working checker.
+[Effect Tracking](https://github.com/BruceEckel/effect-checker/blob/main/docs/effect_tracking.md)
+works through one candidate design:
 an Effect row carried in `typing.Annotated` metadata,
 and an analysis of the tool that would propagate and check it.
-The appendix calls that design *algebraic effect tracking*:
+The essay calls that design *algebraic effect tracking*:
 the row a native system keeps, without the handlers.
-[An Effect Checker](B_An_Effect_Checker.md)
+[An Effect Checker](https://github.com/BruceEckel/effect-checker/blob/main/docs/effect_checker.md)
 builds the part of that tool that needs no type inference.
 
 ## Effects Are the Next Barrier

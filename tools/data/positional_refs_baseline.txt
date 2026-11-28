@@ -154,10 +154,6 @@ Chapters/47_Effects--Stateless_in_Practice.md	third run	The third run counts the
 Chapters/47_Effects--Stateless_in_Practice.md	three attempts	The same schedule that governed three attempts now governs three repetitions of `save_user()`, and the tuple holds every result in order.
 Chapters/47_Effects--Stateless_in_Practice.md	three runs	Those three runs are claims about testability, so each one becomes a test.
 Chapters/47_Effects--Stateless_in_Practice.md	two runs	The two runs differ in their lengths and in the order of the tuple passed to `controller()`.
-Chapters/B_An_Effect_Checker.md	second run	With the stub, `requests.get` is a declared function like any other, and the second run prints its row, `['Network']`.
-Chapters/B_An_Effect_Checker.md	second run	`fetch()` declares `Network` too, so the second run accepts `fetch()`.
-Chapters/B_An_Effect_Checker.md	the first assignment	If it kept the first assignment's type, `path.read_text()` would resolve to `builtins.str.read_text`.
-Chapters/B_An_Effect_Checker.md	the third line	`hides()` is the third line of Appendix A's rule, "the Effects f handles," in the weakest form you can write without handlers.
 Solutions/04_Foundations--Control_Flow/README.md	The `except` clause	The `except` clause specifies `ValueError`, so the `TypeError` propagates past it.
 Solutions/04_Foundations--Control_Flow/README.md	The `finally` block	The `finally` block still runs, since `finally` runs whether or not an exception is propagating.
 Solutions/04_Foundations--Control_Flow/README.md	The second `2`	The second `2` shifts down into slot 0, which the loop has passed, so the next iteration looks at position 1 and finds `1`.

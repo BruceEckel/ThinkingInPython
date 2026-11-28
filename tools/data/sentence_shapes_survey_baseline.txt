@@ -732,25 +732,6 @@ Chapters/47_Effects--Stateless_in_Practice.md	[SAME] Supplying a CODE moves the 
 Chapters/47_Effects--Stateless_in_Practice.md	[SAME] The same limit applies on the error side.
 Chapters/47_Effects--Stateless_in_Practice.md	[TWO] Name each contact with the outside (the clock, the feed, the pool, the console) and bind it at the edge instead of calling it in the middle.
 Chapters/47_Effects--Stateless_in_Practice.md	[VERB+OBJ] accept: Effect / channel: Two of CODE's four overloads accept an Effect that still declares an error, and every one of the four returns a CODE with no error type on it: | rule: The checker accepts any error channel that function declares.
-Chapters/A_Effect_Tracking.md	[ADD] Stateless and ZIO put their rows in the return type too. | after: Every function returns a value, so CODE reads the row from the return annotation.
-Chapters/A_Effect_Tracking.md	[CAN] **A row can contain a variable.
-Chapters/A_Effect_Tracking.md	[CAN] A language can have one without the other.
-Chapters/A_Effect_Tracking.md	[CAN] CODE can carry the row, so PEP 593 can give Python the row half, algebraic effect tracking.
-Chapters/A_Effect_Tracking.md	[CAN] Each tool can therefore put its own object in the list, and every other tool ignores it.
-Chapters/A_Effect_Tracking.md	[CAN] No metadata can supply the handler half.
-Chapters/A_Effect_Tracking.md	[CAN] The tool can run in three places.
-Chapters/A_Effect_Tracking.md	[HEAD] block: Inside that block the tool would remove CODE from the row.
-Chapters/A_Effect_Tracking.md	[HEAD] checker: That appendix's closing section lists the cases where the checker passes over a call or misreads it as pure, so the row looks complete.
-Chapters/A_Effect_Tracking.md	[HEAD] checker: That checker reports CODE for a call it cannot resolve.
-Chapters/A_Effect_Tracking.md	[HEAD] checker: You declare the row there, and the checker verifies the propagation by checking every CODE in the body against it.
-Chapters/A_Effect_Tracking.md	[HEAD] half: Stateless in Practice shows the limit Python puts on that half.
-Chapters/A_Effect_Tracking.md	[SAME+NEW] limit: Effect Management finds the same limit in Stateless.
-Chapters/A_Effect_Tracking.md	[SAME] A validation library may put its own objects in the same CODE.
-Chapters/A_Effect_Tracking.md	[SAME] Effect Management finds the same limit in Stateless.
-Chapters/B_An_Effect_Checker.md	[ADD] CODE declares CODE too, so the second run accepts CODE. | after: CODE's body row takes the stub's declared CODE.
-Chapters/B_An_Effect_Checker.md	[CAN] Because the table lists pure modules by name, leaving a module out can add an CODE and cannot hide an Effect.
-Chapters/B_An_Effect_Checker.md	[SAME] A method on a receiver whose type the source writes out: an annotated parameter, an annotated assignment, the first parameter of a method, a module-level constant (through CODE), or a parameter or variable annotated with a CODE alias defined in the same module
-Chapters/B_An_Effect_Checker.md	[SAME] CODE is a method of CODE, in the same file:
 Solutions/02_Foundations--Tour/README.md	[SAME+NEW] covers: Quoting is a harmless demonstration, but the same reasoning covers escaping a value before it enters SQL or HTML, where a wrong guess is a security hole rather than a typo.
 Solutions/02_Foundations--Tour/README.md	[TWO] Check which of CODE and CODE names the same list as CODE before you explain the difference.
 Solutions/02_Foundations--Tour/README.md	[TWO] Iterating over a template yields a CODE for text the author typed and an CODE for a value the program supplied, so a two-branch CODE, rather than a parser, decides what to do with each piece.

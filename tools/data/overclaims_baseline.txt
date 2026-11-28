@@ -836,43 +836,6 @@ Chapters/47_Effects--Stateless_in_Practice.md	[BOUND] When one function owns a n
 Chapters/47_Effects--Stateless_in_Practice.md	[BOUND] Within CODE, the signature is also the only place the three failures appear
 Chapters/47_Effects--Stateless_in_Practice.md	[BOUND] Write CODE's signature with CODE alone first, run CODE, and read the diagnostic before fixing it
 Chapters/47_Effects--Stateless_in_Practice.md	[BOUND] the same two calls in the other order
-Chapters/A_Effect_Tracking.md	[BOUND] A function has two places for annotations, its parameters and its return value
-Chapters/A_Effect_Tracking.md	[BOUND] A function with no parameters, such as CODE, has one place to hold the row
-Chapters/A_Effect_Tracking.md	[BOUND] A function's Effects come from two sources
-Chapters/A_Effect_Tracking.md	[BOUND] A system that tracks Effects needs three things
-Chapters/A_Effect_Tracking.md	[BOUND] A tool that runs outside the type checker has two choices
-Chapters/A_Effect_Tracking.md	[BOUND] CODE carries two pieces of metadata, a string and a CODE object
-Chapters/A_Effect_Tracking.md	[BOUND] CODE is a label here, an empty class, so CODE stays the one implementation CODE can run
-Chapters/A_Effect_Tracking.md	[BOUND] CODE reads each declaration alone, so it returns the empty row CODE declares
-Chapters/A_Effect_Tracking.md	[BOUND] Effects by Hand counts five signatures to edit when a helper four calls below CODE needs a CODE Effect
-Chapters/A_Effect_Tracking.md	[BOUND] Existing callers stay as they are, so a codebase can adopt rows one function at a time
-Chapters/A_Effect_Tracking.md	[BOUND] Of the three checkers this book names, mypy alone has a plugin interface at this writing
-Chapters/A_Effect_Tracking.md	[BOUND] The Effect row of a function CODE therefore follows one rule
-Chapters/A_Effect_Tracking.md	[BOUND] The PEP gives tools one rule
-Chapters/A_Effect_Tracking.md	[BOUND] The first four problems in What a Checker for the Row Must Do take them in the same order
-Chapters/A_Effect_Tracking.md	[BOUND] The four problems before this section apply in full to a separate tool
-Chapters/A_Effect_Tracking.md	[BOUND] The tool can run in three places
-Chapters/A_Effect_Tracking.md	[BOUND] Tracking Is Not Management explains why a row alone cannot manage it
-Chapters/B_An_Effect_Checker.md	[BOUND] A CODE holds the names the checker has collected at one point in a file
-Chapters/B_An_Effect_Checker.md	[BOUND] CODE and CODE appear in three functions at the edge and in the module that calls them
-Chapters/B_An_Effect_Checker.md	[BOUND] CODE declares itself pure and calls CODE, so the checker reports CODE, two calls away from the CODE whose declaration supplies the CODE
-Chapters/B_An_Effect_Checker.md	[BOUND] CODE handles the two shapes a resolvable call takes
-Chapters/B_An_Effect_Checker.md	[BOUND] CODE is the one operation here that can fail
-Chapters/B_An_Effect_Checker.md	[BOUND] Here, in one place, is what the checker resolves
-Chapters/B_An_Effect_Checker.md	[BOUND] In CODE, the guard, CODE, compares a captured name with a parameter, which a pattern alone cannot do
-Chapters/B_An_Effect_Checker.md	[BOUND] Of the roughly 6,800 calls in this book's chapter listings, nearly four in five resolve by name alone
-Chapters/B_An_Effect_Checker.md	[BOUND] Reaching that output took four changes to the checker's own code
-Chapters/B_An_Effect_Checker.md	[BOUND] The annotation also puts two pieces of metadata in one CODE
-Chapters/B_An_Effect_Checker.md	[BOUND] The declared row holds CODE alone, so The Check shows the checker reporting CODE as undeclared
-Chapters/B_An_Effect_Checker.md	[BOUND] The edge is the program that runs the checker, the one place the checker reads a file or writes to the console
-Chapters/B_An_Effect_Checker.md	[BOUND] The last three cases are the limits
-Chapters/B_An_Effect_Checker.md	[BOUND] The last two functions turn findings and rows into text
-Chapters/B_An_Effect_Checker.md	[BOUND] The one CODE is CODE, which calls the function it receives
-Chapters/B_An_Effect_Checker.md	[BOUND] Two functions that call each other make the recursion circular
-Chapters/B_An_Effect_Checker.md	[BOUND] Whole modules take one line each, which keeps the table short
-Chapters/B_An_Effect_Checker.md	[BOUND] With CODE alone, the table reads CODE as CODE, so the checker reports a finding for CODE
-Chapters/B_An_Effect_Checker.md	[BOUND] With the walrus operator, the CODE condition computes the next rows and compares them in one expression
-Chapters/B_An_Effect_Checker.md	[BOUND] a CODE over syntax-tree nodes, records for the data, a CODE for the one operation in the core that can fail, and a pure core with its Effects at the edge
 Solutions/02_Foundations--Tour/README.md	[BOUND] CODE evaluates to the single string CODE
 Solutions/02_Foundations--Tour/README.md	[BOUND] CODE is then a third name for the one list, so appending to CODE changes the list CODE names, as CODE did
 Solutions/02_Foundations--Tour/README.md	[BOUND] CODE makes a new list with the same elements, so CODE changes CODE and leaves CODE alone

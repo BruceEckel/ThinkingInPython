@@ -168,10 +168,12 @@ a library that implements Effect tracking with generators and brings it to Pytho
 Read these four chapters in order.
 The last two depend on the chapters before them.
 
-Two appendices follow.
-[Effect Tracking](A_Effect_Tracking.md)
+Two essays follow the Effects chapters in a separate open-source project,
+[effect-checker](https://github.com/BruceEckel/effect-checker).
+That project carries the MIT license, so you can use and change its code.
+[Effect Tracking](https://github.com/BruceEckel/effect-checker/blob/main/docs/effect_tracking.md)
 asks how much Effect tracking Python's `Annotated` type can express without a library,
-and [An Effect Checker](B_An_Effect_Checker.md)
+and [An Effect Checker](https://github.com/BruceEckel/effect-checker/blob/main/docs/effect_checker.md)
 builds a checker for those annotations.
 The checker works without type inference,
 resolving a call by its name and by its receiver's type,

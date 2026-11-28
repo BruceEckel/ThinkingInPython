@@ -65,6 +65,30 @@ transcript, `effects/expected.txt`, so the prompt and the greeting
 change in five places together. Details and the facts the runner
 depends on: `effects/CLAUDE.md`; setup and versions: `effects/README.md`.
 
+## The Effect appendices live in another repo: effect-checker
+
+Until 2026-11-28 the book had two appendices,
+`Chapters/A_Effect_Tracking.md` and `Chapters/B_An_Effect_Checker.md`.
+Bruce moved them into an open-source project of their own,
+`https://github.com/BruceEckel/effect-checker` (local clone
+`C:\git\effect-checker`, MIT license), because the book's
+CC BY-NC-ND license would have kept readers from reusing the checker.
+The book has no appendix now. Chapters 01, 44, and 47 link the
+project and its two essays, `docs/effect_tracking.md` and
+`docs/effect_checker.md`, by full GitHub URL, and no gate follows an
+external link: after a rename or a moved heading over there, grep
+`Chapters/` for `effect-checker` and fix the URLs. That repo's `.py`
+files are its source of truth (the reverse of this one), it carries
+its own copies of `utils/record.py` and `utils/result.py`, and its
+`CLAUDE.md` holds the self-check rule that used to be a trap here. An
+edit to chapter 18's `record.py` or chapter 42's `result.py` does not
+reach those copies. The tools still handle a letter-prefixed
+appendix file (`build_site.PARTS["A"]`, `check_self_reference.py`'s
+`reading_order()`, the tests that name `A_Effect_Tracking.md` as a
+fixture string), so a future appendix needs no tool change. Older
+entries in this file, in `bruce_edit_db.md`, and in `deep_review/`
+and `outside_review/` that name appendix A or B are history.
+
 ## Cloud sessions: tools/cloud-setup.sh
 
 A cloud session needs the environment's Setup script before anything
@@ -1557,25 +1581,6 @@ and how it was measured.
   The gate's context is the authoritative one. Before "fixing" such a
   marker, reproduce it the way the gate does, or you will correct a
   value that was already right.
-- **Appendix B's `check_files.py` marker is a self-check, and the gate
-  will rewrite it without complaint.** The listing runs the Effect
-  checker on seven of its own files and on `utils/result.py`, and its
-  `#:` lines show rows for the three edge functions, their module, and
-  `result.Ok.bind ['Unknown']`. The prose says every core function is
-  absent from that output, which is the appendix's claim that the core
-  is pure. An edit to any checker listing (`effect_table.py`,
-  `call_names.py`, `function_facts.py`, `local_types.py`,
-  `infer_rows.py`, `row_check.py`) or to chapter 42's `utils/result.py`
-  can add an
-  unresolvable call: a method on a loop variable, on a record's field,
-  or on an imported constant. `validate_output.py --update` then adds
-  the new `Unknown` rows to the marker and the gate stays green while
-  the prose turns false. Treat any `git diff` on that marker as a
-  finding. The fix is to give the checker a written type (an annotated
-  parameter, a small helper), as the appendix's "four changes"
-  paragraph describes, and never to accept the changed marker.
-  `greeting_check.py` and `third_party_stub.py` carry findings in their
-  markers too, with prose tied to each line.
 - **Prose in `Chapters/*.md` follows Semantic Line Breaks** (one sentence per
   line; a sentence still too wide breaks further at a top-level `,`/`;`/`:`).
   `gate` (so `verify`/`all`/`ci`) runs `reflow_prose.py --write`, so

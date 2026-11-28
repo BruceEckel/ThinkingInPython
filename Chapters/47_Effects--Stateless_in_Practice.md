@@ -2326,7 +2326,7 @@ and that the tracking will eventually move into the language.
 Stateless shows what that looks like inside Python today.
 That preview is the value of studying the library,
 whether or not you use it in production.
-[Effect Tracking](A_Effect_Tracking.md)
+The essay [Effect Tracking](https://github.com/BruceEckel/effect-checker/blob/main/docs/effect_tracking.md)
 looks at the other route Python offers toward algebraic effect tracking:
 a row written in `typing.Annotated`, and what a tool would need to check it.
 

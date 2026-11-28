@@ -457,5 +457,3 @@ just that it hasn't gotten an edit *in this pass*
 - ✅ 45_Effects--Generators.md
 - 🚧 46_Effects--Stateless.md
 - ⬜ 47_Effects--Stateless_in_Practice.md
-- ⬜ A_Effect_Tracking.md
-- ⬜ B_An_Effect_Checker.md

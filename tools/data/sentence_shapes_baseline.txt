@@ -37,7 +37,6 @@ Chapters/46_Effects--Stateless.md	[PRT] A handler answers the Abilities CODE giv
 Chapters/47_Effects--Stateless_in_Practice.md	[IMP] Explain what the types claim, what the run does, and which line restores the guarantee.
 Chapters/47_Effects--Stateless_in_Practice.md	[PRT] If you leave the CODE out, the type checker rejects the CODE call.
 Chapters/47_Effects--Stateless_in_Practice.md	[PRT] If you leave the annotation off, CODE raises a CODE at the point of decoration, since that annotation specifies the type a request must match.
-Chapters/A_Effect_Tracking.md	[PRT] Working all of that out is type inference, which the type checker performs on every run.
 Solutions/02_Foundations--Tour/README.md	[PRT] Ruff leaves those rules off by default.
 Solutions/04_Foundations--Control_Flow/README.md	[AND+REL] your four predictions match the run, where CODE returns CODE for both strings, while CODE returns CODE for both, and you can name the test CODE would need for each string and say why CODE agrees with CODE on every string.
 Solutions/06_Foundations--Modules_and_Packages/README.md	[IMP] Compare what CODE and CODE put there.
