@@ -2377,7 +2377,7 @@ notifies the responders" stayed inline.
   the chapter was the one subject available, so two sentences opened
   by pointing back at it. A count in the lead-in bounds the set:
   "covers three topics" alone would say chapter 45 has three, so the
-  lead-in keeps a restriction ("you need here"). C113 has the first
+  lead-in keeps a restriction ("you need here"). R74 has the first
   form of that restriction, which Bruce flagged. The opening's grade
   under `tip reading-level ARGS="--code it"` went from 9.5 to 8.4.
   Bruce then cut the lead-in by hand to "[Generators] covers:"
@@ -4513,6 +4513,57 @@ Bruce:
 
 **Home.** `literal` (Accrued patterns) | `super-prose` pass 1 | this
 file.
+
+### R74. A relative clause with no "that" does not open on a phrase that reads as a time or a place
+
+**Test.** After an object noun, a relative clause drops "that" and
+opens with "this", "each", or "every" and a noun that also names a
+time or a place: chapter, section, call, run, time. Cover the
+sentence from the clause's verb on. If what is left is a complete
+sentence ("[Generators] covers three topics this chapter", as in
+"covers three topics this week"), the reader has taken the phrase as
+an adverbial, and the verb arrives with no subject. Write "that", or
+give the clause a subject that cannot be an adverbial ("you"). Check
+the verb against the noun as well: a chapter does not "use" a topic.
+
+**Keep when.** The clause sits in the subject, before any main verb
+("The vocabulary this chapter builds,"). The noun is definite and
+needs its clause ("the part this chapter replaces"). The clause opens
+on a pronoun or a name ("the value it returns").
+
+**Sightings.** 5, four chapters. Promoted by Bruce 2026-11-28 (his
+"do both suggestions"); was C113.
+- `46_Effects--Stateless` 2026-11-28, Claude-written, the lead-in of
+  the list Bruce chose for the opening (R45). Bruce: 'fix " this
+  chapter uses" which is awkward'. "[Generators] covers three topics
+  this chapter uses:" -> "[Generators] covers three topics you need
+  here:". He did not say what made it awkward. The test above is my
+  reading: the adverbial, and the verb's fit. He then cut that
+  lead-in by hand to "[Generators] covers:" (`37269623`; R11 has the
+  lesson), so the replacement clause was more than the list needed.
+- The grep that day (a noun, then "this", "each", "every", or "that",
+  then one of those nouns and a verb, both trees) found 26 lines, and
+  three had the shape. Bruce asked for them the same day ("Fix the
+  three C113 sibling sites", its number then, from the suggestion that said the fix
+  would confirm the reading above). Each takes "that", since its verb
+  fits its noun:
+  - `30_Patterns--Observer`: "covers the mechanics this section
+    uses:" -> "covers the mechanics that this section uses:"
+  - `12_Techniques--Data_Classes_as_Types`: "lets in the illegal
+    values this chapter exists to keep out" -> "the illegal values
+    that this chapter exists to keep out"
+  - Solutions `42_Functional--Error_Handling`: "take the type
+    parameters each call needs" -> "the type parameters that each
+    call needs"
+- `35_Patterns--Flyweight`, a neighbor fixed with them: "The CPython
+  build this book uses caches up to 1024," -> "In the CPython build
+  that this book uses, the cache reaches 1024,". The clause's verb
+  and the main verb met, and "uses caches" read as a verb and its
+  object. The repair moves the clause into an opening phrase and
+  gives the main clause the paragraph's noun, "the cache".
+
+**Home.** `ambiguity` (Accrued shapes) | `super-prose` pass 6 | this
+file. No tool lists the shape, so the pass greps for it.
 
 ## Candidates
 
@@ -8144,57 +8195,6 @@ place and the adjective a relation to it ("reachable from the root",
 - The grep that day (an "-able" word, then "from" or "to", then
   "its", "the", or "a", then argument, signature, caller, or reader,
   both trees) found one site, the kept form in chapter 44.
-
-**Home.** `ambiguity` (Accrued shapes) | this file.
-
-### C113. A relative clause with no "that" does not open on a phrase that reads as a time or a place
-
-**Test.** After an object noun, a relative clause drops "that" and
-opens with "this", "each", or "every" and a noun that also names a
-time or a place: chapter, section, call, run, time. Cover the
-sentence from the clause's verb on. If what is left is a complete
-sentence ("[Generators] covers three topics this chapter", as in
-"covers three topics this week"), the reader has taken the phrase as
-an adverbial, and the verb arrives with no subject. Write "that", or
-give the clause a subject that cannot be an adverbial ("you"). Check
-the verb against the noun as well: a chapter does not "use" a topic.
-
-**Keep when.** The clause sits in the subject, before any main verb
-("The vocabulary this chapter builds,"). The noun is definite and
-needs its clause ("the part this chapter replaces"). The clause opens
-on a pronoun or a name ("the value it returns").
-
-**Sightings.** 5, four chapters
-- `46_Effects--Stateless` 2026-11-28, Claude-written, the lead-in of
-  the list Bruce chose for the opening (R45). Bruce: 'fix " this
-  chapter uses" which is awkward'. "[Generators] covers three topics
-  this chapter uses:" -> "[Generators] covers three topics you need
-  here:". He did not say what made it awkward. The test above is my
-  reading: the adverbial, and the verb's fit. He then cut that
-  lead-in by hand to "[Generators] covers:" (`37269623`; R11 has the
-  lesson), so the replacement clause was more than the list needed.
-- The grep that day (a noun, then "this", "each", "every", or "that",
-  then one of those nouns and a verb, both trees) found 26 lines, and
-  three had the shape. Bruce asked for them the same day ("Fix the
-  three C113 sibling sites", from the suggestion that said the fix
-  would confirm the reading above). Each takes "that", since its verb
-  fits its noun:
-  - `30_Patterns--Observer`: "covers the mechanics this section
-    uses:" -> "covers the mechanics that this section uses:"
-  - `12_Techniques--Data_Classes_as_Types`: "lets in the illegal
-    values this chapter exists to keep out" -> "the illegal values
-    that this chapter exists to keep out"
-  - Solutions `42_Functional--Error_Handling`: "take the type
-    parameters each call needs" -> "the type parameters that each
-    call needs"
-- `35_Patterns--Flyweight`, a neighbor fixed with them: "The CPython
-  build this book uses caches up to 1024," -> "In the CPython build
-  that this book uses, the cache reaches 1024,". The clause's verb
-  and the main verb met, and "uses caches" read as a verb and its
-  object. The repair moves the clause into an opening phrase and
-  gives the main clause the paragraph's noun, "the cache".
-
-**Promotion.** Proposed: four chapters.
 
 **Home.** `ambiguity` (Accrued shapes) | this file.
 

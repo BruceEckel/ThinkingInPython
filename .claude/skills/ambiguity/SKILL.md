@@ -527,7 +527,7 @@ Shapes Bruce flags that the catalog above did not name, dated, with the sentence
   `\w+ (this|each|every) (chapter|section|call|run|time) \w+s\b`
   and apply the cover test to each line.
   He did not say what made it awkward, so the test is Claude's
-  reading. C113 in `bruce_edit_db.md`.
+  reading. R74 in `bruce_edit_db.md`.
   He then cut Claude's replacement by hand to "[Generators] covers:".
   Try a flagged phrase as a deletion first, together with the words
   it props up (here the count, "three topics"): if the colon still

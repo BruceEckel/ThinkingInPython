@@ -589,7 +589,7 @@ each pass hands the next one less to do.
    phrase that reads as a time or a place ("covers three topics this
    chapter uses", Bruce: 'fix " this chapter uses" which is awkward'
    -> "covers three topics you need here", and then "covers:" in his
-   own hand, C113 and R11): cover the sentence from the clause's verb
+   own hand, R74 and R11): cover the sentence from the clause's verb
    on, and if the rest stands ("covers three topics this chapter"),
    try the sentence with the phrase and the words it props up
    deleted, and otherwise write "that" or give the clause a subject
