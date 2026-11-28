@@ -346,8 +346,8 @@ the decorator tries to set an `__override__` attribute on it,
 so that code can find overrides by introspection.
 On an object that rejects the new attribute,
 such as one with `__slots__` or a built-in class,
-that assignment raises an `AttributeError` or a `TypeError`,
-which the decorator catches and ignores.
+that assignment raises an `AttributeError` or a `TypeError`.
+The decorator catches either exception and ignores it.
 
 Apply `@override` to any method that replaces an inherited method.
 This book makes two exceptions: constructors,
