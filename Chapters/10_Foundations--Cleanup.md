@@ -180,7 +180,7 @@ but the object still refers to itself through `peer`,
 so its count stays above zero.
 
 Inside `self_link()`,
-`gc.get_referrers(node)` searches the objects the collector tracks and returns those that refer directly to `node`.
+`gc.get_referrers(node)` searches the objects the cyclic garbage collector tracks and returns those that refer directly to `node`.
 The only referrer is `node`, so `node` refers to itself.
 When an object in a real program stays alive and you don't know why,
 `gc.get_referrers()` shows what still holds the object,
@@ -191,8 +191,8 @@ The collector is a separate mechanism, triggered by allocation counts.
 An unreachable cycle stays in memory until the collector's next run,
 so in a real program the allocation counts, rather than your code,
 decide when the cycle goes away.
-`gc.disable()` above turns off that collector's automatic runs,
-and `gc.collect()` then forces a run,
+`gc.disable()` above turns off that collector's automatic runs.
+`gc.collect()` then forces a run,
 so the `a finalized` line marks the moment of destruction.
 
 Before Python 3.4 the collector put a cycle containing a `__del__()` in `gc.garbage` instead of finalizing it.

@@ -173,8 +173,8 @@ not the creation order, and `uv run ty check` passes on your file.
 If you return `[c.name for c in cls._instances.values()]` without `sorted()`,
 the demo prints `['Charlie', 'Alpha', 'Bravo']`,
 the order in which the demo created the instances.
-The type checker accepts that version, since the result is still a `list[str]`,
-so the output alone shows the mistake.
+The type checker accepts that version, since the result is still a `list[str]`.
+The output alone shows the mistake.
 The solution sorts, so the list depends on which names are live and not on when the program created each instance.
 
 ```python
@@ -615,8 +615,8 @@ The collector then also runs on its own schedule,
 triggered by allocation counts,
 so an automatic pass can in principle reclaim the cycle at any allocation after `self_link()` returns.
 This small program still prints the same transcript every run,
-because the explicit `gc.collect()` runs before the program has allocated enough objects to start an automatic pass,
-so that call sets the moment of collection.
+because the explicit `gc.collect()` runs before the program has allocated enough objects to start an automatic pass.
+That call sets the moment of collection.
 While that call is there,
 the two `finalized` lines print at that call or earlier.
 
