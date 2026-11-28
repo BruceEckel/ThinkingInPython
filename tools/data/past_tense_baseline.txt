@@ -10,6 +10,7 @@ Chapters/01_Introduction.md	[PAST] allowed: Claude allowed me to create tooling 
 Chapters/01_Introduction.md	[PAST] arose: Most arose to work around the limits of static, inheritance-heavy languages, so in Python many of them diminish or dissolve.
 Chapters/01_Introduction.md	[PAST] came: Many of these chapters came from presentations I've given, mostly at PyCon.
 Chapters/01_Introduction.md	[PAST] generated: Claude first translated and integrated my own work into the book, and generated the first versions of new material.
+Chapters/01_Introduction.md	[PAST] included: All of these files, tests included, live in the CODE directory of the source repository, one folder per chapter.
 Chapters/01_Introduction.md	[PAST] made: Using Claude made me realize how many compromises I've made on books in the past.
 Chapters/01_Introduction.md	[PAST] provided: Claude provided excellent support, but did not replace my own work.
 Chapters/01_Introduction.md	[PAST] put: The last two put Effect tracking and generators to work with Stateless, a library that implements Effect tracking with generators and brings it to Python today.
@@ -56,8 +57,9 @@ Chapters/16_Techniques--Comprehensions.md	[PAST] originated: The idea originated
 Chapters/17_Techniques--Metaprogramming.md	[PAST] declared: CODE checks each value before storing it, so every attribute declared with one raises a CODE for a value of zero or less:
 Chapters/17_Techniques--Metaprogramming.md	[PAST] wrote: For the standard library, the checker's authors wrote those rules into the checker.
 Chapters/18_Techniques--Performance.md	[PAST] called: The PEP called those targets the minimum for continuing to develop the JIT inside CPython.
+Chapters/18_Techniques--Performance.md	[PAST] collapsed: The cap collapsed the old interpreter's 332 dispatch jumps into 3, so the comparison was against a compiler regression rather than a fast interpreter.
 Chapters/18_Techniques--Performance.md	[PAST] compiled: Rust offers something else: no warm-up call, no Numba dependency at runtime, and compiled code for functions
-Chapters/18_Techniques--Performance.md	[PAST] had capped: LLVM 19 had capped its tail-duplication pass, which collapsed the old interpreter's 332 dispatch jumps into 3, so the comparison was against a compiler regression rather than a fast interpreter.
+Chapters/18_Techniques--Performance.md	[PAST] had capped: LLVM 19 had capped its tail-duplication pass.
 Chapters/18_Techniques--Performance.md	[PAST] included: Frozen blocks every attribute assignment, new fields included, so a frozen instance cannot gain attributes, the same restriction CODE gives you.
 Chapters/18_Techniques--Performance.md	[PAST] introduced: CODE introduced CODE, and CODE is the tool to use before hand-rolling either version here.
 Chapters/18_Techniques--Performance.md	[PAST] meant: Getting a max-heap meant negating every value going in and out.
@@ -74,7 +76,7 @@ Chapters/18_Techniques--Performance.md	[PAST] ran: CODE ran a thousand times.
 Chapters/18_Techniques--Performance.md	[PAST] ran: The callback ran for it once.
 Chapters/18_Techniques--Performance.md	[PAST] set: A million suits a microsecond snippet and is a long wait for anything slower, so always set CODE for a function you are timing for the first time.
 Chapters/18_Techniques--Performance.md	[PAST] tuned: An optimization tuned to toy input can behave badly in production.
-Chapters/18_Techniques--Performance.md	[PAST] was: LLVM 19 had capped its tail-duplication pass, which collapsed the old interpreter's 332 dispatch jumps into 3, so the comparison was against a compiler regression rather than a fast interpreter.
+Chapters/18_Techniques--Performance.md	[PAST] was: The cap collapsed the old interpreter's 332 dispatch jumps into 3, so the comparison was against a compiler regression rather than a fast interpreter.
 Chapters/18_Techniques--Performance.md	[PAST] was: Under the PEP, turning on the JIT by default was a separate step that needed the release manager's approval.
 Chapters/18_Techniques--Performance.md	[PAST] was: With LLVM fixed, the gain was 1-5%, and the What's New now says 3-5%.
 Chapters/19_Techniques--Concurrency.md	[PAST] adopted: People continue to work toward better ways of concurrent programming.[^libraries] Only in the last decade or so have programmers widely adopted advances such as async/await and structured concurrency.
@@ -102,7 +104,6 @@ Chapters/19_Techniques--Concurrency.md	[PAST] re: As it exits, it re-raises both
 Chapters/19_Techniques--Concurrency.md	[PAST] re: The resulting CODE reaches the CODE, which cancels the slow task, its one child still running, and re-raises the cancellation as it exits.
 Chapters/19_Techniques--Concurrency.md	[PAST] read: Because each sleep releases the GIL between a read and its write, all eight threads read the same value, and their eight writes store the same result.
 Chapters/19_Techniques--Concurrency.md	[PAST] read: Eight threads read the same number and all eight receive it, so a ticket meant to go to one worker goes to several.
-Chapters/19_Techniques--Concurrency.md	[PAST] read: The same is true of threads that accumulate results locally and merge them once at the end, caches read far more often than written, and pipeline stages connected by queues.
 Chapters/19_Techniques--Concurrency.md	[PAST] spent: Then the per-task time spent pickling and reassembling outweighs the finer split, and the gains flatten (Amdahl's Law).
 Chapters/19_Techniques--Concurrency.md	[PAST] succeeded: CODE and CODE succeeded before the failures, and their results stay intact.
 Chapters/19_Techniques--Concurrency.md	[PAST] threaded: CODE runs a price function sequentially and threaded and confirms the two agree.
@@ -302,7 +303,7 @@ Solutions/35_Patterns--Flyweight/README.md	[PAST-HEADING] shared: 2. CODE, share
 Solutions/35_Patterns--Flyweight/README.md	[PAST] saved: That difference repeats in every cell, so the bytes saved grow with the map.
 Solutions/36_Patterns--Memento/README.md	[PAST] included: ** CODE copies the strokes into an immutable CODE, so each memento keeps the strokes it held when CODE returned it, through every later call, CODE included.
 Solutions/36_Patterns--Memento/README.md	[PAST] undid: After CODE, CODE returns CODE, then CODE, the states CODE undid, in the order CODE recorded them.
-Solutions/37_Patterns--Pattern_Refactoring/README.md	[PAST] included: If you decorate the CODE methods with CODE instead of CODE, the loop prints "no special handling" for all five materials, CODE included, and the type checker accepts the class.
+Solutions/37_Patterns--Pattern_Refactoring/README.md	[PAST] included: If you decorate the CODE methods with CODE instead of CODE, the loop prints "no special handling" for all five materials, CODE included.
 Solutions/38_Patterns--Simulation/README.md	[PAST] requested: The one requested change forces three more edits, because a caller must CODE an CODE to get its result.
 Solutions/38_Patterns--Simulation/README.md	[PAST] wrote: you wrote your prediction before running the view, and for mode CODE the rendered plate shows one vertical and two horizontal interior lines plus the four edges, with agitation falling toward zero as in CODE.
 Solutions/40_Functional--Foundations/README.md	[PAST] changed: CODE still raises a CODE, and no calling code changed.

@@ -8,7 +8,7 @@
 # before accepting.
 # See tools/overclaims.py.
 Chapters/01_Introduction.md	[BOUND] Instead of a class that exists only to hold one method, Python has functions
-Chapters/01_Introduction.md	[BOUND] It underlines the failing part of the line, down to the one operation in a long expression, and ends with a suggestion when you misspell a name, an attribute, or a keyword argument, such as CODE for a name
+Chapters/01_Introduction.md	[BOUND] It underlines the failing part of the line, down to the one operation in a long expression
 Chapters/01_Introduction.md	[BOUND] Output appears inside the listings as comments beginning with CODE, one line of output per marker
 Chapters/01_Introduction.md	[BOUND] The part ends by refactoring one problem through several designs, building simulations out of the pieces, and cataloging the classic patterns together with the ones the literature added later
 Chapters/01_Introduction.md	[BOUND] This is an intermediate-to-advanced book, which removes two constraints that introductory books follow
@@ -25,7 +25,7 @@ Chapters/02_Foundations--Tour.md	[BOUND] You can assign several names at once, s
 Chapters/03_Foundations--Containers.md	[BOUND] By default a measured listing prints the comparison alone
 Chapters/03_Foundations--Containers.md	[BOUND] CODE alone yields CODE pairs
 Chapters/03_Foundations--Containers.md	[BOUND] CODE collects on the left of the assignment and spreads inside the display, so the pair builds a new list holding CODE rotated by one place
-Chapters/03_Foundations--Containers.md	[BOUND] Each CODE shifts the following elements one place to the left, and the loop then advances its index, so it steps over the element that moved into the vacated slot
+Chapters/03_Foundations--Containers.md	[BOUND] Each CODE shifts the following elements one place to the left
 Chapters/03_Foundations--Containers.md	[BOUND] The container then keeps the same elements no matter which code holds it, so you can share a container of immutable elements, where a mutable one calls for a defensive copy
 Chapters/03_Foundations--Containers.md	[BOUND] a single expression that produces a new list, in place of a loop with CODE
 Chapters/04_Foundations--Control_Flow.md	[BOUND] A comprehension builds a list, dictionary, or set from an iterable in one expression, replacing a loop that builds up a result
@@ -260,7 +260,7 @@ Chapters/19_Techniques--Concurrency.md	[BOUND] CODE connects the two kinds of CO
 Chapters/19_Techniques--Concurrency.md	[BOUND] CODE is the newer, composable form, scoping the deadline over an entire block, CODE included, instead of one call
 Chapters/19_Techniques--Concurrency.md	[BOUND] CODE needs no locks, since the event loop lets one task at a time touch it
 Chapters/19_Techniques--Concurrency.md	[BOUND] CODE runs one task at a time, and that fact tempts you to conclude that shared state is safe from races
-Chapters/19_Techniques--Concurrency.md	[BOUND] CODE still blocks, but it blocks a worker thread, not the one running the event loop, so the loop stays free to run the other four tasks while each sleep finishes
+Chapters/19_Techniques--Concurrency.md	[BOUND] CODE still blocks, but it blocks a worker thread, not the one running the event loop
 Chapters/19_Techniques--Concurrency.md	[BOUND] Every task starts with a copy of the context current when CODE runs, so one task's CODE changes its own copy, and its siblings and its parent keep theirs
 Chapters/19_Techniques--Concurrency.md	[BOUND] Everything else about the backends stays different
 Chapters/19_Techniques--Concurrency.md	[BOUND] Explain, using One Task, Many Backends, why you cannot await CODE's return value, what CODE returns instead, and why the runtime CODE arrives wrapped in an CODE
@@ -280,6 +280,7 @@ Chapters/19_Techniques--Concurrency.md	[BOUND] The fix mirrors the one in CODE
 Chapters/19_Techniques--Concurrency.md	[BOUND] The last two lines show which task the deadline stopped
 Chapters/19_Techniques--Concurrency.md	[BOUND] The listing prints one line per pool, each naming its executor beside CODE
 Chapters/19_Techniques--Concurrency.md	[BOUND] The listing puts the global and the CODE side by side, so each printed line shows both values as one task reads them
+Chapters/19_Techniques--Concurrency.md	[BOUND] The loop stays free to run the other four tasks while each sleep finishes
 Chapters/19_Techniques--Concurrency.md	[BOUND] The one compatibility check mirrors the free-threading check
 Chapters/19_Techniques--Concurrency.md	[BOUND] The only difference between one run and another is how finely the listing splits the total work
 Chapters/19_Techniques--Concurrency.md	[BOUND] The remaining members propagate as a new group that keeps the original message, so the outer CODE catches the CODE alone
@@ -336,10 +337,10 @@ Chapters/21_Patterns--Design_Patterns.md	[BOUND] how objects connect to other ob
 Chapters/21_Patterns--Design_Patterns.md	[BOUND] what does one part of a program know about another
 Chapters/22_Patterns--Iterators.md	[BOUND] CODE looks like a third way to walk data twice, but it saves memory over a list only when the two branches advance together
 Chapters/22_Patterns--Iterators.md	[BOUND] CODE runs forever on an infinite source, so drive the four methods yourself for 50,000 steps and report CODE
+Chapters/22_Patterns--Iterators.md	[BOUND] CODE tests that counter and advances the pair on every call, because the fields are the one place the position can live between calls
 Chapters/22_Patterns--Iterators.md	[BOUND] Fix the caller two ways
 Chapters/22_Patterns--Iterators.md	[BOUND] Generators uses all three channels
 Chapters/22_Patterns--Iterators.md	[BOUND] It drives any type with those four methods, because CODE is a protocol rather than a base class
-Chapters/22_Patterns--Iterators.md	[BOUND] Its local variables CODE and CODE are the fields CODE and CODE, its CODE counter is CODE, and CODE tests that counter and advances the pair on every call, because the fields are the one place the position can live between calls
 Chapters/22_Patterns--Iterators.md	[BOUND] Supporting the four methods takes more than a small lookahead buffer
 Chapters/22_Patterns--Iterators.md	[BOUND] The one rule that applies here is CODE, a comprehension check
 Chapters/22_Patterns--Iterators.md	[BOUND] The only way to find out whether the body accepts its arguments is to pull a value and let the body run
@@ -353,6 +354,7 @@ Chapters/22_Patterns--Iterators.md	[BOUND] Two wrappers over one source would co
 Chapters/22_Patterns--Iterators.md	[BOUND] Use CODE when two branches advance together, not when one finishes before the other starts
 Chapters/23_Patterns--Singleton.md	[BOUND] A module shares that state with every importer, so shared data alone is no reason to use *Borg*
 Chapters/23_Patterns--Singleton.md	[BOUND] Alex Martelli's *Borg* replaces the one object with many objects that share one set of state
+Chapters/23_Patterns--Singleton.md	[BOUND] CODE is the one annotation that fits every name and still leaves the result usable
 Chapters/23_Patterns--Singleton.md	[BOUND] CODE keeps the single instance in a class variable
 Chapters/23_Patterns--Singleton.md	[BOUND] Deleting the class name after CODE builds the instance removes the name alone, since CODE still returns the class
 Chapters/23_Patterns--Singleton.md	[BOUND] Double-checked locking works, but it depends on two details
@@ -362,7 +364,6 @@ Chapters/23_Patterns--Singleton.md	[BOUND] Its class blocks direct construction 
 Chapters/23_Patterns--Singleton.md	[BOUND] One parameter turns "one singleton" into one singleton per argument value
 Chapters/23_Patterns--Singleton.md	[BOUND] Skipping one lock acquisition per call rarely justifies two details that must both stay right
 Chapters/23_Patterns--Singleton.md	[BOUND] The listing is CODE with two changes
-Chapters/23_Patterns--Singleton.md	[BOUND] The method's return type is the type of the attribute the inner object holds under each name, so CODE is the one annotation that fits every name and still leaves the result usable
 Chapters/23_Patterns--Singleton.md	[BOUND] The second underscore has one effect
 Chapters/23_Patterns--Singleton.md	[BOUND] The three calls in the listing therefore build three objects for one environment
 Chapters/23_Patterns--Singleton.md	[BOUND] The three listings come down to three steps through CODE
@@ -548,7 +549,7 @@ Chapters/34_Patterns--Composite_and_Interpreter.md	[BOUND] The walkers also assu
 Chapters/34_Patterns--Composite_and_Interpreter.md	[BOUND] Two things differ from CODE
 Chapters/34_Patterns--Composite_and_Interpreter.md	[BOUND] one call works on a file, a directory, or the whole tree
 Chapters/34_Patterns--Composite_and_Interpreter.md	[BOUND] two operations over one structure that mentions neither of them
-Chapters/35_Patterns--Flyweight.md	[BOUND] A factory that evicts an entry and builds a replacement leaves two uses of one value holding two objects, whereas a cache that evicts an entry runs slower and returns equal results
+Chapters/35_Patterns--Flyweight.md	[BOUND] A factory that evicts an entry and builds a replacement leaves two uses of one value holding two objects
 Chapters/35_Patterns--Flyweight.md	[BOUND] A full opening position holds thirty-two piece references
 Chapters/35_Patterns--Flyweight.md	[BOUND] A map with millions of cells and three kinds of tile qualifies
 Chapters/35_Patterns--Flyweight.md	[BOUND] An entry lives as long as something references its CODE, so every request during that life returns the one CODE
@@ -639,13 +640,13 @@ Chapters/41_Functional--Toolkits.md	[BOUND] After CODE, use the returned iterato
 Chapters/41_Functional--Toolkits.md	[BOUND] Because dispatch looks at that one argument alone, a rule that depends on two types needs *Multiple Dispatching*
 Chapters/41_Functional--Toolkits.md	[BOUND] CODE differs from a list slice in two ways
 Chapters/41_Functional--Toolkits.md	[BOUND] Each group is a view onto the one underlying iterator, so advancing to the next group empties the previous group's view
-Chapters/41_Functional--Toolkits.md	[BOUND] Each of those replaces a small piece of code that works on the first input you try and fails on the empty input, the single element, or the last partial batch
+Chapters/41_Functional--Toolkits.md	[BOUND] Each of those replaces a small piece of code that works on the first input you try but fails on the empty input, the single element, or the last partial batch
 Chapters/41_Functional--Toolkits.md	[BOUND] Fills in the rest of the comparison methods from CODE and one of CODE, CODE, CODE, or CODE, so a class writes two methods instead of five and still supports CODE, CODE, CODE, and CODE
 Chapters/41_Functional--Toolkits.md	[BOUND] In the circle method, which pair sits where in round CODE follows from CODE alone
 Chapters/41_Functional--Toolkits.md	[BOUND] On finite data the two calls differ in which elements they return
 Chapters/41_Functional--Toolkits.md	[BOUND] Python offers three ways to zip inputs of different lengths, and the one you choose records what a mismatch means
 Chapters/41_Functional--Toolkits.md	[BOUND] The circle method computes round CODE from its arithmetic alone
-Chapters/41_Functional--Toolkits.md	[BOUND] The recursive one stays the running example here because its body is one line and its calls repeat the same arguments, so the cache's effect shows in the hit count
+Chapters/41_Functional--Toolkits.md	[BOUND] The recursive one stays the running example here because its body is one line and its calls repeat the same arguments
 Chapters/41_Functional--Toolkits.md	[BOUND] The single hit is the second CODE (CODE), which returns the stored CODE because CODE is still in the cache
 Chapters/41_Functional--Toolkits.md	[BOUND] the empty iterable, the single element, and the point where two sequences run out at different lengths
 Chapters/42_Functional--Error_Handling.md	[BOUND] A CODE/CODE written for one function can be narrower
@@ -654,18 +655,18 @@ Chapters/42_Functional--Error_Handling.md	[BOUND] A flat sequence of CODE calls 
 Chapters/42_Functional--Error_Handling.md	[BOUND] Apart from CODE, the only way to the answer is narrowing to one of the two classes, with CODE as in CODE below, or with CODE as in CODE
 Chapters/42_Functional--Error_Handling.md	[BOUND] CODE adds the note before it returns the exception as a value, in the one stack frame that has both the exception and the field name
 Chapters/42_Functional--Error_Handling.md	[BOUND] CODE and the CODE field exist on CODE alone, so the type checker rejects CODE, as it rejects using the CODE as if it were a number
-Chapters/42_Functional--Error_Handling.md	[BOUND] CODE in CODE catches CODE alone, and a CODE that catches CODE the same way can return CODE
+Chapters/42_Functional--Error_Handling.md	[BOUND] CODE in CODE catches CODE alone
 Chapters/42_Functional--Error_Handling.md	[BOUND] CODE runs the three steps in order and checks each CODE with CODE
 Chapters/42_Functional--Error_Handling.md	[BOUND] CODE states the success type alone, where CODE states the failure type as well
 Chapters/42_Functional--Error_Handling.md	[BOUND] CODE tells the two cases apart
 Chapters/42_Functional--Error_Handling.md	[BOUND] Exceptions are Python's default error mechanism, and they have three drawbacks
 Chapters/42_Functional--Error_Handling.md	[BOUND] Functional programmers call a type a *monad* when it has two operations
-Chapters/42_Functional--Error_Handling.md	[BOUND] If one step's CODE carries a type different from an earlier step's CODE, the chain returns a union of both types, and that union is wider than the annotation you wrote
-Chapters/42_Functional--Error_Handling.md	[BOUND] In CODE, the three steps take their inputs from CODE and CODE rather than from an earlier step's answer, so stopping at the first CODE discards the errors the later steps would have found
+Chapters/42_Functional--Error_Handling.md	[BOUND] If one step's CODE carries a type different from an earlier step's CODE, the chain returns a union of both types
+Chapters/42_Functional--Error_Handling.md	[BOUND] In CODE, the three steps take their inputs from CODE and CODE rather than from an earlier step's answer
 Chapters/42_Functional--Error_Handling.md	[BOUND] One module gathers the three steps the rest of the chapter chains, so a listing imports all three from one place
 Chapters/42_Functional--Error_Handling.md	[BOUND] The module imports CODE and names it in CODE beside its own two functions
 Chapters/42_Functional--Error_Handling.md	[BOUND] The result reports CODE alone (see exercise 3)
-Chapters/42_Functional--Error_Handling.md	[BOUND] The returns library provides a CODE type whose two cases are CODE and CODE, a CODE decorator like the one in CODE, and do-notation, which combines multiple results in one flat expression instead of nested binds
+Chapters/42_Functional--Error_Handling.md	[BOUND] The returns library provides a CODE type whose two cases are CODE and CODE, a CODE decorator like the one in CODE, and do-notation
 Chapters/42_Functional--Error_Handling.md	[BOUND] The signature therefore says that something can go wrong and not what, which is all an CODE clause says
 Chapters/42_Functional--Error_Handling.md	[BOUND] The stack frame that has that answer is usually a caller of the one that raised the exception
 Chapters/42_Functional--Error_Handling.md	[BOUND] The value's class is now the tag that tells the two cases apart, so the union stays unambiguous when both sides carry a CODE
@@ -852,7 +853,7 @@ Solutions/04_Foundations--Control_Flow/README.md	[BOUND] CODE opens the file, re
 Solutions/04_Foundations--Control_Flow/README.md	[BOUND] Context Managers explains what the CODE block does on entry and exit, and names CODE and CODE for reading or writing a whole file in one call
 Solutions/04_Foundations--Control_Flow/README.md	[BOUND] The CODE form binds the file object to CODE, so you can iterate over it lazily, holding one line in memory at a time
 Solutions/04_Foundations--Control_Flow/README.md	[BOUND] The loop takes four lines instead of one
-Solutions/04_Foundations--Control_Flow/README.md	[BOUND] The loop version is a better choice when the body grows past one condition and one expression, since a comprehension with two filters and a nested loop is harder to read than the nested CODE loops it replaces
+Solutions/04_Foundations--Control_Flow/README.md	[BOUND] The loop version is a better choice when the body grows past one condition and one expression
 Solutions/04_Foundations--Control_Flow/README.md	[BOUND] Two things follow from that control
 Solutions/04_Foundations--Control_Flow/README.md	[BOUND] the one you constructed and CODE
 Solutions/04_Foundations--Control_Flow/README.md	[BOUND] your rewritten reading half prints CODE and CODE, as the chapter's version does, and you can name one thing the open file object lets you do between the open and the close, plus a kind of file where that matters
@@ -897,8 +898,8 @@ Solutions/09_Foundations--Class_Attributes/README.md	[BOUND] The listing models 
 Solutions/10_Foundations--Cleanup/README.md	[BOUND] A CODE holds a strong reference to each value, so CODE alone keeps every CODE alive
 Solutions/10_Foundations--Cleanup/README.md	[BOUND] CODE inside the loop unbinds the name CODE and leaves the list alone
 Solutions/10_Foundations--Cleanup/README.md	[BOUND] Freeing the list drops its reference to the one remaining CODE
+Solutions/10_Foundations--Cleanup/README.md	[BOUND] The output alone shows the mistake
 Solutions/10_Foundations--Cleanup/README.md	[BOUND] The resulting list again holds the only references to those three objects
-Solutions/10_Foundations--Cleanup/README.md	[BOUND] The type checker accepts that version, since the result is still a CODE, so the output alone shows the mistake
 Solutions/11_Techniques--Testing/README.md	[BOUND] A later edit that swaps the two calls fails the same test
 Solutions/11_Techniques--Testing/README.md	[BOUND] It is usually one function at the program's edge, and that function is the one place a patching test is worth writing
 Solutions/11_Techniques--Testing/README.md	[BOUND] The order of those two calls decides whether the other account keeps its balance when a transfer fails
@@ -1095,7 +1096,7 @@ Solutions/28_Patterns--Data_Transfer_Objects/README.md	[BOUND] You can name the 
 Solutions/28_Patterns--Data_Transfer_Objects/README.md	[BOUND] each CODE prints the values of its own keyword arguments, and CODE reports CODE on each instance for a name passed to the other instance alone
 Solutions/29_Patterns--Changing_the_Interface/README.md	[BOUND] After it, CODE passes, and CODE prints CODE then the adapter's three lines
 Solutions/29_Patterns--Changing_the_Interface/README.md	[BOUND] CODE makes Python call each one with the caller's arguments alone, even through an instance
-Solutions/29_Patterns--Changing_the_Interface/README.md	[BOUND] CODE replaces the type, not the method, so warning on the type alone matches the replacement
+Solutions/29_Patterns--Changing_the_Interface/README.md	[BOUND] CODE replaces the type, not the method, so the warning belongs on the type alone
 Solutions/29_Patterns--Changing_the_Interface/README.md	[BOUND] Decorating the class moves the warning to the two operations that build something from the class
 Solutions/29_Patterns--Changing_the_Interface/README.md	[BOUND] The call that starts the car goes through CODE alone
 Solutions/29_Patterns--Changing_the_Interface/README.md	[BOUND] The caller uses one function
@@ -1137,15 +1138,16 @@ Solutions/30_Patterns--Observer/README.md	[BOUND] your script prints one line pe
 Solutions/31_Patterns--State_Machines/README.md	[BOUND] A nickel differs from a quarter in its field values, and the existing action reads the one that matters, CODE
 Solutions/31_Patterns--State_Machines/README.md	[BOUND] A single table keyed by CODE collects both dictionaries and makes the whole machine's behavior editable in one place
 Solutions/31_Patterns--State_Machines/README.md	[BOUND] CODE holds eight CODE members, starting with CODE, and every adjacent pair is a move that makes sense after the one before it in CODE
-Solutions/31_Patterns--State_Machines/README.md	[BOUND] CODE leaves the execution frame alive between one move and the next, so the variable survives with it, and the loop over CODE is the engine
+Solutions/31_Patterns--State_Machines/README.md	[BOUND] CODE leaves the execution frame alive between one move and the next, so the variable survives with it
 Solutions/31_Patterns--State_Machines/README.md	[BOUND] Every decision in the machine is a condition on the one input type
 Solutions/31_Patterns--State_Machines/README.md	[BOUND] Give CODE a CODE field and write two condition methods that compare it with a target and a band
 Solutions/31_Patterns--State_Machines/README.md	[BOUND] Reading the words from a file, one per line, takes one line of code
 Solutions/31_Patterns--State_Machines/README.md	[BOUND] The "doors closing" state carries the two rules the exercise requires, and CODE tells them apart
 Solutions/31_Patterns--State_Machines/README.md	[BOUND] The CODE key holds the two rules the exercise requires, and CODE tells them apart
-Solutions/31_Patterns--State_Machines/README.md	[BOUND] The CODE key holds three rules, so a single reading leads to heating, cooling, or staying idle, and the two conditions decide which, as the exercise requires
+Solutions/31_Patterns--State_Machines/README.md	[BOUND] The CODE key holds three rules, so a single reading leads to heating, cooling, or staying idle
 Solutions/31_Patterns--State_Machines/README.md	[BOUND] The demo's one call, CODE from floor 0, passes CODE, so its output stays the same
 Solutions/31_Patterns--State_Machines/README.md	[BOUND] The moods alone hold the transition rules, which distinguishes this design from the chapter's table-driven one, where the rules live in a dictionary a reader can audit in one place
+Solutions/31_Patterns--State_Machines/README.md	[BOUND] The two conditions decide which, as the exercise requires
 Solutions/31_Patterns--State_Machines/README.md	[BOUND] You can name one gain and one loss of a member over a class
 Solutions/31_Patterns--State_Machines/README.md	[BOUND] a heavy and a light load take different spins through two rules under one CODE key, and swapping those two rules gives both loads the same spin
 Solutions/31_Patterns--State_Machines/README.md	[BOUND] closing the doors with the sensor blocked reopens them, and closing them again unblocked leaves the car idle, through two rules under one CODE key
@@ -1238,7 +1240,7 @@ Solutions/38_Patterns--Simulation/README.md	[BOUND] The nodal lines are straight
 Solutions/38_Patterns--Simulation/README.md	[BOUND] The one number equal to its negation is zero
 Solutions/38_Patterns--Simulation/README.md	[BOUND] The one requested change forces three more edits, because a caller must CODE an CODE to get its result
 Solutions/38_Patterns--Simulation/README.md	[BOUND] The robot walks the stretch between the start and the single piece three times
-Solutions/38_Patterns--Simulation/README.md	[BOUND] Two pieces of food can sit close together down one dead-end corridor while a third sits one step nearer in the opposite direction, with the rest of the food far beyond it
+Solutions/38_Patterns--Simulation/README.md	[BOUND] Two pieces of food can sit close together down one dead-end corridor while a third sits one step nearer in the opposite direction, with the rest of the food far beyond that third piece
 Solutions/40_Functional--Foundations/README.md	[BOUND] Both reports fall on one line, so one comment covers them
 Solutions/40_Functional--Foundations/README.md	[BOUND] CODE gives a counter whose three calls print CODE
 Solutions/40_Functional--Foundations/README.md	[BOUND] CODE mutates the object and leaves the binding alone

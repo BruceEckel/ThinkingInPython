@@ -235,8 +235,6 @@ Chapters/17_Techniques--Metaprogramming.md	[HEAD] checker: For the standard libr
 Chapters/17_Techniques--Metaprogramming.md	[HEAD] checker: If you declare a field without a default after one with a default, the checker reports that field before anything runs, while the interpreter raises its own CODE at class creation.
 Chapters/17_Techniques--Metaprogramming.md	[HEAD] checker: In the fourth family, a library enforces the checker's types at runtime.
 Chapters/17_Techniques--Metaprogramming.md	[HEAD] checker: Now the runtime and the checker agree.
-Chapters/17_Techniques--Metaprogramming.md	[HEAD] checker: The checker cannot represent a class built any other way, because it neither imports nor executes your code.
-Chapters/17_Techniques--Metaprogramming.md	[HEAD] checker: The checker learns about a class from two sources alone: the constructs it recognizes and emulates, and what you declare.
 Chapters/17_Techniques--Metaprogramming.md	[HEAD] checker: The checker synthesizes CODE from the field declarations, as it does for CODE.
 Chapters/17_Techniques--Metaprogramming.md	[HEAD] checker: The checker takes that statement on trust.
 Chapters/17_Techniques--Metaprogramming.md	[HEAD] checker: Where does the checker get its rules for CODE?
@@ -245,8 +243,7 @@ Chapters/17_Techniques--Metaprogramming.md	[SAME+NEW] mistake: The static half o
 Chapters/17_Techniques--Metaprogramming.md	[SAME] Explain why no class decorator can achieve the same thing.
 Chapters/17_Techniques--Metaprogramming.md	[TWO] From then on, every read and write routes through the descriptor instead of going to the instance's CODE.
 Chapters/17_Techniques--Metaprogramming.md	[TWO] Override CODE when you must change CODE, CODE, or the namespace (including special members like CODE) before Python builds the class.
-Chapters/17_Techniques--Metaprogramming.md	[TWO] Python 3.15 adds the CODE marker (PEP 800), which tells the type checker that a class of your own follows the same rule as CODE and CODE: no class can inherit from it and from another unrelated disjoint base.
-Chapters/17_Techniques--Metaprogramming.md	[TWO] Under CODE, every class shows all four, because a class inherits CODE's version of any it leaves out, and the report lists an inherited dunder the same way as one the class wrote.
+Chapters/17_Techniques--Metaprogramming.md	[TWO] The marker tells the type checker that a class of your own follows the same rule as CODE and CODE: no class can inherit from it and from another unrelated disjoint base.
 Chapters/17_Techniques--Metaprogramming.md	[TWO] Use a metaclass when you need to change the class object rather than react to its creation:
 Chapters/18_Techniques--Performance.md	[ADD] A slice of CODE, such as CODE, holds the export open too. | after: CODE keeps an export open on CODE for as long as CODE stays alive.
 Chapters/18_Techniques--Performance.md	[ADD] Every layer of abstraction also hides work that only a realistic load reveals, such as a copy per call or a query behind an attribute. | after: An algorithm that revisits its data looks instant at one size and takes hours at another.
@@ -349,7 +346,7 @@ Chapters/21_Patterns--Design_Patterns.md	[ADD] A topping satisfies the component
 Chapters/21_Patterns--Design_Patterns.md	[ADD] Composition also qualifies as a pattern, since it lets you change the objects to which your class delegates, and with them the way that class works. | after: The behavior changes from one subclass to the next, while the interface stays the same.
 Chapters/21_Patterns--Design_Patterns.md	[ADD] The simpler solution may also turn out to be the more general one. | after: This principle acts as the tie breaker between otherwise equally viable design alternatives.
 Chapters/21_Patterns--Design_Patterns.md	[CAN] A change to a part can force an edit in every part with a heavy edge pointing at it.
-Chapters/21_Patterns--Design_Patterns.md	[CAN] A function with a CODE parameter can replace a pattern's interface and classes, so the chapters ahead keep asking a question from Rethinking Objects: how much of each pattern's machinery does Python still need, and how much of it becomes functions, data, and protocols?
+Chapters/21_Patterns--Design_Patterns.md	[CAN] A function with a CODE parameter can replace a pattern's interface and classes.
 Chapters/21_Patterns--Design_Patterns.md	[CAN] A language can supply that missing piece in two ways.
 Chapters/21_Patterns--Design_Patterns.md	[CAN] In general, the fewer edges in source, the fewer files a change can reach.
 Chapters/21_Patterns--Design_Patterns.md	[CAUS] makes implementer depend: That edge makes every implementer depend on the interface, so renaming or moving the interface means editing every file that names it.
@@ -358,7 +355,8 @@ Chapters/21_Patterns--Design_Patterns.md	[SAME] The second time a requirement ch
 Chapters/21_Patterns--Design_Patterns.md	[TWO] Patterns are subtle and appear over time, so leave a solution at the stage it has reached rather than forcing it toward a design pattern.
 Chapters/22_Patterns--Iterators.md	[ADD] CODE accepts it too, with every one of its rules enabled. | after: A generator built from CODE has the same type as a finite one, CODE.
 Chapters/22_Patterns--Iterators.md	[ADD] CODE also forwards CODE and CODE into the inner generator. | after: The hand-written loop drops that value.
-Chapters/22_Patterns--Iterators.md	[ADD] Field-by-field comparison is also the wrong question to ask about an iterator. | after: A mutable data class that generates CODE sets CODE to CODE, so such a wrapper, unlike a built-in iterator or a generator, cannot go in a set or serve as a dict key.
+Chapters/22_Patterns--Iterators.md	[ADD] Field-by-field comparison is also the wrong question to ask about an iterator. | after: Such a wrapper, unlike a built-in iterator or a generator, cannot go in a set or serve as a dict key.
+Chapters/22_Patterns--Iterators.md	[ADD] That section also shows what two threads get when they call CODE on the same unguarded iterator: duplicate items from a class iterator, and a CODE from a generator. | after: Concurrency covers CODE, the thread-safe version.
 Chapters/22_Patterns--Iterators.md	[CAN] A generator can delegate part of its work to another iterator using CODE.
 Chapters/22_Patterns--Iterators.md	[CAN] A generator can wrap an iterator and check each item, in fewer lines:
 Chapters/22_Patterns--Iterators.md	[CAN] One CODE object can drive loop after loop.
@@ -546,9 +544,8 @@ Chapters/36_Patterns--Memento.md	[CAN] Old and new versions can then read each o
 Chapters/36_Patterns--Memento.md	[CAN] The class can drift between the save and the load.
 Chapters/36_Patterns--Memento.md	[CAUS] let code holding: The checker and the frozen field both let code holding a CODE read CODE, unpack that tuple, or build a CODE of its own.
 Chapters/36_Patterns--Memento.md	[CAUS] lets caretaker hold: That opacity lets a caretaker hold any type of state, so CODE is generic over the state type.
-Chapters/36_Patterns--Memento.md	[CAUS] makes drift deliberate: Their remedy, a *schema migration*, makes the drift deliberate: a versioned step that changes the table shape and its data together, instead of leaving a query to fail on the mismatch.
 Chapters/36_Patterns--Memento.md	[SAME] Databases have the same drift.
-Chapters/36_Patterns--Memento.md	[TWO] Their remedy, a *schema migration*, makes the drift deliberate: a versioned step that changes the table shape and its data together, instead of leaving a query to fail on the mismatch.
+Chapters/36_Patterns--Memento.md	[TWO] Their remedy is a *schema migration*: a versioned step that changes the table shape and its data together, instead of leaving a query to fail on the mismatch.
 Chapters/37_Patterns--Pattern_Refactoring.md	[ADD] CODE is an alias for a plain CODE, so the type checker accepts CODE too. | after: The CODE creates a material's bin the first time the loop reads a piece of that material.
 Chapters/37_Patterns--Pattern_Refactoring.md	[ADD] The CODE base takes an edit too. | after: CODE counts the material classes that the new operation edits.
 Chapters/37_Patterns--Pattern_Refactoring.md	[CAN] A CODE on a shared base gives every subclass the same dispatcher, so a registration made through one subclass can overwrite the entry another subclass made for the same argument type.
@@ -611,12 +608,12 @@ Chapters/41_Functional--Toolkits.md	[SAME] Where the iterables come from a loop,
 Chapters/41_Functional--Toolkits.md	[TWO] Recursion is a better choice if the problem branches rather than repeats, as CODE shows.
 Chapters/42_Functional--Error_Handling.md	[ADD] A CODE-returning function can raise an exception as well, and both Python and the type checker accept the CODE. | after: If the function raises an exception instead, the return type does not specify that outcome.
 Chapters/42_Functional--Error_Handling.md	[ADD] CODE narrows CODE to CODE too. | after: Typeshed declares CODE on CODE's base class, CODE.
-Chapters/42_Functional--Error_Handling.md	[ADD] For CODE, CODE and CODE would fail too. | after: In CODE, the three steps take their inputs from CODE and CODE rather than from an earlier step's answer, so stopping at the first CODE discards the errors the later steps would have found.
+Chapters/42_Functional--Error_Handling.md	[ADD] For CODE, CODE and CODE would fail too. | after: Stopping at the first CODE therefore discards the errors the later steps would have found.
 Chapters/42_Functional--Error_Handling.md	[ADD] The type checker also forces a caller to check for the failure before reading the answer. | after: Failure appears in the return type, so a reviewer sees it without reading the body.
+Chapters/42_Functional--Error_Handling.md	[CAN] A CODE that catches CODE the same way can return CODE.
 Chapters/42_Functional--Error_Handling.md	[CAN] A CODE-returning function can raise an exception as well, and both Python and the type checker accept the CODE.
 Chapters/42_Functional--Error_Handling.md	[CAN] A library can supply CODE for you.
 Chapters/42_Functional--Error_Handling.md	[CAN] As the exception propagates, each CODE clause that catches and re-raises it can add a line built from its own stack frame's locals.
-Chapters/42_Functional--Error_Handling.md	[CAN] CODE in CODE catches CODE alone, and a CODE that catches CODE the same way can return CODE.
 Chapters/42_Functional--Error_Handling.md	[CAN] CODE states that neither can have subclasses, so no class can inherit from both.
 Chapters/42_Functional--Error_Handling.md	[CAN] No handler above that clause catches the exception, so none can add a note from its own stack frame.
 Chapters/42_Functional--Error_Handling.md	[CAUS] forces caller check: The type checker also forces a caller to check for the failure before reading the answer.
@@ -734,7 +731,6 @@ Chapters/47_Effects--Stateless_in_Practice.md	[TWO] Name each contact with the o
 Chapters/47_Effects--Stateless_in_Practice.md	[VERB+OBJ] accept: Effect / channel: Two of CODE's four overloads accept an Effect that still declares an error, and every one of the four returns a CODE with no error type on it: | rule: The checker accepts any error channel that function declares.
 Solutions/02_Foundations--Tour/README.md	[SAME+NEW] covers: Quoting is a harmless demonstration, but the same reasoning covers escaping a value before it enters SQL or HTML, where a wrong guess is a security hole rather than a typo.
 Solutions/02_Foundations--Tour/README.md	[TWO] Check which of CODE and CODE names the same list as CODE before you explain the difference.
-Solutions/02_Foundations--Tour/README.md	[TWO] Iterating over a template yields a CODE for text the author typed and an CODE for a value the program supplied, so a two-branch CODE, rather than a parser, decides what to do with each piece.
 Solutions/02_Foundations--Tour/README.md	[TWO] each renamed CODE and CODE prints the same output as the original, CODE in the book's repository reports CODE on the camelCase names and accepts the uppercase ones, and you can say what each form tells a reader about whether the value changes.
 Solutions/02_Foundations--Tour/README.md	[TWO] your edited CODE prints CODE for CODE, and you can say which of CODE and CODE names the same list object as CODE, and how CODE shows it.
 Solutions/03_Foundations--Containers/README.md	[ADD] A negative CODE also reverses in a single slice, but then CODE and CODE swap roles. | after: You can slice a slice to reverse a copy.
@@ -951,7 +947,7 @@ Solutions/31_Patterns--State_Machines/README.md	[CAUS] makes caller read: The en
 Solutions/31_Patterns--State_Machines/README.md	[HEAD] key: A Vending Machine explains that the engine looks up CODE as the key, so an instance of a subclass of an input type finds the rules filed under the subclass and passes over the base class's rules.
 Solutions/31_Patterns--State_Machines/README.md	[SAME] Where exercise 1's CODE swaps in a whole CODE object through CODE, this machine reaches the same moods by returning the next member from a transition function.
 Solutions/31_Patterns--State_Machines/README.md	[VERB+OBJ] accept: member / object: CODE enumerates them, a reader can search for the name CODE, and a parameter typed CODE accepts a member and rejects a stray CODE instance of the kind exercise 1 constructs. | rule: Exercise 1's CODE accepts any object with a CODE, so the set of moods there is open, scattered across every class that defines a CODE.
-Solutions/32_Patterns--Multiple_Dispatching/README.md	[ADD] A subclass of one weapon can also override one combination there and inherit the rest, where the grid matches types exactly and needs a row and a column for the subclass. | after: Its CODE methods receive the competing objects, so a weapon whose result depends on its state fits there, while this grid needs exercise 9's callable cells.
+Solutions/32_Patterns--Multiple_Dispatching/README.md	[ADD] In exercise 8's version, a subclass of one weapon can also override one combination and inherit the rest. | after: In this grid, that weapon needs exercise 9's callable cells.
 Solutions/32_Patterns--Multiple_Dispatching/README.md	[CAN] Every weapon loses to two others, so no group can count on winning.
 Solutions/32_Patterns--Multiple_Dispatching/README.md	[CAUS] makes change checks: The solution makes its change in CODE, so its listing checks the change with CODE printing CODE, the reversed duel printing CODE, and a CODE with no rows raising a CODE.
 Solutions/32_Patterns--Multiple_Dispatching/README.md	[CAUS] needs tally passes: A caller that needs the tally passes its own CODE.
@@ -974,6 +970,7 @@ Solutions/34_Patterns--Composite_and_Interpreter/README.md	[CAN] A caller can si
 Solutions/34_Patterns--Composite_and_Interpreter/README.md	[CAN] Matching also continues into a matched directory, so a directory named CODE and a file beneath it named CODE can both appear in the results.
 Solutions/34_Patterns--Composite_and_Interpreter/README.md	[CAN] The rule can print one redundant pair of parentheses around a right-hand child at the same precedence as its parent, as in CODE where CODE is enough.
 Solutions/34_Patterns--Composite_and_Interpreter/README.md	[CAUS] let type implement: To open the set, move CODE onto an abstract base class as an CODE, and let each entry type implement it.
+Solutions/34_Patterns--Composite_and_Interpreter/README.md	[HEAD] rule: The rule can print one redundant pair of parentheses around a right-hand child at the same precedence as its parent, as in CODE where CODE is enough.
 Solutions/34_Patterns--Composite_and_Interpreter/README.md	[SAME+NEW] tree: CODE on a CODE fold of CODE through CODE raises a CODE, while your CODE returns CODE for the same tree and CODE for CODE with CODE at CODE.
 Solutions/34_Patterns--Composite_and_Interpreter/README.md	[VERB+OBJ] count: link / byte: ** CODE counts a link as zero bytes, since the target file's own entry counts its bytes. | rule: **Count each byte once.
 Solutions/35_Patterns--Flyweight/README.md	[CAN] As Choosing a *Flyweight* and Its Pool says, CODE can look in a CODE as easily as in a CODE.

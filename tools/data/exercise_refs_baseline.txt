@@ -96,6 +96,7 @@ Solutions/Multiple_Dispatching	Multiple_Dispatching	8	Weapons, battles, and a fu
 Solutions/Multiple_Dispatching	Multiple_Dispatching	8	Weapons, battles, and a full meeting
 Solutions/Multiple_Dispatching	Multiple_Dispatching	8	Weapons, battles, and a full meeting
 Solutions/Multiple_Dispatching	Multiple_Dispatching	8	Weapons, battles, and a full meeting
+Solutions/Multiple_Dispatching	Multiple_Dispatching	8	Weapons, battles, and a full meeting
 Solutions/Multiple_Dispatching	Multiple_Dispatching	9	A table of callables
 Solutions/Observer	Observer	3	An `announce()` that survives a failing responder
 Solutions/Observer	Observer	3	An `announce()` that survives a failing responder
