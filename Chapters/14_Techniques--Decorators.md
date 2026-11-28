@@ -452,8 +452,9 @@ The `callable()` test then fails silently when a caller passes a prefix position
 With `callable(func)`,
 `@label("TAG")` decorates the function with the default `LOG` prefix and drops `"TAG"`.
 With `func is None`, the same call raises a `TypeError` at decoration.
-`decorate("TAG")` wraps the string,
-and when Python applies that wrapper to the function,
+`func` holds `"TAG"`, so `label` returns `decorate("TAG")`,
+which wraps the string.
+When Python applies that wrapper to the function,
 the wrapper calls `"TAG"` as if the string were the decorated function.
 
 Both `callable(func)` and `func is None` fail for a decorator whose own argument can be callable,
@@ -1272,8 +1273,9 @@ adding a generated `__init__()`, `__repr__()`,
 and `__eq__()` to the same object it received.
 [`@functools.cache`](18_Techniques--Performance.md#caching)
 and `@functools.lru_cache` wrap a function in a callable object that holds `func` and calls it,
-as `count_calls` does,
-storing results in a memo dictionary instead of printing around the call.
+as `count_calls` does.
+Where `count_calls` keeps a count,
+that callable object keeps a memo dictionary of results.
 
 The one piece of machinery left for later is the descriptor protocol that `@property`,
 `@cached_property`, `@staticmethod`, and `@classmethod` implement.
