@@ -319,9 +319,9 @@ def test_interest_compounds() -> None:
 
 Applying 5% five times produces `127.62815624999999`,
 so the same assertion written with `==` against `127.62815625` fails.
-Use `approx()` for every floating-point comparison from the start.
 Some tests pass with `==`, as `test_interest_adds_to_balance()` does.
 You cannot tell by looking which ones need `approx()`.
+Use `approx()` for every floating-point comparison from the start.
 
 ## Parametrizing Tests
 
@@ -674,8 +674,8 @@ whose parameter lists stay empty.
 `data_dir()` in `storage.py` reads `APP_DATA` on every call,
 so the fixture's `monkeypatch.setenv()` changes the directory `data_dir()` returns.
 A version of `storage.py` with a module-level `DATA_DIR = Path(os.environ.get("APP_DATA", "."))` reads the variable once,
-at import time, before any fixture runs,
-so the constant keeps that first value after the fixture patches the environment.
+at import time, before any fixture runs.
+The constant therefore keeps that first value after the fixture patches the environment.
 Reading a setting where you use it, rather than caching it at import,
 is most of what makes a module testable.
 
