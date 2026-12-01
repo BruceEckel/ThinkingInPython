@@ -265,7 +265,9 @@ a position or an ordinal ("the first `announce()`", "the last four
 lines", "the `for` loop" when the listing has two). `tip positional`
 (`tools/positional_refs.py`, report-only, never in a gate) lists the new
 hits, so a pointer Bruce or I wrote during the pass is caught here,
-before the pass closes. Run it after the verify loop and read the lines
+before the pass closes. The `tip positional` section of
+`tools/PROSE_CHECKS.md` describes the shapes it lists and its judged
+keeps. Run it after the verify loop and read the lines
 for this chapter and its Solutions file:
 
 ```

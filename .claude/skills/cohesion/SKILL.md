@@ -29,6 +29,9 @@ this one checks whether the subjects, read down the page, tell a story.
 It edits `Chapters/NN_*.md` prose only;
 code blocks, `#:` output markers, and quoted material stay untouched.
 
+Before you run one of the report-only checks this skill names (`tip sentence-shapes`), read its section in `tools/PROSE_CHECKS.md`: what the rule matches, its repair, and its judged keeps.
+Read "Accepting hits into a baseline" there before any `-accept`.
+
 ## The test: read the subjects down the page
 
 For each paragraph, write its sentences' grammatical subjects in a column.

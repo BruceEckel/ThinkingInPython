@@ -20,6 +20,9 @@ almost always by naming the actor or splitting at the seam.
 It edits `Chapters/NN_*.md` prose only;
 code blocks, `#:` output markers, and quoted material stay untouched.
 
+Before you run one of the report-only checks this skill names (`tip subject-gap`, `tip sentence-shapes`, `tip reading-level`), read its section in `tools/PROSE_CHECKS.md`: what the rule matches, its repair, and its judged keeps.
+Read "Accepting hits into a baseline" there before any `-accept`.
+
 ## The test
 
 Read the sentence once, at normal speed, and stop at the main verb.

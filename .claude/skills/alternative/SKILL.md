@@ -46,6 +46,11 @@ same way, except the block quote under each `## N.` heading, which
 `tip statements` copies from the chapter.
 Rule R57 in `bruce_edit_db.md` is the rule.
 
+Before you run one of the report-only checks this skill names
+(`tip positional`), read its section in `tools/PROSE_CHECKS.md`: what the
+rule matches, its repair, and its judged keeps. Read "Accepting hits
+into a baseline" there before any `-accept`.
+
 ## Mechanical candidates
 
 Run `tip positional CH=NN ARGS=--survey` first and read the `survey

@@ -17,11 +17,11 @@ all mechanical, each one a reason printed beside the line:
   otherwise.
 - `recorded`: the line shares a run of seven words (`--run N`) with a
   file that quotes the author's rulings: `bruce_edit_db.md`, the repo
-  `CLAUDE.md`, `~/.claude/CLAUDE.md` when it exists, and every
-  `.claude/skills/*/SKILL.md`. Words are lowercase runs of letters,
-  digits, and underscores, with an optional apostrophe part, and each
-  reference file is read with its line breaks joined, since a quoted
-  sentence can wrap.
+  `CLAUDE.md`, `tools/PROSE_CHECKS.md`, `~/.claude/CLAUDE.md` when it
+  exists, and every `.claude/skills/*/SKILL.md`. Words are lowercase
+  runs of letters, digits, and underscores, with an optional apostrophe
+  part, and each reference file is read with its line breaks joined,
+  since a quoted sentence can wrap.
 
 A line counts only when it is prose: not blank, not inside a fence, and
 not a heading, block quote, HTML line, image, table row, or footnote
@@ -172,6 +172,7 @@ def reference_files() -> list[Reference]:
     paths = [
         ROOT / "bruce_edit_db.md",
         ROOT / "CLAUDE.md",
+        ROOT / "tools" / "PROSE_CHECKS.md",
         Path.home() / ".claude" / "CLAUDE.md",
         *sorted((ROOT / ".claude" / "skills").glob("*/SKILL.md")),
     ]

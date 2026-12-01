@@ -18,6 +18,12 @@ Each pass's entry below carries the lessons of the edits made so far.
 "Every edit feeds this skill", the last section, is the standing rule
 that puts the next lesson here.
 
+`tools/PROSE_CHECKS.md` documents the report-only checks the passes
+read: what each rule matches, its repair, and its judged keeps, one
+`##` section per task. Read a task's section there before you run the
+task, judge its hits, or accept them. Read "Accepting hits into a
+baseline" there before any `-accept`.
+
 ## The order
 
 Load all eleven skills with the `Skill` tool before touching the
@@ -975,7 +981,13 @@ For each one, in the same turn as the edit:
    it, or a grep). Add the dated entry, with Bruce's words when he
    gave any, to the Accrued section of the pass's own `SKILL.md`. A
    lesson about how the passes run (a check to make, a step out of
-   order) goes in the section of this file it changes.
+   order) goes in the section of this file it changes. A lesson that
+   adds or changes a check, a survey label, or an accept option is
+   documented in that task's section of `tools/PROSE_CHECKS.md`, and
+   the root `CLAUDE.md` gets the label in the task's table row. The
+   record of a sweep (its date, its counts, its keeps) goes in
+   `tools/PROSE_CHECKS.md` too, since the root file loads into every
+   session.
 4. **Record it in `bruce_edit_db.md`**: a sighting on the rule or the
    candidate it matches, or a new candidate stated as narrowly as the
    one edit supports, with a `Home` that names the pass. A second

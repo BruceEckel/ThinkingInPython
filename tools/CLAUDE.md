@@ -28,6 +28,12 @@ Loaded when working under `tools/`. Moved from the root `CLAUDE.md`'s Traps.
   `text-align: left`; and `CHAR_EM` is 0.72, the Paperwhite's
   figure, since a hang computed at 0.6 came out level with the
   code it continues (2026-09-26 photo).
+- **Prose-check documentation lives in `tools/PROSE_CHECKS.md`, one `##`
+  section per task.** When you add or change a report-only prose check,
+  a rule, a survey label, or an accept option, update that task's
+  section there. The root `CLAUDE.md` keeps one table row per task and
+  the rules that hold in every session, so a new rule adds its label to
+  the row and its description to `tools/PROSE_CHECKS.md`.
 
 ## Moved from the root CLAUDE.md (2026-09-29)
 

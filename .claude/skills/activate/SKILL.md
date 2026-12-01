@@ -21,6 +21,9 @@ and a read-through for the constructions no linter catches.
 The pass edits `Chapters/NN_*.md` prose only;
 code blocks, `#:` output markers, and quoted material stay untouched.
 
+Before you run one of the report-only checks this skill names (`tip passive`, `tip expletives`, `tip past-tense`, `tip sentence-shapes`), read its section in `tools/PROSE_CHECKS.md`: what the rule matches, its repair, and its judged keeps.
+Read "Accepting hits into a baseline" there before any `-accept`.
+
 ## Step 1: collect the mechanical findings
 
 Run `tip prose CH=NN` (one chapter) or `tip prose` (whole book);

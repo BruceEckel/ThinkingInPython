@@ -222,6 +222,12 @@ flourishes, nothing that obscures the point.
   `tip watch-words CH=NN` lists the candidates; rule R50 in
   `bruce_edit_db.md` has the pairs (Bruce, 2026-10-28).
 
+Before you run one of the report-only checks this skill names
+(`tip sentence-shapes`, `tip watch-words`, `tip overclaims`), read its
+section in `tools/PROSE_CHECKS.md`: what the rule matches, its repair,
+and its judged keeps. Read "Accepting hits into a baseline" there
+before any `-accept`.
+
 The style rules and watch list in the global `~/.claude/CLAUDE.md` are
 the standard for this pass. `banned_phrases.py` gates a handful of them;
 the rest are found by reading, and a word on the watch list is a prompt

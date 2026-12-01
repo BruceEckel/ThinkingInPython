@@ -804,13 +804,14 @@ def protected(v: Vars) -> None:
     after 2026-09-01 (ARGS="--since DATE" moves the date), `approved`
     when its commit is in tools/data/approved_commits.txt, and
     `recorded` when it shares a run of seven words (ARGS="--run N")
-    with bruce_edit_db.md, a CLAUDE.md, or a skill. Each line prints as
-    `path:line: [reason] text`, then a summary per file and the
-    commits behind the `hand` and `approved` lines. CH=NN picks one
-    chapter and its Solutions file; DOCS=path picks any Markdown path;
-    ARGS="--out FILE" also writes the list lines to a file. The
-    worklist of `tip reading-level ARGS=--worklist` reads the same
-    list. It reports and gates nothing.
+    with bruce_edit_db.md, a CLAUDE.md, tools/PROSE_CHECKS.md, or a
+    skill. Each line prints as `path:line: [reason] text`, then a
+    summary per file and the commits behind the `hand` and `approved`
+    lines. CH=NN picks one chapter and its Solutions file; DOCS=path
+    picks any Markdown path; ARGS="--out FILE" also writes the list
+    lines to a file. The worklist of `tip reading-level
+    ARGS=--worklist` reads the same list. It reports and gates
+    nothing.
     """
     py("tools.protected_lines", *prose_files(v), *v.words("ARGS"))
 

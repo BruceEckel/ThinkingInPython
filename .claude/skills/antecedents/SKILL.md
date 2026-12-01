@@ -64,6 +64,9 @@ and it has two candidates when the listing offers two ways to count its unit;
 the `ambiguity` pass owns that shape and the other double readings,
 with `tip positional CH=NN ARGS=--survey` as its candidate list.
 
+Before you run one of the report-only checks this skill names (`tip pointers`, `tip sentence-shapes`, `tip positional`, `tip watch-words`), read its section in `tools/PROSE_CHECKS.md`: what the rule matches, its repair, and its judged keeps.
+Read "Accepting hits into a baseline" there before any `-accept`.
+
 ## The test
 
 Cover the sentence before the pointer with your hand.

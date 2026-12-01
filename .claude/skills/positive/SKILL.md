@@ -34,6 +34,9 @@ ones, so read those first.
 A listed paragraph is a candidate for the test, not a fault:
 many of its negations may be the claim.
 
+Before you run one of the report-only checks this skill names (`tip negatives`, `tip watch-words`), read its section in `tools/PROSE_CHECKS.md`: what the rule matches, its repair, and its judged keeps.
+Read "Accepting hits into a baseline" there before any `-accept`.
+
 ## The test
 
 Read a paragraph and count its negations.

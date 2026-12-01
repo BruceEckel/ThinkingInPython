@@ -40,6 +40,11 @@ same way, except the block quote under each `## N.` heading, which
 `tip statements` copies from the chapter; a stutter there is fixed in
 the chapter's exercise.
 
+Before you run one of the report-only checks this skill names
+(`tip stutter`), read its section in `tools/PROSE_CHECKS.md`: what the
+rule matches, its repair, and its judged keeps. Read "Accepting hits
+into a baseline" there before any `-accept`.
+
 ## Mechanical candidates
 
 Run `tip stutter CH=NN` first (`tools/word_stutter.py`) and keep the

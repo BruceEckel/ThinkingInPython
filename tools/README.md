@@ -1935,11 +1935,11 @@ short hash per line and allows `#` comments. These are session commits
 whose wording the author approved one card at a time. `recorded` means
 the line shares a run of seven words (`--run N`) with a file that
 quotes the author's rulings: `bruce_edit_db.md`, the repo `CLAUDE.md`,
-`~/.claude/CLAUDE.md` when it exists, and every
-`.claude/skills/*/SKILL.md`. Each reference file is read with its line
-breaks joined, because a quoted sentence can wrap. The reasons apply in
-that order, and a line that matches two sources reports the first run
-in the line, from the first source that holds it.
+`tools/PROSE_CHECKS.md`, `~/.claude/CLAUDE.md` when it exists, and
+every `.claude/skills/*/SKILL.md`. Each reference file is read with its
+line breaks joined, because a quoted sentence can wrap. The reasons
+apply in that order, and a line that matches two sources reports the
+first run in the line, from the first source that holds it.
 
 A summary line per file follows the list (prose lines, then the `hand`,
 `approved`, and `recorded` counts), and under it the commits behind the

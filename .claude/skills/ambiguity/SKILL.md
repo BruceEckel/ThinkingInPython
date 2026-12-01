@@ -32,6 +32,9 @@ Given a `Solutions/<chapter>/README.md`, it edits that file's prose the same way
 except the block quote under each `## N.` heading, which `tip statements` copies from the chapter;
 an ambiguity there is fixed in the chapter's exercise.
 
+Before you run one of the report-only checks this skill names (`tip positional`, `tip sentence-shapes`, `tip possessives`, `tip stranded`, `tip pointers`, `tip watch-words`, `tip overclaims`), read its section in `tools/PROSE_CHECKS.md`: what the rule matches, its repair, and its judged keeps.
+Read "Accepting hits into a baseline" there before any `-accept`.
+
 ## The test
 
 1. Read the sentence as a reader who has the listing above it and the paragraph before it, and nothing else.

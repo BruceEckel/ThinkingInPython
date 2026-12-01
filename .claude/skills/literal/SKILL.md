@@ -25,6 +25,9 @@ Its one move is to replace an image with the event it stands for.
 It edits `Chapters/NN_*.md` prose only;
 code blocks, `#:` output markers, and quoted material stay untouched.
 
+Before you run one of the report-only checks this skill names (`tip watch-words`), read its section in `tools/PROSE_CHECKS.md`: what the rule matches, its repair, and its judged keeps.
+Read "Accepting hits into a baseline" there before any `-accept`.
+
 ## The test
 
 For each verb or verb phrase that is not the plain name of an action,
