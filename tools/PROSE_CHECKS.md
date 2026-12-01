@@ -121,14 +121,15 @@ sentence, "passes no second argument", was written in a prose repair
 and committed with `tip watch-words` never run). A keep is accepted
 with `tip watch-words-accept CH=NN`, after the chapter's other NEW
 hits are read. The read of its 25 other sites that day rewrote 17 and
-kept 8, which are in the baseline: four link texts and four absences
+kept 8, which went into the baseline: four link texts and four absences
 that are the claim.
 The 2026-10-28 sweep also added a Tier 1 survey rule for the shape turned
 around, a negated subject (`NO_SUBJECT`: "no annotation expresses
 it", "No tool checks the step"), printed only under `--all` or
-`--tier 1` and never counted as new, since most such sentences are
-the absence as the claim; a `no` after a preposition or after a
-`NO_VERBS` verb is skipped. The second sweep that day (36 Opus
+`--tier 1`, where a hit with no baseline entry is marked `NEW` and
+counted in the summary. A default run and `--fail` leave the rule
+out, since most such sentences are the absence as the claim; a `no`
+after a preposition or after a `NO_VERBS` verb is skipped. The second sweep that day (36 Opus
 agents, brief in `build/nosubject-2026-10-28/`) read its 90 hits,
 rewrote 45, and kept 45, so a chapter pass reads the Tier 1 list
 for this shape by hand rather than through a baseline.
@@ -229,8 +230,10 @@ sentence whose subject head sits nine or more words from its verb
 behind a relative clause, a participle, a "such as" phrase, or a
 parenthetical ("an action that must run on every entry into that
 state appears once", the chapter 31 sentence Bruce marked), the
-`straighten` skill's "subject held open". It is the one check that
-needs a parser: spaCy has no wheel for the pinned Python, so
+`straighten` skill's "subject held open". It was the first check to
+need a parser, and seven checks read the parse now (the docstring of
+`tools/parse_check.py` names them). spaCy has no wheel for the pinned
+Python, so
 `tools/spacy_parse.py` runs under `uv run --no-project
 --python 3.12 --with spacy`, an environment uv caches after the
 first run, and the check exits 0 with a message when that
@@ -245,7 +248,9 @@ and reads once, a parser error.
 ## `tip sentence-shapes`
 
 `tip sentence-shapes` (`tools/sentence_shapes.py`, 2026-10-18) uses the
-same shared parse for five shapes from the style rules. The default
+same shared parse for shapes from the style rules. It had five rules
+that day and has sixteen on 2026-11-30, five default and eleven
+survey. The default
 rules have a baseline: `[IMP]`, a command plus its consequence
 ("Remove `frozen=True` and the pattern fails"), `[COLON+AND]`, a
 colon followed by a clause that joins a second clause with "and", and
@@ -376,10 +381,11 @@ as `[LEAD]` has one in `tip overclaims`: `--survey` prints the hits
 of those rules not yet judged and ends on `K survey, J judged`,
 and `tip sentence-shapes CH=NN ARGS=--survey-accept` adds them after
 a read and drops stale entries, scoped by `CH=` like the other
-accepts. It holds 943 keeps, each read in context that day (96
+accepts. It held 943 keeps that day, each read in context (96
 `[SAME+NEW]`, 140 `[SAME]`, 149 `[ADD]`, 84 `[TWO]`, 278 `[CAN]`,
-196 `[CAUS]`), so a chapter pass reads only a sentence written or
-edited since. A rule joins the
+196 `[CAUS]`), and it holds 1,073 on 2026-11-30 with `[HEAD]` and
+`[VERB+OBJ]` added, so a chapter pass reads only a sentence written
+or edited since. A rule joins the
 set after a reread of its standing hits under the rule's tests as
 they are that day, never on the strength of an older sweep. The
 accept takes in
@@ -392,10 +398,11 @@ entry is keyed by its sentence, and an `[ADD]` entry by its sentence
 and the one before it. For the other rules an edit to the passage
 above a kept sentence leaves the entry in place, and
 `ARGS="--survey --all"` lists the judged ones, marked `judged`, for a
-reread after a passage is restructured. The other two survey rules,
-`[AND]` and `[COLON]`, print every hit on every run, 1,203 over the
-book that day; they are judgments made per sentence in a chapter
-pass, so a judged list would record style choices, not keeps.
+reread after a passage is restructured. Three survey rules have no
+judged list and print every hit on every run. `[AND]` and `[COLON]`
+had 1,203 hits over the book that day; they are judgments made per
+sentence in a chapter pass, so a judged list would record style
+choices, not keeps. `[REL+AND]`, described next, is the third.
 The ninth survey rule is `[REL+AND]` (2026-11-11), a relative or
 complement clause that ends on its verb directly before a conjunction
 and a second verb ("The driver holds the generator `outer()` returned
@@ -409,8 +416,9 @@ sentence, moves the relative clause to the end, or names the thing
 which the listing's `g = outer()` already does, R47); C59 in
 `bruce_edit_db.md`. The first run had 19 hits and 10 rewrites; the
 keeps are a real coordination inside the clause ("one value that every
-instance reads and writes"). It has no judged list, so the nine keeps
-print on every survey run, and the `ambiguity` pass reads them.
+instance reads and writes"). It has no judged list, so its keeps
+print on every survey run (nine that day, eight on 2026-11-30), and
+the `ambiguity` pass reads them.
 The tenth survey rule is `[HEAD]` (2026-11-15), a compound term
 shortened to its head noun: "Here all three delegations request
 `Async`, so the channel stays at `Async`", in a file whose terms are
@@ -610,7 +618,7 @@ listed paragraph is a candidate for that skill's test, not a fault.
 `tip stutter` (`tools/word_stutter.py`, 2026-11-07) is a third survey
 tool outside `tip prose`, with no baseline and no parse. It lists a
 prose word within three tokens of a code span holding the same
-identifier (`[CODE!]` adjacent, `[CODE]` further: "The next `next()`",
+identifier (`[CODE!]` adjacent or one token away, `[CODE]` further: "The next `next()`",
 "without a `return` returns `None`") and a stem repeated within three
 tokens in one sentence (`[STEM~]` two inflections, "returns ...
 returned"; `[STEM=]` one form, "the generator ... the generator").
@@ -680,8 +688,8 @@ kept. Eight repairs ended a sentence at its claim (R72 in
 candidates. Sections above grade 8 went from 12 of 75 to 10, so the
 grade picks the places and the sentence test decides. A record
 script proved the page complete: with whitespace collapsed, HEAD
-plus the cards equals the working file. The book has 487 sentences
-of 30 words or more.
+plus the cards equals the working file. The book had 487 sentences
+of 30 words or more at that point.
 Since the same day two tasks build a pass's inputs. `tip
 reading-level CH=NN ARGS=--worklist` prints the worklist, with the
 long sentences it sets aside and the reason for each, and `tip
@@ -765,9 +773,11 @@ paragraph away, or in the listing (`_make()` beside `_replace()`, the
 default)`, `zip()` with any number of iterables). The baseline holds
 the judged keeps: a count followed by a list of that length, an idiom
 ("one at a time"), a thesis sentence, an "X alone" whose contrast is
-the claim, and a bound the next sentence qualifies. The 141 hits left
-NEW are the agents' "unsure" items, kept out of the baseline for
-Bruce's read.
+the claim, and a bound the next sentence qualifies. The agents' "unsure"
+items, about 140 hits, were left NEW that day for a read. The session
+decided them on 2026-10-29 (b1062506): 11 reworded where a second
+member was in sight, and 129 kept in the baseline. A hit that is NEW
+today is a sentence written or edited since.
 Since 2026-11-07 `tip overclaims ARGS=--survey` adds `[LEAD]`, a
 survey rule: a list lead-in whose last sentence bounds every item
 with a universal ("Each approach gives up one side's loop:") above
@@ -782,8 +792,8 @@ scan sees the shape and the reader judges the contradiction, so
 `K survey, J judged`, and `ARGS=--survey-accept` adds them after a
 read and drops stale entries, scoped by `CH=` like the other
 accepts. The first run over the book had eight hits and no
-contradiction; all eight are judged, so a chapter pass sees only
-a lead-in written since.
+contradiction, and all eight were judged that day. The list holds six
+on 2026-11-30, so a chapter pass sees only a lead-in written since.
 
 ## Accepting hits into a baseline
 

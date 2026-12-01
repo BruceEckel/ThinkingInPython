@@ -123,11 +123,12 @@ when a NEW Tier 3 hit is found; Tier 2 alone never fails. `--tier 3`
 prints only Tier 3.
 
 Tier 1 is advisory. Its hits are numerous and mostly fine, so a
-default run never prints them, and they never count toward `new` or
-`--fail`. `--all` prints them marked `[T1]`, `--tier 1` prints them
-alone, and either adds a `c T1` count to the summary. `--accept`
-leaves them out of the baseline; `--accept --tier 1` baselines only
-the Tier 1 hits.
+default run leaves them out of the report and out of `new`, and
+`--fail` ignores them. `--all` prints them marked `[T1]` and
+`--tier 1` prints them alone. Under either flag a Tier 1 hit with no
+baseline entry is marked `NEW` and counted in `new`, and the summary
+gains a `c T1` count. `--accept` leaves them out of the baseline;
+`--accept --tier 1` baselines only the Tier 1 hits.
 
 One Tier 1 rule is a survey rather than a watch word (since 2026-10-28):
 a negated subject, `no <noun> <verb>` with a verb from `NO_VERBS` ("no
