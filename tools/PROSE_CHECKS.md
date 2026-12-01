@@ -220,8 +220,7 @@ clause that ends on a comma, a participle, and a measure or place
 ("belongs in that state's row, written once"), and a transactional
 connective ("in return", "the trade-off", "the cost of"). Its baseline
 holds the judged keeps (a participle that describes the noun it
-follows, a measured cost, a named trade-off), and chapter 31's hits
-stay out of it while its editing pass is open.
+follows, a measured cost, a named trade-off).
 
 ## `tip subject-gap`
 
@@ -241,8 +240,7 @@ the token table to the rules, so a whole-book parse (about 24
 seconds) happens once and a repeat run takes about a second. The sweep that day read 181 hits, fixed
 37 (commit 0fc6e04d), and the baseline holds the keeps: coordinated
 subjects, a short appositive, a relative clause that is the claim
-and reads once, a parser error. Chapter 31's hits stay out of it
-while its editing pass is open.
+and reads once, a parser error.
 
 ## `tip sentence-shapes`
 
@@ -825,6 +823,4 @@ before the commit (2026-11-01).
 The 2026-10-03 sweeps read every hit: 87 strandings fixed and 84
 accepted, 610 watch words fixed and 220 accepted (a `want` with a
 human subject, an arithmetic `even`, a `never` that is the claim, a
-heading echoed in link text). Chapter 31's hits are left for its open
-editing pass and are kept out of the stranded, watch-words, and positional
-baselines, so they stay NEW until that pass closes.
+heading echoed in link text).
