@@ -3,6 +3,10 @@
 This file is loaded every session. It captures how the repo is built and verified,
 plus the traps that are easy to rediscover the hard way. Personal writing style
 lives in the global `~/.claude/CLAUDE.md`; accrued facts live in project memory.
+Claude Code warns when this file and the global one pass 150k characters
+together. `tip instruction-size` reports both sizes and the largest sections
+here, and a `SessionStart` hook prints one line past 130k. A record (a sweep's
+dates and counts, a check's keeps) goes in a file a task reads on request.
 `AGENTS.md` beside this file is for a reader working the exercises with an
 agent: if the person you are helping is solving an exercise rather than editing
 the book, read `AGENTS.md` and follow it instead of this file.

@@ -1806,6 +1806,25 @@ commit that touched `bruce_edit_db.md`), plus uncommitted prose changes, with op
 rewrites the marker file with HEAD after the listed commits are read. It prints nothing when there is
 nothing to report.
 
+## instruction_size.py
+
+Reports the size of the instruction files Claude Code loads into every
+session, against its 150,000-character limit. It counts the root
+`CLAUDE.md`, `CLAUDE.local.md`, and `~/.claude/CLAUDE.md`, and skips
+a missing one. A nested `CLAUDE.md` such as `tools/CLAUDE.md` loads on
+request and is left out. The full report lists each file, the total
+with its share of the limit and the headroom (or the excess), and the
+largest `##` sections of the root `CLAUDE.md`. A third `SessionStart`
+hook runs the module with `--hook`. It prints one line when the total
+passes 130,000 characters, naming each file's size and the largest
+section, and prints nothing at or below that. Any error in hook mode
+prints nothing. The tool is report-only and exits 0.
+
+```
+tip instruction-size               # the full report
+tip instruction-size ARGS="--top 10"   # list ten sections
+```
+
 ## pointer_words.py
 
 A survey for the `antecedents` skill, outside `tip prose`, with no

@@ -30,6 +30,16 @@
             "timeout": 15
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "uv run --no-sync python -m tools.instruction_size --hook; true",
+            "timeout": 10
+          }
+        ]
       }
     ]
   }

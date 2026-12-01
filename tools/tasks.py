@@ -2049,6 +2049,19 @@ def effect_links(v: Vars) -> None:
     py("tools.external_repo_links", *v.words("ARGS"))
 
 
+@task("Size of the instruction files against Claude Code's 150k limit "
+      "(report-only)")
+def instruction_size(v: Vars) -> None:
+    """Print the size of CLAUDE.md, CLAUDE.local.md, and ~/.claude/CLAUDE.md
+    against Claude Code's 150,000-character limit, then the largest `##`
+    sections of the root CLAUDE.md. ARGS="--top N" changes the number of
+    sections listed. The SessionStart hook in .claude/settings.json runs
+    the module with --hook and prints one line when the total passes
+    130k. It gates nothing and always exits 0.
+    """
+    py("tools.instruction_size", *v.words("ARGS"))
+
+
 @task("List TODO(tag): ... markers left in the book (advisory)")
 def todos(v: Vars) -> None:
     """Advisory only, like `links` above: lists `TODO(tag): ...` HTML-comment
