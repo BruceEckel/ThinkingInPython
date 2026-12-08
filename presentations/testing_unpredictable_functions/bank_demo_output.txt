@@ -1,0 +1,13 @@
+$ echo 100 > balance.txt
+$ uv run python bank_demo.py
+withdraw(60) -> 40
+withdraw(60) -> InsufficientFunds
+
+$ uv run python bank_demo.py
+withdraw(60) -> InsufficientFunds
+withdraw(60) -> InsufficientFunds
+
+$ rm balance.txt
+$ uv run python bank_demo.py
+withdraw(60) -> FileNotFoundError
+withdraw(60) -> FileNotFoundError
