@@ -4,7 +4,6 @@ version = "0.1.0"
 description = "Example code for the presentation Testing Unpredictable Functions"
 requires-python = ">=3.15"
 dependencies = [
-    "mysql-connector-python==26.10.0",
     "stateless==0.6.1",
 ]
 

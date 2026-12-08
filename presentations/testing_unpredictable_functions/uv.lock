@@ -30,15 +30,6 @@ wheels = [
 ]
 
 [[package]]
-name = "mysql-connector-python"
-version = "26.10.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/21/a8/655982dc4208de67801442da33604e0c09ee6997aea27fc1d55a605ba8a0/mysql_connector_python-26.10.0.tar.gz", hash = "sha256:cdc02299905b6bc335de396246e751e7c568c8cf61f3abc38c7fec8b0b0c4580", size = 12258481, upload-time = "2026-10-22T11:40:25.453Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/91/24/7b2f91476ae6c182f69854dd8d12c51c2e11c5b887b8f85b48b1c9394159/mysql_connector_python-26.10.0-py2.py3-none-any.whl", hash = "sha256:85643c8a38b7d089ed30b270d842b96a2529354eebea4aa4d8e4755a630487e8", size = 480854, upload-time = "2026-10-22T11:39:36.248Z" },
-]
-
-[[package]]
 name = "packaging"
 version = "26.4"
 source = { registry = "https://pypi.org/simple" }
@@ -99,7 +90,6 @@ name = "testing-unpredictable-functions"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
-    { name = "mysql-connector-python" },
     { name = "stateless" },
 ]
 
@@ -110,10 +100,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [
-    { name = "mysql-connector-python", specifier = "==26.10.0" },
-    { name = "stateless", specifier = "==0.6.1" },
-]
+requires-dist = [{ name = "stateless", specifier = "==0.6.1" }]
 
 [package.metadata.requires-dev]
 dev = [
