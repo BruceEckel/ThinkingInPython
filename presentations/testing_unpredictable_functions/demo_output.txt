@@ -1,0 +1,17 @@
+$ uv run python demo.py
+claim_bonus(1) -> 50
+claim_bonus(1) -> AlreadyClaimed
+
+# One day later: last_claim in the table moved back a day
+
+$ uv run python demo.py
+claim_bonus(1) -> 87
+claim_bonus(1) -> AlreadyClaimed
+
+# SELECT * FROM players
++----+--------+------------+
+| id | points | last_claim |
++----+--------+------------+
+|  1 |    137 | 2026-12-08 |
+|  2 |      0 | NULL       |
++----+--------+------------+
