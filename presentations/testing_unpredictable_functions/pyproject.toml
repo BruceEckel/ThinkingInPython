@@ -1,0 +1,27 @@
+[project]
+name = "testing-unpredictable-functions"
+version = "0.1.0"
+description = "Example code for the presentation Testing Unpredictable Functions"
+requires-python = ">=3.15"
+dependencies = [
+    "mysql-connector-python==26.10.0",
+    "stateless==0.6.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "ty==0.0.107",
+]
+
+[tool.uv]
+python-preference = "only-managed"
+
+# pytest and ty each walk up to the nearest pyproject.toml that holds
+# a table of theirs. Without these two tables they stop at the book's
+# file, whose settings name a plugin and paths this folder lacks.
+[tool.pytest.ini_options]
+testpaths = ["."]
+
+[tool.ty.environment]
+root = ["."]
