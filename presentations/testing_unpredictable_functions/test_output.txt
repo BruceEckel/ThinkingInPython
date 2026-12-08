@@ -1,0 +1,19 @@
+$ uv run pytest -v --no-header
+============================= test session starts =============================
+collecting ... collected 3 items
+
+test_bonus_effects.py::test_claim_awards_the_roll PASSED                 [ 33%]
+test_bonus_effects.py::test_second_claim_same_day_fails PASSED           [ 66%]
+test_bonus_effects.py::test_unknown_player_fails PASSED                  [100%]
+
+============================== 3 passed in 0.06s ==============================
+
+$ uv run pytest -v --no-header
+============================= test session starts =============================
+collecting ... collected 3 items
+
+test_bonus_effects.py::test_claim_awards_the_roll PASSED                 [ 33%]
+test_bonus_effects.py::test_second_claim_same_day_fails PASSED           [ 66%]
+test_bonus_effects.py::test_unknown_player_fails PASSED                  [100%]
+
+============================== 3 passed in 0.04s ==============================
