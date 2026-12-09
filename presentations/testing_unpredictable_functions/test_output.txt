@@ -5,7 +5,7 @@ collecting ... collected 2 items
 test_bank_effects.py::test_withdraw_returns_new_balance PASSED           [ 50%]
 test_bank_effects.py::test_overdraw_fails_and_keeps_balance PASSED       [100%]
 
-============================== 2 passed in 0.03s ==============================
+============================== 2 passed in 0.07s ==============================
 
 $ uv run pytest -v --no-header
 ============================= test session starts =============================
@@ -14,4 +14,4 @@ collecting ... collected 2 items
 test_bank_effects.py::test_withdraw_returns_new_balance PASSED           [ 50%]
 test_bank_effects.py::test_overdraw_fails_and_keeps_balance PASSED       [100%]
 
-============================== 2 passed in 0.03s ==============================
+============================== 2 passed in 0.05s ==============================

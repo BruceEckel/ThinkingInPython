@@ -1,0 +1,51 @@
+# Testing Unpredictable Functions: Example Code
+
+The presentation uses one example, `withdraw()`,
+which subtracts an amount from a balance stored in the file `balance.txt`.
+`bank.py` holds the impure version.
+`bank_effects.py` holds the same function on [Stateless](https://github.com/suned/stateless).
+
+## Files
+
+| File | Holds | Outline section |
+|---|---|---|
+| `bank.py` | `withdraw()`, with one line each for its side cause, failure, and side effect | Example Impure Function; What is an Effect? |
+| `bank_demo.py` | Two calls of `withdraw(60)`, each printed as a result or an exception name | Example Impure Function |
+| `bank_demo_output.txt` | Three runs of `bank_demo.py` with three different outcomes | Example Impure Function |
+| `test_bank.py` | A test of the impure `withdraw()` against `balance.txt` | Example Impure Function |
+| `impure_test_output.txt` | Two runs of that test: the first passes, the second fails | Example Impure Function |
+| `bank_effects.py` | The `Account` class that wraps the file, and `withdraw()` with `Need[Account]` and `InsufficientFunds` in its type | Stateless: An Effect Management System for Python; Converting the Impure Function to use Effects |
+| `test_bank_effects.py` | Two tests that supply an in-memory `FakeAccount` | Stateless Makes Testing Deterministic |
+| `test_output.txt` | Two runs of those tests with the same two passes | Stateless Makes Testing Deterministic |
+| `record.sh` | The script that regenerates the three transcripts | |
+| `pyproject.toml`, `uv.lock` | Stateless 0.6.1, pytest 9.2.0, and `ty` 0.0.107 on Python 3.15 | |
+
+## Commands
+
+Run each command from this folder.
+The folder is a uv project of its own, separate from the book's.
+
+| Command | Does |
+|---|---|
+| `uv run pytest` | Runs the two Stateless tests and skips `test_bank.py` |
+| `uv run pytest test_bank.py` | Runs the impure test, which needs a `balance.txt` that holds `100` |
+| `uv run python bank_demo.py` | Calls `withdraw(60)` twice against `balance.txt` |
+| `uv run ty check` | Type-checks every file |
+
+`pyproject.toml` passes `--ignore=test_bank.py` to pytest,
+because the impure test passes once and then fails.
+A path on the command line overrides that setting.
+
+## Transcripts
+
+`bash record.sh` regenerates all three transcripts and removes `balance.txt` when it finishes.
+Each `$` line in a transcript is a command the script runs.
+
+| Transcript | Records |
+|---|---|
+| `bank_demo_output.txt` | `uv run python bank_demo.py` three times: with a balance of 100, with the balance that the first run left, and with no `balance.txt` |
+| `test_output.txt` | `uv run pytest -v --no-header` twice |
+| `impure_test_output.txt` | `uv run pytest test_bank.py -v --no-header` twice against one `balance.txt`, with no reset between the runs |
+
+A new recording changes the elapsed times that pytest reports.
+Every other line stays the same.
