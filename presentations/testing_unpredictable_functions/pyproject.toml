@@ -21,6 +21,10 @@ python-preference = "only-managed"
 # file, whose settings name a plugin and paths this folder lacks.
 [tool.pytest.ini_options]
 testpaths = ["."]
+# test_bank.py tests the impure withdraw() against balance.txt, so it
+# passes once and then fails. `pytest test_bank.py` still runs it: a
+# path given on the command line is collected despite --ignore.
+addopts = "--ignore=test_bank.py"
 
 [tool.ty.environment]
 root = ["."]

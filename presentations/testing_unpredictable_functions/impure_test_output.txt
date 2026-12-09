@@ -1,0 +1,37 @@
+$ echo 100 > balance.txt
+$ uv run pytest test_bank.py -v --no-header
+============================= test session starts =============================
+collecting ... collected 1 item
+
+test_bank.py::test_withdraw PASSED                                       [100%]
+
+============================== 1 passed in 0.00s ==============================
+
+$ uv run pytest test_bank.py -v --no-header
+============================= test session starts =============================
+collecting ... collected 1 item
+
+test_bank.py::test_withdraw FAILED                                       [100%]
+
+================================== FAILURES ===================================
+________________________________ test_withdraw ________________________________
+
+    def test_withdraw() -> None:
+>       assert withdraw(60) == 40
+               ^^^^^^^^^^^^
+
+test_bank.py:5: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+amount = 60
+
+    def withdraw(amount: int) -> int:
+        balance = int(BALANCE.read_text()) - amount
+        if balance < 0:
+>           raise InsufficientFunds(amount)
+E           bank.InsufficientFunds: 60
+
+bank.py:13: InsufficientFunds
+=========================== short test summary info ===========================
+FAILED test_bank.py::test_withdraw - bank.InsufficientFunds: 60
+============================== 1 failed in 0.03s ==============================
