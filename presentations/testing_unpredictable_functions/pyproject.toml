@@ -28,3 +28,9 @@ addopts = "--ignore=test_bank.py"
 
 [tool.ty.environment]
 root = ["."]
+
+# Pyrefly, the editor's checker, walks up the same way. This table
+# makes the folder its project root, so it finds bank.py here and
+# stateless in this folder's .venv.
+[tool.pyrefly]
+search-path = ["."]

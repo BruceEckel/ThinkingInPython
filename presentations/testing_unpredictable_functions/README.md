@@ -36,6 +36,10 @@ The folder is a uv project of its own, separate from the book's.
 because the impure test passes once and then fails.
 A path on the command line overrides that setting.
 
+The editor's checker, Pyrefly, resolves imports from this folder's `.venv`.
+On a fresh clone, run `uv sync` here before you open the files,
+or the editor reports `stateless` and `pytest` as missing.
+
 ## Transcripts
 
 `bash record.sh` regenerates all three transcripts and removes `balance.txt` when it finishes.
