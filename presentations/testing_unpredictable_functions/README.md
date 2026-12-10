@@ -14,6 +14,7 @@ which subtracts an amount from a balance stored in the file `balance.txt`.
 | `bank_demo_output.txt` | Three runs of `bank_demo.py` with three different outcomes | Example Impure Function |
 | `test_bank.py` | A test of the impure `withdraw()` against `balance.txt` | Example Impure Function |
 | `impure_test_output.txt` | Two runs of that test: the first passes, the second fails | Example Impure Function |
+| `reset.py` | A script that writes `100` to `balance.txt`, for a live run of the impure test | Example Impure Function |
 | `bank_effects.py` | The `Account` class that wraps the file, and `withdraw()` with `Need[Account]` and `InsufficientFunds` in its type | Stateless: An Effect Management System for Python; Converting the Impure Function to use Effects |
 | `test_bank_effects.py` | Two tests that supply an in-memory `FakeAccount` | Stateless Makes Testing Deterministic |
 | `test_output.txt` | Two runs of those tests with the same two passes | Stateless Makes Testing Deterministic |
@@ -30,6 +31,7 @@ The folder is a uv project of its own, separate from the book's.
 | `uv run pytest` | Runs the two Stateless tests and skips `test_bank.py` |
 | `uv run pytest test_bank.py` | Runs the impure test, which needs a `balance.txt` that holds `100` |
 | `uv run python bank_demo.py` | Calls `withdraw(60)` twice against `balance.txt` |
+| `uv run python reset.py` | Writes `100` to `balance.txt` and prints `balance.txt holds 100` |
 | `uv run ty check` | Type-checks every file |
 
 `pyproject.toml` passes `--ignore=test_bank.py` to pytest,
@@ -39,6 +41,20 @@ A path on the command line overrides that setting.
 The editor's checker, Pyrefly, resolves imports from this folder's `.venv`.
 On a fresh clone, run `uv sync` here before you open the files,
 or the editor reports `stateless` and `pytest` as missing.
+
+## Running the Impure Test Live
+
+Three commands show the impure test passing and then failing:
+
+| Step | Command | Prints |
+|---|---|---|
+| 1 | `uv run python reset.py` | `balance.txt holds 100` |
+| 2 | `uv run pytest test_bank.py` | `1 passed` |
+| 3 | `uv run pytest test_bank.py` | `1 failed`, with `bank.InsufficientFunds: 60` |
+
+Step 2 leaves `40` in the file, so run step 1 before each rehearsal.
+`impure_test_output.txt` holds a recording of steps 2 and 3, for a slide to show if the terminal fails.
+`.gitignore` lists `balance.txt`, which keeps the file a live run leaves behind out of `git status`.
 
 ## Transcripts
 
