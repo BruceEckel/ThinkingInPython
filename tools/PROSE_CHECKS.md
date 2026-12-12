@@ -212,6 +212,17 @@ and 9 rewrites; the keeps are a library name as a known thing, a
 source the sentence already gives, a test named by name, a pipeline
 walkthrough naming its stages, and a Solutions paragraph reading
 across its exercise's listings.
+A judged keep is keyed by its sentence, so the check cannot see a
+listing added above a kept pointer (2026-12-12, chapter 47). "So the
+third run catches `RetryError` rather than `Crashed`" was a keep
+written under `retrying.py`, and commit `84ccf19f` put
+`retry_screened.py` between the two with the sentence unchanged, so
+the run printed nothing. After a listing is added or a section is
+moved, `tip positional CH=NN ARGS=--all` prints the keeps with their
+line numbers. Read the ones from the new listing down to the next
+listing, and add the file name where the new listing has a candidate
+of its own ("the third run of `retrying.py`"). C112 in
+`bruce_edit_db.md`.
 
 ## `tip trailing`
 

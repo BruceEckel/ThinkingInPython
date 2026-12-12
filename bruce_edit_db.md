@@ -581,6 +581,35 @@ already stated nearby, as in a summary sentence that closes a section.
   type checker reports an error at the `yield from`"), Solutions
   exercise 11 shows the report for the annotation, and a `ty` probe
   showed it for the `match`.
+- `47_Effects--Stateless_in_Practice` 2026-12-12, was Claude-written
+  (Opus 5.5, `84ccf19f`), found by the super-prose pass Bruce asked
+  for over "What Retry Cannot Judge". Three figures stood in a
+  passage that explains how `retry()` classifies an attempt:
+  "To keep a deterministic failure away from `retry()`" -> "To end
+  the retry at a deterministic failure"; "so `retry()` treats it as a
+  fresh failure" -> "so `retry()` counts all three attempts as
+  failed"; "`retry()` sees a success and stops after one fetch" ->
+  "`retry()` counts a `str` as a success and stops after one fetch".
+  A fourth sentence was a frame around two more, "The mismatch comes
+  from the way `retry()` reads an attempt.", and it was cut: the
+  paragraph reads the same from its second sentence.
+  The paragraph had given the mechanism its verb ("counts any
+  returned `Exception` as a failed attempt"), so each repair is that
+  verb again (C77). "Sees" for a function that receives values is a
+  keep elsewhere ("`drive()` sees the same `Question`s"). Here the
+  sentence stood at the step the passage exists to explain, a test of
+  the returned value's type, and the perception verb hid that test.
+  The vague half of the rule fired in the same passage: "return an
+  ordinary value in its place" -> "return a value that is not an
+  exception", and in the chapter's closing section "convert it to an
+  ordinary value before `retry()` sees it" -> "convert that failure
+  to a value that is not an exception". `retry()` tests
+  `case Exception()`, and this chapter calls a caught exception a
+  value, so "ordinary" excluded nothing the reader could name. The
+  book's other four "ordinary value"s (chapters 40, 43, 44, 45) set a
+  value against a failure, a bottom, or special syntax, and stay.
+  The one sibling, in Solutions 47 exercise 7 (Opus, `11473a0e`),
+  took the same repair.
 
 **Home.** literal (Accrued patterns and the "Vague descriptions"
 section), the pass that owns figures; deep-review (prose pass, "Vague").
@@ -854,7 +883,20 @@ reads the others as "prefer the noun" will overshoot.
   channel"; and "The channel carries only what you put into it",
   which is true of both channels, in a section that makes the point
   for both sides.
-  45 sightings, 8 chapters.
+- `47_Effects--Stateless_in_Practice` 2026-12-12, was Claude-written
+  (Opus 5.5, `84ccf19f`), two sites found by the super-prose pass
+  Bruce asked for over "What Retry Cannot Judge".
+  "To keep a deterministic failure away from `retry()`, `catch()` it
+  inside a function of your own" -> "catch that failure inside a
+  function of your own". "It" followed `retry()`, and the listing
+  under the sentence wraps the retried function in a `catch()` too,
+  so both candidates fit the verb.
+  "`catch()` also returns the `NotInteresting` it takes out, so
+  `retry()` treats it as a fresh failure" had two "it"s with two
+  referents, `catch()` and the `NotInteresting`. The rewrite names
+  both: "each attempt returns the `NotInteresting` that `catch()`
+  catches, so `retry()` counts all three attempts as failed".
+  47 sightings, 8 chapters.
 
 **Home.** the `antecedents` skill, as a keep-when (its "zero ambiguous
 pointers, not zero pronouns" line). Not a separate sweep. Promoted
@@ -1698,6 +1740,18 @@ multiple primary concepts, and this makes it confusing."
   'This' that opens the new paragraph gets its noun" covers an article
   too: after a break, read the new paragraph's first noun phrase for a
   "the" that points back across it.
+- `47_Effects--Stateless_in_Practice` 2026-12-12, was Claude-written
+  (Opus 5.5, `84ccf19f`), found by the super-prose pass Bruce asked
+  for over "What Retry Cannot Judge". The commit added
+  `retry_screened.py` and wrote its lead-in onto the end of the
+  paragraph above: "Retry what can change between attempts. To keep a
+  deterministic failure away from `retry()`, `catch()` it inside a
+  function of your own and return an ordinary value in its place:".
+  "Retry what can change between attempts." is that paragraph's
+  concluding sentence, the moral of the `WEATHER` example. The
+  lead-in opens the remedy, so it got a paragraph. A lead-in written
+  for a listing the section gained is placed by this test like any
+  other sentence.
 
 **Sweep notes.** A seam whose next sentence carries "though", "also",
 "the same way", or a mid-sentence "it"/"one" still leans on the
@@ -2445,8 +2499,8 @@ before the module binds it). R18 is the special case of a verdict on
 output that is on the page; R7 the sentence that only points at the
 next listing.
 
-**Sightings.** 3 rounds and the later ones listed, 3 chapters (45, 46,
-44), first 2026-10-25, Bruce's ruling on two
+**Sightings.** 3 rounds and the later ones listed, 4 chapters (45, 46,
+44, 47), first 2026-10-25, Bruce's ruling on two
 pasted passages ("Most of this seems to reiterate what's in the code.
 Strip it down to the essential observations.") and then "look through
 the rest of the chapter for similar issues"; 15 passages cut in
@@ -2546,6 +2600,18 @@ the rest of the chapter for similar issues"; 15 passages cut in
   `Chapters/` for a lead-in that ends on a result ("raises a ...:",
   "returns ...:", "fails:") found 21 others, each the rule form.
   Second chapter for the rule.
+- `47_Effects--Stateless_in_Practice` 2026-12-12, was Claude-written
+  (Opus 5.5, `84ccf19f`), found by the super-prose pass Bruce asked
+  for over "What Retry Cannot Judge". "At runtime three attempts
+  fetch the headline." stood under `retry_screened.py`, whose first
+  run carries three `#: feed: fetching` markers, and it echoed a
+  sentence above the listing ("Three attempts fetch the headline
+  three times"). -> "At runtime `retry()` behaves as it does without
+  `catch(NotInteresting)`." The replacement says what the markers
+  mean beside the run the paragraph above describes: the `catch()`
+  under `retry()` changes the type and leaves the run as it was. A
+  probe ran `retry(three)(research)` and `naive` under four pairs of
+  feed and library, and each pair printed the same lines.
 
 **Home.** CLAUDE.md (global, the "Prose beside a listing" bullet);
 deep-review (prose pass, "Restating"). Promoted on Bruce's ruling, the
@@ -3250,6 +3316,24 @@ the book-wide read that day (Opus agents, brief in
   needs:". The lead-in compared its listing with a `greet()` the
   chapter does not show. The condition frames that version and says
   what it decides.
+- Solutions `47_Effects--Stateless_in_Practice` 2026-12-12, was
+  Claude-written (Opus 5.5, `11473a0e`), found as a sibling of the
+  super-prose pass over chapter 47's "What Retry Cannot Judge". The
+  shape here is a recipe, not a listing walkthrough: "`catch()` the
+  failures that retrying cannot help, and convert each one to an
+  ordinary value, as `screened()` does ... `retry()` counts any
+  returned `Exception` as a failed attempt, so it retries the
+  `NotInteresting` that `catch()` returns. Then apply `retry()` to
+  what remains." The middle sentence says what happens under
+  `catch()` with no conversion, the version the commit was written to
+  warn against, and it stood unmarked between two steps of the
+  version that works. -> "so without the conversion it retries the
+  `NotInteresting` that `catch()` returns". A probe of
+  `retry(three)(catch(NotInteresting)(research))` under the `WEATHER`
+  feed confirms the claim: three fetches and a `RetryError` that
+  holds three `NotInteresting` errors. A sentence that gives the
+  reason for a step often describes the run without the step, so
+  read each reason inside a recipe for which version it is true of.
 
 **Home.** alternative (its own pass, `.claude/skills/alternative/SKILL.md`)
 | ambiguity (catalog and Accrued shapes) |
@@ -5759,6 +5843,24 @@ Claude-written (88d89eff), Bruce: "jumbled":
   clause's verb took the main clause's particle as well ("yields
   up"). A preposition phrase in place of the clause leaves one
   subject for both verbs.
+- `47_Effects--Stateless_in_Practice` 2026-12-12, was Claude-written
+  (Opus 5.5, `84ccf19f`), found by the super-prose pass Bruce asked
+  for over "What Retry Cannot Judge". A variant `[REL+AND]` cannot
+  see: the clause is a "which" clause between commas, it ends on a
+  noun, and "and then" follows. "Its body runs each attempt through
+  `catch_all()`, which turns every failure into a return value, and
+  then counts any returned `Exception` as a failed attempt." -> "`retry()`
+  runs each attempt through `catch_all()`, which turns every failure
+  into a return value. `retry()` then counts any returned `Exception`
+  as a failed attempt." The comma pair gives "counts" to "Its body",
+  but "then" continues the action the clause has just described, so
+  the reader gives the count to `catch_all()`. Which function counts
+  is the fact the paragraph exists to state, so each verb got its
+  subject. A scan of both trees with semantic line breaks joined
+  (`, which ..., and` and a verb in "-s") found nine other
+  sentences, none with "then". All nine were read and kept: three
+  are a series or a second subject, one disagrees in number, and in
+  the other five a short clause closes on its comma.
 
 **Home.** ambiguity (coordination entry, Accrued shapes) |
 `tools/sentence_shapes.py` `[REL+AND]` | this file.
@@ -6160,6 +6262,18 @@ edits to the chapter's opening:
   letter's gloss holds the word the letter stands for and the word
   the chapter uses for it afterward.
 
+7, `47_Effects--Stateless_in_Practice` 2026-12-12, was Claude-written
+(Opus 5.5, `84ccf19f`), found by the super-prose pass Bruce asked for
+over "What Retry Cannot Judge":
+- "`ty` reports the retried error as `RetryError[Unavailable |
+  NoArticle]`, with `NotInteresting` moved into the result" -> "`ty`
+  reports its error channel as `RetryError[Unavailable |
+  NoArticle]`". The chapter's name for that part of an Effect's type
+  is "the error channel", and "the retried error" was a new name for
+  it. The participle was also on the wrong noun: `retry()` retries a
+  function, and the error is what ends an attempt. The other half of
+  the sentence had the chapter's term, "the result".
+
 **Home.** antecedents (Accrued patterns) | super-prose (pass 5) |
 `[HEAD]` in `tools/sentence_shapes.py` since 2026-11-15, for sighting
 4's shape where the file rarely uses the head noun alone | this file.
@@ -6266,7 +6380,25 @@ Claude-written, Bruce: "??":
   tests can control", "its exceptions are ones the caller expects
   from the base"), unread.
 
-**Promotion.** Proposed: two chapters.
+3, `47_Effects--Stateless_in_Practice` 2026-12-12, the third chapter,
+was Claude-written (Opus 5.5, `84ccf19f`), found by the super-prose
+pass Bruce asked for over "What Retry Cannot Judge":
+- "The `RetryError` holds three `NotInteresting` errors, a type its
+  parameter leaves out." -> "The `RetryError` holds three
+  `NotInteresting` errors, whereas its type lists `Unavailable` and
+  `NoArticle`."
+- The no-pronoun form, as a trailing appositive: "a type its
+  parameter" is two noun phrases before any verb. "A type" renames
+  `NotInteresting` across a plural ("three ... errors"), "its
+  parameter" is the `RetryError`'s type parameter and the reader must
+  work that out, and "leaves out" makes the reader build the list
+  and remove a member. It is the straighten skill's "appositive
+  summary noun with a negative relative" ("a job no parameter can
+  do"). The repair states the second side of the contrast with its
+  own subject and a positive verb, and names what the type does
+  list (R65 supplied "whereas").
+
+**Promotion.** Proposed: three chapters.
 
 **Home.** straighten (Accrued patterns) | super-prose (pass 3) | this
 file.
@@ -6761,6 +6893,33 @@ construct's own (`send()` delivers, a function returns).
   `send()`. The stutter skill forbids a synonym for a technical term,
   and its test was not applied to a verb. The literal pass's list of
   figures has no entry for a plain verb with several plain senses.
+
+2, `47_Effects--Stateless_in_Practice` 2026-12-12, the second
+chapter, was Claude-written (Opus 5.5, `84ccf19f`), found by the
+super-prose pass Bruce asked for over "What Retry Cannot Judge" (the
+reading is Claude's; Bruce has not ruled on it):
+- The taught verb here is one the paragraph gave its own mechanism,
+  not the reference's: "counts any returned `Exception` as a failed
+  attempt". The next two sentences about that test varied it: "so
+  `retry()` treats it as a fresh failure" -> "so `retry()` counts all
+  three attempts as failed"; "`retry()` sees a success and stops
+  after one fetch" -> "`retry()` counts a `str` as a success and
+  stops after one fetch".
+- A reader who meets "counts", then "treats", then "sees" looks for
+  three things `retry()` does, and it does one: it matches the
+  returned value against `case Exception()`. With one verb, the
+  passage shows the one test applied to an exception and to a `str`.
+  R10 holds the figures in these sentences ("fresh", "sees").
+- Scale: with line breaks joined, 107 sentences in both trees have a
+  code span as the subject of "sees", "reads", or "treats" (8, 88,
+  and 11). The nine in chapter 47 and its Solutions file were read
+  and kept, most of them a function that reads data ("`archive()`
+  reads the clock twice") or a "treats X as Y" where no other verb
+  has been given for the act ("`handle()` treats the exhausted
+  script as the end of the program"). The others are unread.
+
+**Promotion.** Proposed: two chapters. The test would widen from an
+expression's verb to any verb the passage has given a mechanism.
 
 **Home.** literal (Accrued patterns) | super-prose (pass 1) | this
 file.
@@ -8242,6 +8401,50 @@ place and the adjective a relation to it ("reachable from the root",
   both trees) found one site, the kept form in chapter 44.
 
 **Home.** `ambiguity` (Accrued shapes) | this file.
+
+### C112. A listing inserted above a walkthrough takes its positional pointers: name the file
+
+**Test.** A commit adds a listing between an earlier listing and
+prose that reads the earlier one by position ("the third run", "the
+last call") or by a construct both listings hold ("the `match`",
+`outcome`). The prose is unchanged, so every check stays quiet: a
+judged keep in `tools/data/positional_refs_baseline.txt` is keyed by
+its sentence, and the sentence is the same. Each pointer now has the
+new listing as its nearest candidate. After adding a listing, or
+moving a section, read the prose from the new listing down to the
+next listing for an ordinal, a count, or a definite construct, and
+give each one its file: "the third run of `retrying.py`".
+`uv run tip positional CH=NN ARGS=--all` prints the judged keeps with
+their line numbers, so the ones below the new listing can be read.
+
+**Keep when.** The pointer is a name the new listing lacks
+("`retried` is:", under a listing with no `retried`), so one
+candidate remains.
+
+**Sightings.** 1, `47_Effects--Stateless_in_Practice` 2026-12-12,
+was Claude-written (Opus 5.5, `84ccf19f`), found by the super-prose
+pass Bruce asked for over "What Retry Cannot Judge" (the reading is
+Claude's; Bruce has not ruled on it):
+- `84ccf19f` added `retry_screened.py` to "What Retry Cannot Judge".
+  The next section, "What Retry Does to the Signature", reads
+  `retrying.py`, which the commit left one listing further up: "so
+  the third run catches `RetryError` rather than `Crashed`" -> "so
+  the third run of `retrying.py` catches `RetryError` rather than
+  `Crashed`"; "The third run counts them there, after the `match`
+  narrows `outcome`" -> "The third run of `retrying.py` counts them
+  there, ...". `retry_screened.py` has two runs, and an `outcome`, a
+  `match`, and a `RetryError` of its own.
+- Why the checks were quiet: both sentences were `count+unit` keeps
+  in the positional baseline, and the commit changed neither. It
+  added two entries to that baseline for its own sentences, so the
+  check ran and printed nothing about these.
+- The commit also put the new listing ahead of the section that
+  explains `RetryError[...]`, the `Time()` in `supply()`, and
+  `outcome.args[0]`, all of which the new listing uses. Section order
+  is a teaching-pass matter and went into the report.
+
+**Home.** antecedents (Accrued patterns) | super-prose (pass 5) |
+`tools/PROSE_CHECKS.md` (`tip positional`) | this file.
 
 ## Retired
 

@@ -706,7 +706,6 @@ Chapters/47_Effects--Stateless_in_Practice.md	[CAN] The handler answering it is 
 Chapters/47_Effects--Stateless_in_Practice.md	[CAN] The program reads something from outside, and each reading can differ from the last.
 Chapters/47_Effects--Stateless_in_Practice.md	[CAN] The reclaiming can come after an CODE clause around CODE has handled the exception and finished.
 Chapters/47_Effects--Stateless_in_Practice.md	[CAUS] Need Dependencies shows: That error is the CODE that Dependencies That Need Dependencies shows in full.
-Chapters/47_Effects--Stateless_in_Practice.md	[CAUS] let CODE take: Retry what can change between attempts, and let CODE take out a deterministic failure before it reaches CODE.
 Chapters/47_Effects--Stateless_in_Practice.md	[CAUS] make version fail: Then make each version fail with an undeclared exception type and compare what the type checker reports for each.
 Chapters/47_Effects--Stateless_in_Practice.md	[CAUS] needs Concurrency describes: Processes re-import the module, so the driver needs the CODE guard Concurrency describes.
 Chapters/47_Effects--Stateless_in_Practice.md	[HEAD] channel: CODE must specify what the channel holds at the point of decoration, and after CODE that is CODE, not CODE.

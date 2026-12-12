@@ -61,7 +61,19 @@ each pass hands the next one less to do.
    not "take", "get", or "receive" one ("the `await` expression
    takes that value" -> "evaluates to that result", C77), and a
    rewrite never swaps a taught verb or a noun already in the
-   sentence for a variation. A feature does not "reach" a version
+   sentence for a variation. The verb a passage gives its own
+   mechanism is a taught verb too: after "`retry()` then counts any
+   returned `Exception` as a failed attempt", the later steps are
+   "counts all three attempts as failed" and "counts a `str` as a
+   success", where the draft had "treats it as a fresh failure" and
+   "sees a success" (C77 sighting 2 and R10, chapter 47). Grep the
+   scope for `(sees|reads|treats)` after a code span, and keep a
+   function that reads data and a "treats X as Y" where the passage
+   has given the act no other verb. An adjective that stands for a
+   test names the test ("return an ordinary value" -> "return a value
+   that is not an exception", where `retry()` tests
+   `case Exception()` and the chapter calls a caught exception a
+   value, R10). A feature does not "reach" a version
    ("`yield from`, which reached Python 3.3 in 2012" -> "adopted in
    Python 3.3 (2012)", C87): grep the scope for
    `reach(ed|es)? (Python|[0-9])`. A check is not the act it checks
@@ -253,7 +265,12 @@ each pass hands the next one less to do.
    success case after the failure case). Each starts a paragraph,
    even at one sentence. A sentence written for a statement the
    listing gained is placed by this test, never appended to the
-   paragraph already there. A "then" in a walkthrough that already
+   paragraph already there. A lead-in written for a listing the
+   section gained is placed the same way: "Retry what can change
+   between attempts." closed chapter 47's `WEATHER` paragraph, and
+   the lead-in to `retry_screened.py` had been added on the next
+   line, so the lead-in got a paragraph (R29). A "then" in a
+   walkthrough that already
    narrates in order is read without the word and cut when the order
    survives ("The bare `raise` then re-raises" -> "The bare `raise`
    re-raises", C65); no tool lists it, so grep the scope for `then`.
@@ -487,7 +504,17 @@ each pass hands the next one less to do.
    usually reserved for actual test files" -> "the call to `greet()`
    binds the Effects ..., so `greet()` runs without the console",
    C104). Read the filename under each "the test" and each "checks";
-   the condition sense and a test in general stay.
+   the condition sense and a test in general stay. A listing that a
+   commit inserts above a walkthrough takes the walkthrough's
+   positional pointers ("so the third run catches `RetryError`",
+   written for `retrying.py`, stood under `retry_screened.py` once
+   chapter 47 gained that listing -> "the third run of
+   `retrying.py`", C112). No check reports it, since a judged keep
+   is keyed by its sentence and the sentence is unchanged. After a
+   listing is added or a section moved, run
+   `tip positional CH=NN ARGS=--all` and read the hits from the new
+   listing down to the next listing; a name the new listing lacks
+   stays.
 6. `ambiguity`: every sentence that counts, compares, coordinates,
    modifies, or limits keeps one reading. A list of what two things
    share ("has `send()`, `throw()`, and `close()`, as a generator
@@ -548,7 +575,16 @@ each pass hands the next one less to do.
    `\b(stop|start|end|run|close|open|resume|return|finish|move|change|fail)e?s? (and|or|then) \w+`
    and read each line; a first verb meant with no object ("the
    script runs and prints") and a set pair ("opens and closes a
-   file") stay. A bare "frame" in a passage with a generator's
+   file") stay. A "which" clause between commas, then "and then" and
+   a verb, is `[REL+AND]`'s fault in a form the survey cannot see
+   ("runs each attempt through `catch_all()`, which turns every
+   failure into a return value, and then counts any returned
+   `Exception`" -> two sentences with `retry()` as the subject of
+   each, C59): "then" continues the clause, so the reader gives the
+   second verb to the clause's subject. Grep the scope for `, which`
+   and read on to the next `, and`; keep a short clause that closes
+   on its comma with no "then".
+   A bare "frame" in a passage with a generator's
    execution frame and a call's stack frame says which kind it is
    (Bruce: "clarify what kind of frame this paragraph references",
    R68): grep the scope for `\bframes?\b`. A time word on a standing
@@ -662,6 +698,13 @@ each pass hands the next one less to do.
     generator per state, the state that takes the money ends with
     `return selecting(amount)`"), with "In that design" on the
     sentence that continues it.
+    A reason given inside a recipe is read for which version it is
+    true of: a sentence that says why a step is needed describes the
+    run without the step ("convert each one ..., as `screened()`
+    does. `retry()` counts any returned `Exception` as a failed
+    attempt, so it retries the `NotInteresting` that `catch()`
+    returns. Then apply `retry()` ..." -> "so without the conversion
+    it retries ...", Solutions 47, R57).
     It runs after the passes above because a split or a reframed
     sentence can strand an alternative's continuation from its
     opener, and before `stutter`, since a frame is new words.

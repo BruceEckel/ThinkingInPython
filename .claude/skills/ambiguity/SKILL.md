@@ -538,3 +538,26 @@ Shapes Bruce flags that the catalog above did not name, dated, with the sentence
   The three sibling sites, fixed the same day at his request, each
   took "that", since each verb fits its noun ("the mechanics that
   this section uses").
+- 2026-12-12, chapter 47: a "which" clause between commas, then "and
+  then" and a verb.
+  "Its body runs each attempt through `catch_all()`, which turns
+  every failure into a return value, and then counts any returned
+  `Exception` as a failed attempt" (written by Opus 5.5, found by the
+  super-prose pass Bruce asked for; the reading is Claude's).
+  The comma pair gives "counts" to "Its body", and "then" continues
+  the action the clause has just described, so the reader gives the
+  count to `catch_all()`. Which function counts is the paragraph's
+  point.
+  `[REL+AND]` is quiet: the clause ends on a noun, behind a comma.
+  Give each verb its subject: "`retry()` runs each attempt through
+  `catch_all()`, which turns every failure into a return value.
+  `retry()` then counts any returned `Exception` as a failed
+  attempt."
+  Grep the scope for `, which` and read on to the next `, and`.
+  Keep a short clause that closes on its comma with no "then"
+  ("`catch()` removes the error from the error type parameter, which
+  becomes `Never`, and adds it to the result type parameter"), a
+  series inside the clause, and a second verb whose number differs.
+  The scan of both trees that day found nine other sentences, all
+  kept.
+  C59 in `bruce_edit_db.md`.

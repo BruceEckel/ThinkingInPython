@@ -217,6 +217,10 @@ and it becomes part of every future pass.
   A sentence after it starts a new paragraph, even a single sentence
   ("The second booking receives no `throw()`, ...", which walks another generator).
   The usual cause is a sentence written for a statement the listing gained and appended to the paragraph already there.
+  A lead-in written for a listing the section gained has the same cause
+  (chapter 47, 2026-12-12, written by Opus 5.5 and read at Bruce's request):
+  "Retry what can change between attempts." concluded the `WEATHER` paragraph,
+  and the lead-in to `retry_screened.py` followed it on the next line, so the lead-in got a paragraph.
   A pronoun or "This" that opens the new paragraph gets its noun,
   since its antecedent now sits in the paragraph before.
   The break is often not the whole fix

@@ -1646,8 +1646,9 @@ so `topic_of()` raises `NotInteresting` on every attempt, deterministically.
 `retry()` treats that failure like one worth retrying.
 Three attempts fetch the headline three times and collect three identical `NotInteresting` errors in the `RetryError`.
 Retry what can change between attempts.
-To keep a deterministic failure away from `retry()`,
-`catch()` it inside a function of your own and return an ordinary value in its place:
+
+To end the retry at a deterministic failure,
+catch that failure inside a function of your own and return a value that is not an exception:
 
 ```python
 # retry_screened.py
@@ -1691,22 +1692,21 @@ print(run(env(retry(three)(screened))()))
 
 `naive` puts `catch()` directly under `retry()`.
 Its type describes a retry over the other two failures:
-`ty` reports the retried error as `RetryError[Unavailable | NoArticle]`,
+`ty` reports its error channel as `RetryError[Unavailable | NoArticle]`,
 with `NotInteresting` moved into the result.
-At runtime three attempts fetch the headline.
+At runtime `retry()` behaves as it does without `catch(NotInteresting)`.
 The `RetryError` holds three `NotInteresting` errors,
-a type its parameter leaves out.
+whereas its type lists `Unavailable` and `NoArticle`.
 
-The mismatch comes from the way `retry()` reads an attempt.
-Its body runs each attempt through `catch_all()`,
-which turns every failure into a return value,
-and then counts any returned `Exception` as a failed attempt.
-`catch()` also returns the `NotInteresting` it takes out,
-so `retry()` treats it as a fresh failure.
+`retry()` runs each attempt through `catch_all()`,
+which turns every failure into a return value.
+`retry()` then counts any returned `Exception` as a failed attempt.
+In `naive`, each attempt returns the `NotInteresting` that `catch()` catches,
+so `retry()` counts all three attempts as failed.
 
-`screened()` returns a `str` in place of the `NotInteresting`,
-the message `report()` gives for that failure in `scenarios.py`.
-`retry()` sees a success and stops after one fetch.
+In place of the `NotInteresting`, `screened()` returns a `str`,
+the message that `report()` in `scenarios.py` returns for that failure.
+`retry()` counts a `str` as a success and stops after one fetch.
 
 ### What Retry Does to the Signature
 
@@ -1723,7 +1723,7 @@ Under `reveal_type()`, `retried` is:
 
 `retry()` changes the signature in three visible ways.
 The error becomes `RetryError[Crashed]`,
-so the third run catches `RetryError` rather than `Crashed`.
+so the third run of `retrying.py` catches `RetryError` rather than `Crashed`.
 `Async` appears because waiting between attempts is asynchronous.
 And `Need[Time]` appears, so `supply()` gains a `Time()`.
 Retrying needs a clock, and the signature says so.
@@ -1750,7 +1750,7 @@ but `retry()` builds one as `RetryError(tuple(errors))`,
 which leaves that attribute unset.
 The collected failures therefore sit in `outcome.args[0]`,
 and `outcome.errors` raises `AttributeError`.
-The third run counts them there,
+The third run of `retrying.py` counts them there,
 after the `match` narrows `outcome` from `str | RetryError` to the error.
 
 ### `repeat()` and `memoize()`
@@ -2313,8 +2313,9 @@ The library has `retry()` and `repeat()`.
 with no exponential backoff and no jitter.
 `retry()` retries every declared error alike,
 with no way to specify the one worth retrying.
-To keep one error out of the retry,
-convert it to an ordinary value before `retry()` sees it, as `screened()` does.
+To end the retry at a deterministic failure,
+convert that failure to a value that is not an exception,
+as `screened()` does in [What Retry Cannot Judge](#what-retry-cannot-judge).
 Stateless provides no timeout, `race`, fallback combinator, or finalizer.
 The missing `race` rules out the hedging strategy that races a delayed second request.
 

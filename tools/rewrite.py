@@ -278,6 +278,32 @@ fails `ty`). Two things to read an Opus alternative diff for: a
 frame put on a general fact that is true of the listing too, and a
 "would" that drifts into the sentences after the conditional, where
 the standing fact should be in the present.
+
+2026-12-12: the first read of prose Opus 5.5 wrote unaided, not a
+rewrite pass and not an A/B. Opus 5.5, as the session model, wrote
+chapter 47's retry_screened.py passage (84ccf19f, twelve sentences in
+"What Retry Cannot Judge" and the closing section) and five lines of
+Solutions 47 exercise 7 (11473a0e). The facts were right: a probe and
+the Stateless source confirmed every claim. A Fable super-prose pass
+at Bruce's request changed ten of the twelve sentences and two of
+the five lines. Of the three faults the 2026-09-25 note says to look
+for, one appeared:
+  added "only"s        none
+  two-fact splits      none (one sentence restated the #: markers)
+  figures              in five of the twelve sentences: "keep a
+                       failure away from retry()", "the way retry()
+                       reads an attempt", "a fresh failure", "sees a
+                       success", "before retry() sees it"
+Four more shapes, each with a rule in bruce_edit_db.md: a verb varied
+across three sentences for one test (counts, treats, sees; C77), a
+new name for a thing the chapter had named ("the retried error" for
+the error channel; C67), a lead-in appended to the paragraph above
+(R29), and a reason inside a recipe that was true of the version the
+recipe replaces (R57). The commit also left two positional pointers
+in the next section aimed at the listing it had inserted above them
+(C112). So prose Opus 5.5 writes with a listing change gets a
+literal read and a read of the prose below the new listing before it
+is called done; its claims held up.
 """
 
 # How many chapters run at once in parallel mode. Each is a live

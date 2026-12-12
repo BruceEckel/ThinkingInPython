@@ -481,3 +481,29 @@ and it becomes part of every future pass.
   or construction, the reference's own verb.
   Grep the scope for `intercept`.
   R73 in `bruce_edit_db.md`.
+- **A mechanism keeps the verb the passage gave it.**
+  "`retry()` then counts any returned `Exception` as a failed
+  attempt", and then, two and four sentences on, "so `retry()` treats
+  it as a fresh failure" and "`retry()` sees a success and stops
+  after one fetch" (2026-12-12, chapter 47's "What Retry Cannot
+  Judge", written by Opus 5.5 and read at Bruce's request; the
+  reading is Claude's).
+  The three verbs are one act: `retry()` matches the returned value
+  against `case Exception()`. A reader who meets three verbs looks
+  for three acts, and "sees" and "fresh" are figures besides.
+  Repeat the passage's verb at each later step: "so `retry()` counts
+  all three attempts as failed", "`retry()` counts a `str` as a
+  success and stops after one fetch".
+  "Perception standing for verification" above speaks of the type
+  checker. This is the same figure for a runtime function, at the
+  step the passage exists to explain.
+  Keep "sees" for a function that receives values ("`drive()` sees
+  two requests"), "reads" for one that reads data ("`archive()`
+  reads the clock twice"), and "treats X as Y" where the passage has
+  given the act no other verb.
+  Grep the scope for `(sees|reads|treats)` after a code span.
+  The same passage had an adjective standing for the test: "return an
+  ordinary value in its place" became "return a value that is not an
+  exception", since the chapter calls a caught exception a value and
+  "ordinary" excluded nothing a reader could name.
+  C77 (sighting 2) and R10 in `bruce_edit_db.md`.

@@ -1190,10 +1190,10 @@ ZIO provides that retry as `retryWhile`, which takes a predicate on the error.
 
 In Stateless, a selective retry means narrowing the channel first.
 `catch()` the failures that retrying cannot help,
-and convert each one to an ordinary value,
+and convert each one to a value that is not an exception,
 as `screened()` does in [What Retry Cannot Judge](../../Chapters/47_Effects--Stateless_in_Practice.md#what-retry-cannot-judge).
 `retry()` counts any returned `Exception` as a failed attempt,
-so it retries the `NotInteresting` that `catch()` returns.
+so without the conversion it retries the `NotInteresting` that `catch()` returns.
 Then apply `retry()` to what remains.
 That narrowing takes more machinery than a predicate,
 and the converted value becomes part of the result type.

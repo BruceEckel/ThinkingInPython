@@ -511,3 +511,22 @@ and it becomes part of every future pass.
   `(from|of|to|on) what \S+ \S+ (calls|raises|returns|yields|performs)`.
   "What X does" stays: "does" has no noun.
   R69 in `bruce_edit_db.md`.
+- 2026-12-12, chapter 47: a listing inserted above a walkthrough
+  takes the walkthrough's positional pointers.
+  "The error becomes `RetryError[Crashed]`, so the third run catches
+  `RetryError` rather than `Crashed`" was written when `retrying.py`
+  was the listing above it. Commit `84ccf19f` (Opus 5.5) added
+  `retry_screened.py` between the two, a listing with runs, an
+  `outcome`, a `match`, and a `RetryError` of its own, and the
+  sentence did not change (found by the super-prose pass Bruce asked
+  for; the reading is Claude's).
+  It is the position-pointer entry above ("anything further names
+  the file"), reached with no edit to the sentence: "the third run
+  of `retrying.py`", at both sites in the section.
+  `tip positional` was quiet, because a judged keep is keyed by its
+  sentence and the sentence was the same.
+  After a listing is added or a section is moved, run
+  `tip positional CH=NN ARGS=--all` and read the hits from the new
+  listing down to the next listing.
+  Keep a name the new listing lacks ("`retried` is:").
+  C112 in `bruce_edit_db.md`.

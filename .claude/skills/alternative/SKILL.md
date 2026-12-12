@@ -235,3 +235,21 @@ general facts as alternatives; the sweep's rate was 0 to 4 a chapter.
   `StopAsyncIteration`.
   For each sentence about another listing, ask what the listing on
   the page does in each place the sentence mentions, and write it.
+- 2026-12-12, Solutions 47 exercise 7: a reason inside a recipe that
+  is true of the version without the step.
+  "`catch()` the failures that retrying cannot help, and convert each
+  one to an ordinary value, as `screened()` does ... `retry()` counts
+  any returned `Exception` as a failed attempt, so it retries the
+  `NotInteresting` that `catch()` returns. Then apply `retry()` to
+  what remains." (the middle sentence written by Opus 5.5; found as
+  a sibling of the pass over chapter 47's "What Retry Cannot Judge";
+  the reading is Claude's).
+  The middle sentence gives the reason for the conversion, and the
+  reason is what happens with `catch()` and no conversion. Between
+  two imperative steps it read as the recipe's own result.
+  The frame is a condition inside the sentence: "so without the
+  conversion it retries the `NotInteresting` that `catch()` returns".
+  The pass's read is of paragraphs under a listing. This one is under
+  a solution's closing advice, so read each sentence there that
+  explains why a step is needed, and ask which version it describes.
+  R57 in `bruce_edit_db.md`.
