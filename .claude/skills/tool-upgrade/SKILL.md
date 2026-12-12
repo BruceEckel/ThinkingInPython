@@ -482,7 +482,9 @@ Moved from `CLAUDE.md`, which keeps the rule that you never start an upgrade you
   `PANDOC_VERSION` in `.github/workflows/ci.yml` followed it to 3.14,
   and `tip preview-check` passed on the site built with it. A session
   started before the move keeps the old PATH, so it finds no `pandoc`
-  until it restarts.
+  until it restarts. Since that day `tip tools-check-full` notes a
+  pandoc under Program Files on Windows and prints the per-user move,
+  so another machine learns of it at its next check.
   **Sweep `Solutions/` for quoted diagnostics too, not just `Chapters/`.**
   The 2026-09-02 exercise pass found ten stale `ty` quotes, every one of
   them in `Solutions/` and not one in `Chapters/`: wrong line numbers,

@@ -31,13 +31,17 @@ with. The two must match, because `tip preview-check` tests the site
 locally and CI no longer does (since 2026-10-24). A mismatch prints a
 note asking for the pin to be updated. It is a reminder, so it leaves
 the exit status alone: a pandoc upgrade on this machine is fine, as
-long as the pin follows it.
+long as the pin follows it. On Windows it also notes a pandoc
+installed per machine, under Program Files, which winget's silent
+upgrade cannot replace, and prints the one-time move to a per-user
+install (`pandoc_scope_note()`).
 
 Usage:
     python -m tools.check_tools         # basic tier
     python -m tools.check_tools --full  # basic + site/prose tools
 """
 import argparse
+import os
 import platform
 import re
 import shutil
@@ -49,6 +53,7 @@ from pathlib import Path
 
 from tools.config import ROOT
 from tools.repo import run_capture
+from tools.upgrade_tools import PER_USER_FIX
 
 # The package managers a machine can have. `winget` is Windows, `brew`
 # is macOS or Linuxbrew, `apt` is the Debian family. A tool with no
@@ -237,6 +242,26 @@ def pandoc_pin_note(version_line: str, pinned: str | None) -> str | None:
             f"deployed site is the one tip preview-check tests.")
 
 
+def pandoc_scope_note(exe: str | None,
+                      machine_dirs: list[str]) -> str | None:
+    """A note when pandoc is installed per machine on Windows, else None.
+
+    A per-machine MSI under Program Files cannot be removed by winget's
+    silent upgrade, so every `tip tools-upgrade` fails on it with 1603
+    (the 2026-12-11 record in the tool-upgrade skill). The note prints
+    the one-time move to a per-user install.
+    """
+    if exe is None:
+        return None
+    path = Path(exe).resolve()
+    if not any(path.is_relative_to(Path(d)) for d in machine_dirs if d):
+        return None
+    fix = PER_USER_FIX.format(winget_id="JohnMacFarlane.Pandoc")
+    return (f"note: pandoc is installed per machine ({path.parent}), so "
+            f"winget cannot upgrade it without administrator rights.\n"
+            f"{fix}")
+
+
 def install_hint(name: str) -> str:
     """The install command for tool `name` on this machine, for a
     tool's own error message to print."""
@@ -309,6 +334,12 @@ def main(argv: list[str] | None = None) -> int:
             note = pandoc_pin_note(version, ci_pandoc())
             if note:
                 notes.append(note)
+            if sys.platform == "win32":
+                note = pandoc_scope_note(shutil.which("pandoc"), [
+                    os.environ.get("ProgramFiles", ""),
+                    os.environ.get("ProgramFiles(x86)", "")])
+                if note:
+                    notes.append(note)
         if version is not None and tool.too_old(version):
             want = ".".join(map(str, tool.minimum))
             print(f"  {tool.name:<{width}}  OLD      {version} "

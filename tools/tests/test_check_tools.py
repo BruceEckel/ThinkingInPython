@@ -97,6 +97,19 @@ def test_the_repo_workflow_pins_a_pandoc():
     assert check_tools.ci_pandoc() is not None
 
 
+def test_pandoc_scope_note_only_for_a_machine_install(tmp_path):
+    machine = tmp_path / "Program Files"
+    user = tmp_path / "AppData" / "Local"
+    in_machine = str(machine / "Pandoc" / "pandoc.exe")
+    in_user = str(user / "Pandoc" / "pandoc.exe")
+    dirs = [str(machine), ""]
+    assert check_tools.pandoc_scope_note(None, dirs) is None
+    assert check_tools.pandoc_scope_note(in_user, dirs) is None
+    note = check_tools.pandoc_scope_note(in_machine, dirs)
+    assert note is not None
+    assert "per machine" in note and "--scope user" in note
+
+
 def test_pandoc_pin_note_only_on_a_mismatch():
     assert check_tools.pandoc_pin_note("pandoc 3.12.1", "3.12.1") is None
     assert check_tools.pandoc_pin_note("pandoc 3.12.1", None) is None
