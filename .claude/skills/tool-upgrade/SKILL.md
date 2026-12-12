@@ -575,7 +575,20 @@ Moved from `CLAUDE.md`, which keeps the rule that you never start an upgrade you
   version string, so no grep finds them: `fork()` running `run()` in
   the worker with no `try`/`except`, `supply()` answering a `Need` with
   the first matching instance, `Async` being one more Ability, no
-  defect channel. The absence claims are the exception, and a release
+  defect channel. Before those agents, rerun the five programs in
+  `tools/data/stateless_probes/` (its `README.md` has the commands
+  and each probe's expected output and revealed types, recorded on
+  2026-12-12 under 0.6.1). They test what chapter 47 and Solutions 47
+  say about combining `retry()`, `repeat()`, `catch()`, `catch_all()`,
+  and `fork()`, combinations no listing runs, and they came from the
+  2026-12-12 combinator audit, which found chapter 47's
+  catch-before-retry advice false on 0.6.1. A changed result is a
+  sentence to reread, named in the probe's header comment. If
+  `retry_returned_exception.py` stops raising its `RetryError`, the
+  upstream bug is fixed: `retry_screened.py`'s marker changes and
+  `tip verify` rewrites it without failing, so chapter 47's "What
+  Retry Cannot Judge" and Solutions 47 exercise 7 must be rewritten
+  in the same commit. The absence claims are the exception, and a release
   falsifies one by adding the thing: `grep -n "Stateless has no\|Stateless
   provides no" Chapters/4[67]*` finds them (nine on 2026-09-17: no
   registration, no container, no scoping mechanism, no defect channel,
