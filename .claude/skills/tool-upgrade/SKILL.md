@@ -423,9 +423,56 @@ Moved from `CLAUDE.md`, which keeps the rule that you never start an upgrade you
   decorator are still reported). Both sentences were reworded. Keep
   the "FALSE (both versions)" verdict in the next brief. winget's pandoc
   uninstall failed with 1603 again, so pandoc stays at 3.12.1 with
-  3.14 available. `ty check tools` prints one error under both
+  3.14 available. `ty check tools` printed one error under both
   versions, `unsupported-operator` at `tools/tests/test_serve.py:282`,
-  which no gate reads.
+  which no gate reads; commit 42f31831 fixed it the same day, and
+  `ty check tools` has been clean since.
+  The 0.0.107 to 1.4.0 upgrade (2026-12-11, with uv 0.13.9 to
+  0.13.14, ruff 0.17.6 to 0.17.7, and hypothesis 6.170.17 to
+  6.173.2; Python, pyright, and the other libraries unchanged) was the
+  first across `ty`'s 1.0 line, and it was quiet. 1.0.0 changed the
+  versioning policy, not the semantics: a patch release fixes bugs
+  alone, and a minor release may add new type errors, so from here a
+  minor bump is the one to read closely. `tip sweep` green on both
+  trees, `tip unused-ignores` clean, `tip check output-check` clean,
+  the pyright delta empty, and 43 of 43 quoted diagnostics a MATCH.
+  The heading diff of `ty explain rule` showed three renames:
+  `unused-awaitable` to `unused-coroutine` (1.4.0),
+  `ignore-comment-unknown-rule` to `unknown-rule-in-ignore-comment`
+  (0.0.109), and `mismatched-type-name` split into eight
+  `mismatched-*-name` rules, one per construct (0.0.108; the enum and
+  named-tuple rules are off by default). The heading diff also lists
+  each rule's example headings ("# Also fine", "# error: ..."), so
+  read the added names against the rule list, not as rules. One
+  sentence named an old rule, chapter 46's "`ty` reports an
+  `unused-awaitable` warning" for a `run_async()` call left without
+  `await`; it now names `unused-coroutine`. The warning fires on any
+  un-awaited coroutine expression statement, in a synchronous
+  function, an `async def`, or at module level, so the sentence's "in
+  synchronous code" is one case of it and still true. All 13 pinned
+  probes HOLD, byte-identical apart from a stub line number in an
+  `info:` note, with `record(cls)` still mistyped (one report-only
+  Opus agent, about 130k tokens, three and a half minutes, brief in
+  `build/upgrade-2026-12-11/PROBES.md` while that directory lasts).
+  The four-band "cannot, misses, accepts" read (`claims.py` from
+  2026-11-20, 197 lines; four Opus agents, 133k to 172k tokens, three
+  to five minutes each, brief in `CLAIMS-BRIEF.md` beside it) found
+  every sentence true under both versions, and no sentence false under
+  both. Two results worth keeping. A `@dataclass_transform` class's
+  `__init__` now reveals as `(self: Q, /, x: int) -> None`, with a
+  `/` after `self` that 0.0.107 omitted; no diagnostic moved, and no
+  quote in the book shows the old form. And the 1.0.0 changelog's
+  "return type inference for unannotated functions" does not show
+  under this repo's config: `def g(): return "a"` still reveals
+  `-> Unknown`, so chapter 08's and Solutions 47's sentences about
+  an unannotated return stand. Re-probe that one on each upgrade,
+  since a config default that turns it on would falsify them. Then
+  `tip version-pins ARGS=--write` bumped the ten pins. Two traps. The
+  agents shared the session scratchpad, and two wrote a helper named
+  `both.sh` there and overwrote each other's; the next brief names a
+  scratch directory per agent under `build/upgrade-<date>/out/`. And
+  winget's pandoc uninstall failed with 1603 again, so pandoc stays at
+  3.12.1 with 3.14 available.
   **Sweep `Solutions/` for quoted diagnostics too, not just `Chapters/`.**
   The 2026-09-02 exercise pass found ten stale `ty` quotes, every one of
   them in `Solutions/` and not one in `Chapters/`: wrong line numbers,
