@@ -1,0 +1,5 @@
+$ uv run python bank_flaky.py
+read: server down
+read 100
+wrote 40
+40

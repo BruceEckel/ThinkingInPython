@@ -5,6 +5,7 @@ which subtracts an amount from a balance stored in the file `balance.txt`.
 `bank.py` holds the impure version.
 `bank_effects.py` holds the same function on [Stateless](https://github.com/suned/stateless).
 `bank_retry.py` imports that `withdraw()` unchanged and wraps it in a retry policy.
+`bank_flaky.py` adds `ConnectionError` to the failures `withdraw()` declares, so `retry()` can recover from it.
 
 ## Files
 
@@ -21,7 +22,9 @@ which subtracts an amount from a balance stored in the file `balance.txt`.
 | `test_output.txt` | Two runs of those tests with the same two passes | Stateless Makes Testing Deterministic |
 | `bank_retry.py` | A `PendingDeposit` account whose balance reads 50 and then 100, and `withdraw()` wrapped in `retry()` | |
 | `retry_output.txt` | A run of `bank_retry.py` in which the first try fails and the second succeeds | |
-| `record.sh` | The script that regenerates the four transcripts | |
+| `bank_flaky.py` | A `FlakyAccount` whose first `read()` raises a `ConnectionError`, and `withdraw_remote`, which declares that failure, wrapped in `retry()` | |
+| `flaky_output.txt` | A run of `bank_flaky.py` in which the second try succeeds after the server comes back | |
+| `record.sh` | The script that regenerates the five transcripts | |
 | `pyproject.toml`, `uv.lock` | Stateless 0.6.1, pytest 9.2.0, and `ty` 0.0.107 on Python 3.15 | |
 
 ## Commands
@@ -35,6 +38,7 @@ The folder is a uv project of its own, separate from the book's.
 | `uv run pytest test_bank.py` | Runs the impure test, which needs a `balance.txt` that holds `100` |
 | `uv run python bank_demo.py` | Calls `withdraw(60)` twice against `balance.txt` |
 | `uv run python bank_retry.py` | Withdraws 60 from a `PendingDeposit`, with up to three tries one second apart |
+| `uv run python bank_flaky.py` | Withdraws 60 from a `FlakyAccount`, with the same retry policy |
 | `uv run python reset.py` | Writes `100` to `balance.txt` and prints `balance.txt holds 100` |
 | `uv run ty check` | Type-checks every file |
 
@@ -62,7 +66,7 @@ Step 2 leaves `40` in the file, so run step 1 before each rehearsal.
 
 ## Transcripts
 
-`bash record.sh` regenerates all four transcripts and removes `balance.txt` when it finishes.
+`bash record.sh` regenerates all five transcripts and removes `balance.txt` when it finishes.
 Each `$` line in a transcript is a command the script runs.
 
 | Transcript | Records |
@@ -71,6 +75,7 @@ Each `$` line in a transcript is a command the script runs.
 | `test_output.txt` | `uv run pytest -v --no-header` twice |
 | `impure_test_output.txt` | `uv run pytest test_bank.py -v --no-header` twice against one `balance.txt`, with no reset between the runs |
 | `retry_output.txt` | `uv run python bank_retry.py` once |
+| `flaky_output.txt` | `uv run python bank_flaky.py` once |
 
 A new recording changes the elapsed times that pytest reports.
 Every other line stays the same.
