@@ -1,0 +1,5 @@
+$ uv run python bank_retry.py
+read 50
+read 100
+wrote 40
+40

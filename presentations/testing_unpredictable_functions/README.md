@@ -4,6 +4,7 @@ The presentation uses one example, `withdraw()`,
 which subtracts an amount from a balance stored in the file `balance.txt`.
 `bank.py` holds the impure version.
 `bank_effects.py` holds the same function on [Stateless](https://github.com/suned/stateless).
+`bank_retry.py` imports that `withdraw()` unchanged and wraps it in a retry policy.
 
 ## Files
 
@@ -18,7 +19,9 @@ which subtracts an amount from a balance stored in the file `balance.txt`.
 | `bank_effects.py` | The `Account` class that wraps the file, and `withdraw()` with `Need[Account]` and `InsufficientFunds` in its type | Stateless: An Effect Management System for Python; Converting the Impure Function to use Effects |
 | `test_bank_effects.py` | Two tests that supply an in-memory `FakeAccount` | Stateless Makes Testing Deterministic |
 | `test_output.txt` | Two runs of those tests with the same two passes | Stateless Makes Testing Deterministic |
-| `record.sh` | The script that regenerates the three transcripts | |
+| `bank_retry.py` | A `PendingDeposit` account whose balance reads 50 and then 100, and `withdraw()` wrapped in `retry()` | |
+| `retry_output.txt` | A run of `bank_retry.py` in which the first try fails and the second succeeds | |
+| `record.sh` | The script that regenerates the four transcripts | |
 | `pyproject.toml`, `uv.lock` | Stateless 0.6.1, pytest 9.2.0, and `ty` 0.0.107 on Python 3.15 | |
 
 ## Commands
@@ -31,6 +34,7 @@ The folder is a uv project of its own, separate from the book's.
 | `uv run pytest` | Runs the two Stateless tests and skips `test_bank.py` |
 | `uv run pytest test_bank.py` | Runs the impure test, which needs a `balance.txt` that holds `100` |
 | `uv run python bank_demo.py` | Calls `withdraw(60)` twice against `balance.txt` |
+| `uv run python bank_retry.py` | Withdraws 60 from a `PendingDeposit`, with up to three tries one second apart |
 | `uv run python reset.py` | Writes `100` to `balance.txt` and prints `balance.txt holds 100` |
 | `uv run ty check` | Type-checks every file |
 
@@ -58,7 +62,7 @@ Step 2 leaves `40` in the file, so run step 1 before each rehearsal.
 
 ## Transcripts
 
-`bash record.sh` regenerates all three transcripts and removes `balance.txt` when it finishes.
+`bash record.sh` regenerates all four transcripts and removes `balance.txt` when it finishes.
 Each `$` line in a transcript is a command the script runs.
 
 | Transcript | Records |
@@ -66,6 +70,7 @@ Each `$` line in a transcript is a command the script runs.
 | `bank_demo_output.txt` | `uv run python bank_demo.py` three times: with a balance of 100, with the balance that the first run left, and with no `balance.txt` |
 | `test_output.txt` | `uv run pytest -v --no-header` twice |
 | `impure_test_output.txt` | `uv run pytest test_bank.py -v --no-header` twice against one `balance.txt`, with no reset between the runs |
+| `retry_output.txt` | `uv run python bank_retry.py` once |
 
 A new recording changes the elapsed times that pytest reports.
 Every other line stays the same.
