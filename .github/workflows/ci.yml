@@ -66,7 +66,7 @@ permissions:
 # (`pandoc --version`), so the deployed site is the one tested locally;
 # `tip tools-check-full` prints a note when they differ.
 env:
-  PANDOC_VERSION: "3.12.1"
+  PANDOC_VERSION: "3.14"
 
 jobs:
   # Default work: build the static site. Fast, because it skips running the

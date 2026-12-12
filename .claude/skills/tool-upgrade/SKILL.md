@@ -471,8 +471,18 @@ Moved from `CLAUDE.md`, which keeps the rule that you never start an upgrade you
   agents shared the session scratchpad, and two wrote a helper named
   `both.sh` there and overwrote each other's; the next brief names a
   scratch directory per agent under `build/upgrade-<date>/out/`. And
-  winget's pandoc uninstall failed with 1603 again, so pandoc stays at
-  3.12.1 with 3.14 available.
+  winget's pandoc uninstall failed with 1603 again. Its verbose MSI
+  log named the cause, Error 1730, "You must be an Administrator to
+  remove this application": winget had installed pandoc per machine
+  (`ALLUSERS = 1`), and Windows Installer turns off the UAC prompt for
+  a silent run. The same day pandoc moved to a per-user install (an
+  elevated `msiexec /x` of the old product, then `winget install --id
+  JohnMacFarlane.Pandoc --scope user`, which puts 3.14 under
+  `%LOCALAPPDATA%\Pandoc`), so later upgrades replace it silently.
+  `PANDOC_VERSION` in `.github/workflows/ci.yml` followed it to 3.14,
+  and `tip preview-check` passed on the site built with it. A session
+  started before the move keeps the old PATH, so it finds no `pandoc`
+  until it restarts.
   **Sweep `Solutions/` for quoted diagnostics too, not just `Chapters/`.**
   The 2026-09-02 exercise pass found ten stale `ty` quotes, every one of
   them in `Solutions/` and not one in `Chapters/`: wrong line numbers,

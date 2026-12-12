@@ -37,7 +37,13 @@ silent upgrade cannot remove the old version without elevation. At a
 terminal this script retries once with `--interactive`, so the
 installer can raise its own UAC prompt; in a headless run it prints
 the command to run from an elevated shell. See
-`WINGET_UNINSTALL_FAILED`.
+`WINGET_UNINSTALL_FAILED`. The lasting fix is a per-user install:
+pandoc's MSI installs per user unless `ALLUSERS=1` is set, and a
+per-user product under `%LOCALAPPDATA%\\Pandoc` upgrades silently with
+no elevation. The Windows machine moved to one on 2026-12-11 (an
+elevated `msiexec /x` of the old product, then `winget install --id
+JohnMacFarlane.Pandoc --scope user`), after the silent uninstall had
+failed on four upgrades in a row. `PER_USER_FIX` prints those steps.
 
 `git` is left alone: it is outside this project's control, and
 `tip tools-check` already treats it as assumed.
@@ -85,6 +91,15 @@ WINGET_OK = (0, WINGET_ALREADY_LATEST)
 # packages under the user profile and never return it.
 WINGET_UNINSTALL_FAILED = 0x8A150030
 
+# The one-time move that ends the failure: remove the per-machine
+# product once, elevated, and reinstall per user, which later upgrades
+# replace silently. Done on the Windows machine on 2026-12-11.
+PER_USER_FIX = (
+    "To end this for good, reinstall it per user (one UAC prompt):\n"
+    "  winget uninstall --id {winget_id}   (from an elevated shell)\n"
+    "  winget install --id {winget_id} --scope user"
+)
+
 
 def winget_command(package_id: str, *, interactive: bool = False) -> list[str]:
     mode = "--interactive" if interactive else "--silent"
@@ -121,6 +136,7 @@ def needs_elevation(name: str, winget_id: str) -> bool:
     print(f"Could not auto-update {name}: removing the installed version "
           "needs administrator rights.\n"
           f"Run this from an elevated shell: {cmd}")
+    print(PER_USER_FIX.format(winget_id=winget_id))
     return False
 
 
