@@ -1645,8 +1645,68 @@ A `WEATHER` headline names no known topic,
 so `topic_of()` raises `NotInteresting` on every attempt, deterministically.
 `retry()` treats that failure like one worth retrying.
 Three attempts fetch the headline three times and collect three identical `NotInteresting` errors in the `RetryError`.
-Retry what can change between attempts,
-and let `catch()` take out a deterministic failure before it reaches `retry()`.
+Retry what can change between attempts.
+To keep a deterministic failure away from `retry()`,
+`catch()` it inside a function of your own and return an ordinary value in its place:
+
+```python
+# retry_screened.py
+from datetime import timedelta
+from newswire import SHELF, WEATHER
+from research import (Encyclopedia, Feed, NoArticle,
+                      NotInteresting, Unavailable, research)
+from stateless import (Effect, Need, as_type, catch, retry,
+                       run, supply)
+from stateless.functions import RetryError
+from stateless.schedule import recurs, spaced
+from stateless.time import Time
+
+three = recurs(3, spaced(timedelta(milliseconds=1)))
+env = supply(as_type(Feed)(WEATHER),
+             as_type(Encyclopedia)(SHELF), Time())
+naive = retry(three)(catch(NotInteresting)(research))
+outcome = run(env(catch(RetryError)(naive))())
+#: feed: fetching
+#: feed: fetching
+#: feed: fetching
+match outcome:
+    case RetryError():
+        print([type(e).__name__ for e in outcome.args[0]])
+#: ['NotInteresting', 'NotInteresting', 'NotInteresting']
+
+def screened() -> Effect[
+    Need[Feed] | Need[Encyclopedia],
+    Unavailable | NoArticle,
+    str,
+]:
+    found = yield from catch(NotInteresting)(research)()
+    if isinstance(found, NotInteresting):
+        return "nothing worth researching"
+    return found
+
+print(run(env(retry(three)(screened))()))
+#: feed: fetching
+#: nothing worth researching
+```
+
+`naive` puts `catch()` directly under `retry()`.
+Its type describes a retry over the other two failures:
+`ty` reports the retried error as `RetryError[Unavailable | NoArticle]`,
+with `NotInteresting` moved into the result.
+At runtime three attempts fetch the headline.
+The `RetryError` holds three `NotInteresting` errors,
+a type its parameter leaves out.
+
+The mismatch comes from the way `retry()` reads an attempt.
+Its body runs each attempt through `catch_all()`,
+which turns every failure into a return value,
+and then counts any returned `Exception` as a failed attempt.
+`catch()` also returns the `NotInteresting` it takes out,
+so `retry()` treats it as a fresh failure.
+
+`screened()` returns a `str` in place of the `NotInteresting`,
+the message `report()` gives for that failure in `scenarios.py`.
+`retry()` sees a success and stops after one fetch.
 
 ### What Retry Does to the Signature
 
@@ -2253,6 +2313,8 @@ The library has `retry()` and `repeat()`.
 with no exponential backoff and no jitter.
 `retry()` retries every declared error alike,
 with no way to specify the one worth retrying.
+To keep one error out of the retry,
+convert it to an ordinary value before `retry()` sees it, as `screened()` does.
 Stateless provides no timeout, `race`, fallback combinator, or finalizer.
 The missing `race` rules out the hedging strategy that races a delayed second request.
 

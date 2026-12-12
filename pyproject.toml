@@ -183,6 +183,7 @@ lines-after-imports = 1
 "**/report.py" = ["I001"]
 "**/research_by_hand.py" = ["I001"]
 "**/research_long.py" = ["I001"]
+"**/retry_screened.py" = ["I001"]
 "**/scenarios.py" = ["I001"]
 "**/test_vending.py" = ["I001"]
 "**/test_visitor.py" = ["I001"]

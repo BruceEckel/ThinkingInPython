@@ -140,6 +140,7 @@ Chapters/46_Effects--Stateless.md	the line that	A language with built-in Effects
 Chapters/47_Effects--Stateless_in_Practice.md	Each run	Each run's last line is the outcome that `report()` returns.
 Chapters/47_Effects--Stateless_in_Practice.md	The outer loop	The outer loop then calls `plug()` again for a replacement.
 Chapters/47_Effects--Stateless_in_Practice.md	The second call	The second call's answer comes from `db1`'s cache entry, because `memoize()` keys on `"Morty"` alone.
+Chapters/47_Effects--Stateless_in_Practice.md	each attempt	Its body runs each attempt through `catch_all()`, which turns every failure into a return value, and then counts any returned `Exception` as a failed attempt.
 Chapters/47_Effects--Stateless_in_Practice.md	each run	Those lines therefore record where each run stopped.
 Chapters/47_Effects--Stateless_in_Practice.md	first run	The first run is the baseline: one attempt, no retry, and it fails.
 Chapters/47_Effects--Stateless_in_Practice.md	first run	The object answering the need changes: four objects in turn during the first run.
@@ -150,6 +151,7 @@ Chapters/47_Effects--Stateless_in_Practice.md	the last handler	`run()` is that l
 Chapters/47_Effects--Stateless_in_Practice.md	the next line	The stop comes before the `need(Encyclopedia)` on the next line, and so before any call to `Library.article()`.
 Chapters/47_Effects--Stateless_in_Practice.md	third run	The error becomes `RetryError[Crashed]`, so the third run catches `RetryError` rather than `Crashed`.
 Chapters/47_Effects--Stateless_in_Practice.md	third run	The third run counts them there, after the `match` narrows `outcome` from `str | RetryError` to the error.
+Chapters/47_Effects--Stateless_in_Practice.md	three attempts	At runtime three attempts fetch the headline.
 Chapters/47_Effects--Stateless_in_Practice.md	three attempts	The same schedule that governed three attempts now governs three repetitions of `save_user()`, and the tuple holds every result in order.
 Chapters/47_Effects--Stateless_in_Practice.md	three runs	Those three runs are claims about testability, so each one becomes a test.
 Chapters/47_Effects--Stateless_in_Practice.md	two runs	The two runs differ in their lengths and in the order of the tuple passed to `controller()`.
