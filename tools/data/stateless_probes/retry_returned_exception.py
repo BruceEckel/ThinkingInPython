@@ -1,5 +1,6 @@
 # The upstream bug behind chapter 47's retry_screened.py: retry()
 # retries an exception that catch() returned as a value.
+# Filed as https://github.com/suned/stateless/issues/22
 from datetime import timedelta
 from typing import reveal_type
 

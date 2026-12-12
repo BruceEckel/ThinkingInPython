@@ -55,7 +55,9 @@ and `Unknown | int` for `catch_all(go)`.
 It prints `feed: fetching` three times and `RetryError sleeps: 3`:
 `retry()` sleeps after the last failed attempt too.
 
-`retry_returned_exception.py` reproduces the bug behind chapter 47's `retry_screened.py`.
+`retry_returned_exception.py` reproduces the bug behind chapter 47's `retry_screened.py`,
+filed upstream as [suned/stateless#22](https://github.com/suned/stateless/issues/22) on 2026-12-12,
+with a patch and tests in its body.
 It prints `attempt` three times and ends in a traceback,
 `stateless.functions.RetryError: (Permanent('bad input'), Permanent('bad input'), Permanent('bad input'))`,
 while `ty` reveals the return type as `str | Permanent`.
