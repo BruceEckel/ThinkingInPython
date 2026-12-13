@@ -301,7 +301,7 @@ the error channel; C67), a lead-in appended to the paragraph above
 (R29), and a reason inside a recipe that was true of the version the
 recipe replaces (R57). The commit also left two positional pointers
 in the next section aimed at the listing it had inserted above them
-(C112). So prose Opus 5.5 writes with a listing change gets a
+(C115). So prose Opus 5.5 writes with a listing change gets a
 literal read and a read of the prose below the new listing before it
 is called done; its claims held up.
 """

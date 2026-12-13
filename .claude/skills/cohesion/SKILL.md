@@ -330,7 +330,7 @@ and it becomes part of every future pass.
   For each sentence that describes a relay, a delegation, a
   suspension, or a cleanup in general words, check the chapter's
   headings for the section that taught it.
-  C79 in `bruce_edit_db.md`.
+  R77 in `bruce_edit_db.md`.
   A code-span name needs the same check (Bruce, the same day: "have
   we talked about `__aiter__()`?"). For each dunder or library name
   in a walkthrough, grep the book for its first mention and confirm
@@ -339,6 +339,7 @@ and it becomes part of every future pass.
   the counterpart an earlier chapter taught: "In place of
   `__iter__()` it calls `__aiter__()` once ... In place of
   `__next__()` it awaits `__anext__()` on each pass."
+  R76 in `bruce_edit_db.md`.
 - **Two paragraphs that make one point between them.**
   Chapter 45's "Half a Coroutine by Design" opened with a paragraph
   that recalled a premise ("The chapter's opening treats a function's
@@ -441,7 +442,7 @@ and it becomes part of every future pass.
   request, `Need[Console]`:".
   For each code-span name in an example or a lead-in, find its first
   mention in the chapter.
-  C79 in `bruce_edit_db.md`, sighting 3.
+  R76 in `bruce_edit_db.md`, sighting 2.
 - **A sentence that states a later section's point.**
   "The work the Effect describes waits for a call to `run()`"
   (Bruce, 2026-11-17, chapter 46: "awkward") and "A synchronous
@@ -594,4 +595,4 @@ and it becomes part of every future pass.
   "is Effect tracking applied to a [cross-cutting concern]".
   No sentence in either chapter calls anything a thesis, and the
   Part's term was one sentence away ("untracked Effects").
-  C79 in `bruce_edit_db.md`.
+  R76 in `bruce_edit_db.md` for the listing, and R77 for the label.

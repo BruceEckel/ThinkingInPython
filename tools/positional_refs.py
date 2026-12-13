@@ -220,7 +220,7 @@ does, name the file in the sentence or cite a tag. The listing joined
 the key on 2026-12-12: chapter 47's "so the third run catches
 `RetryError`", a keep written under `retrying.py`, stayed accepted
 when a commit put `retry_screened.py`, which has runs of its own,
-between the two (C112 in `bruce_edit_db.md`). A legacy three-field
+between the two (C115 in `bruce_edit_db.md`). A legacy three-field
 line matches no hit and prints as `stale`. An entry is a judged keep,
 not an exemption from the rule. The default run prints each NEW hit,
 then each `stale` entry (a baseline entry for a scanned file that

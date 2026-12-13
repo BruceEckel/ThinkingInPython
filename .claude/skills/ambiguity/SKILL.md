@@ -287,7 +287,7 @@ Shapes Bruce flags that the catalog above did not name, dated, with the sentence
   coroutine with `send(None)`".
   For each "as X does", "like X", or "the same methods as", list what
   the chapter has taught X to have and compare.
-  C75 in `bruce_edit_db.md`.
+  R75 in `bruce_edit_db.md`.
 - 2026-11-13, chapter 45: "through" as path or as means.
   "It drives a coroutine through a task" (Bruce: "does this mean
   through the steps of a task, or via a task").
@@ -423,7 +423,7 @@ Shapes Bruce flags that the catalog above did not name, dated, with the sentence
   "This chapter calls `A` the *Ability channel* and `E` the *error
   channel*", under a list of `A`, `E`, and `R` (Bruce: "does it not
   mention the result channel?").
-  It is C75 with the list on the page: the reader counts the members
+  It is R75 with the list on the page: the reader counts the members
   the sentence names against the list just given, and chapter 45 had
   called all three parts of a generator channels.
   Say what the left-out member does: "Both are parts of the Effect's
@@ -581,4 +581,4 @@ Shapes Bruce flags that the catalog above did not name, dated, with the sentence
   `screened()` leaves `Unavailable` in its error channel".
   When a listing's argument sorts the members of a union, count the
   members the listing and its walkthrough account for.
-  C75 in `bruce_edit_db.md`.
+  R75 in `bruce_edit_db.md`.

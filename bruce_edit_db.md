@@ -30,7 +30,12 @@ that record, every capture round re-proposes the same rejected rule.
 
 Both Rules and Candidates use this shape. Rules are numbered `R1, R2, ...`
 and candidates `C1, C2, ...`; a promoted candidate keeps its sightings and
-takes the next free `R` number.
+takes the next free `R` number. A number is used once. The next free `C`
+number is one more than the highest `C` number anywhere in this file,
+the "was C114" notes of promoted rules included, since a promoted
+candidate's heading is gone from the Candidates section. C112 and C113
+were each given out a second time on 2026-12-12 and renumbered C115 and
+C116 the same day.
 
 ```
 ### R1. Short imperative statement of the rule
@@ -322,7 +327,7 @@ its own ("The next listing shows the same trap in a generator").
   deleted. And Bruce on the `Need[Console]` example ("the link
   doesn't mention Need"): "[Nothing Runs Yet] explains why that
   request must be a value of its own." -> deleted, with the reason
-  given in place (C79, sighting 3).
+  given in place (R76, sighting 2).
 - The same chapter and day, Bruce: "second sentence is very weird,
   maybe just say something about teaching purposes or something brief
   rather than forward linking which I thought we had a rule about":
@@ -2611,8 +2616,8 @@ the rest of the chapter for similar issues"; 15 passages cut in
   "`-> None` describes the return value." (Bruce: "the reader knows
   how to read a return value") -> cut; "The first parameter is
   `Need[Console]` rather than `Console`." (Bruce: "states the obvious
-  but nothing explains that") -> the reason in its place (C79,
-  sighting 3). A sentence that survived an earlier sweep of this rule
+  but nothing explains that") -> the reason in its place (R76,
+  sighting 2). A sentence that survived an earlier sweep of this rule
   is read again like any other.
 - `44_Effects--Effect_Management` 2026-11-19, the lead-in shape,
   Bruce: "this restates the code that follows". "A `NonZero` that
@@ -4074,7 +4079,7 @@ second chapter (his "do the suggestions"); was C33. The first two are
   the two channels an `Effect[A, E, R]` carries" -> "names two
   channels in an `Effect[A, E, R]`: the Ability channel in `A` and
   the error channel in `E`". The count stood beside a type with three
-  parameters (C75, sighting 2).
+  parameters (R75, sighting 2).
 - `46_Effects--Stateless` 2026-11-18, the super-prose pass, was
   Claude-written: "The substitution poses two questions, one for the
   type checker and one for the runtime check." -> "The substitution
@@ -4740,6 +4745,273 @@ on a pronoun or a name ("the value it returns").
 
 **Home.** `ambiguity` (Accrued shapes) | `super-prose` pass 6 | this
 file. No tool lists the shape, so the pass greps for it.
+
+### R75. After a list, every member is accounted for: say what the one left out does
+
+**Test.** The passage gives the reader a set to count, and the
+sentences after it speak of some of its members. The reader counts
+the members spoken of against the set and asks about the one left
+out. Probe that member and state the result in the next sentence,
+with its consequence: "It is not an iterator, so `next()` on a
+coroutine object raises a `TypeError`, and each `asyncio` task
+starts and resumes one coroutine with `send(None)`." After every
+list, table, and signature union in the scope, count the members the
+next sentences speak of. Three forms so far:
+- A sentence lists the members two things have in common ("A
+  coroutine object has `send()`, `throw()`, and `close()`, as a
+  generator does") and the chapter has taught one more member of the
+  first thing (`next()`, used in every listing).
+- A sentence names or classifies some members of a list the passage
+  has just given ("This chapter calls `A` the *Ability channel* and
+  `E` the *error channel*", under a list of `A`, `E`, and `R`).
+- A union in a listing's signature is a list. The listing's argument
+  sorts the union's members (worth another attempt or not), and the
+  listing and its walkthrough account for some of them (`research()`
+  declares three failures, and `retry_screened.py` converted one).
+
+**Keep when.** The list is complete for what the chapter has taught,
+or the sentence says "among others" and the difference plays no part
+in what follows.
+
+**Sightings.** 3, three chapters. Promoted by Bruce 2026-12-12 (his
+"do the suggestions", on the suggestion that named the three
+chapters); was C75.
+- `45_Effects--Generators` 2026-11-13, Bruce: "but no next()?":
+  - "A coroutine object has `send()`, `throw()`, and `close()`, as a
+    generator does, and each `asyncio` task resumes one coroutine
+    with `send()`." -> the list sentence, then the two clauses quoted
+    in the test.
+  - Why the passes missed it: the list is true, and every pass that
+    checks a claim checks the members listed. `tip overclaims` reads
+    a bound ("only", "three") and this list states none. C70 covers a
+    modifier that implies other cases differ; a short list implies it
+    the same way, and here the implication was true and unstated.
+- `46_Effects--Stateless` 2026-11-17 (`4a441c90`), the second
+  chapter, was Claude-written, Bruce: "does it not mention the result
+  channel?":
+  - "This chapter calls `A` the *Ability channel* and `E` the *error
+    channel*." stood under a list of three parameters, `A`, `E`, and
+    `R`, and gave no word to `R`. -> two sentences after it: "Both
+    are parts of the Effect's [yield channel]. The Effect returns its
+    result, of type `R`, on its return channel."
+  - The set the reader counted against was on the page, five lines
+    up, and chapter 45 had given the word "channel" to all three
+    parts of a generator. So the test widens: the list may be one the
+    passage just gave, and the sentence may name or classify its
+    members where the first sighting listed them.
+  - The facts: `Effect` is `Generator[A | E, Any, R]`, so `A` and `E`
+    share chapter 45's yield channel and `R` is on its return
+    channel. Neither chapter says "result channel".
+  - An edit of Bruce's in the same pass had the opening say the
+    Effect "yields its dependencies, its failures, and its result",
+    and the question followed from it (R3 has that sighting).
+  - The sibling, `47_Effects--Stateless_in_Practice`: "the two
+    channels an `Effect[A, E, R]` carries" now names both (R66).
+- `47_Effects--Stateless_in_Practice` 2026-12-12, was Claude-written
+  (Opus 5.5, `84ccf19f`): the list is a union in a listing's
+  signature. Reported by the super-prose pass over "What Retry Cannot
+  Judge" and applied at Bruce's "do the suggestions".
+  - `research()` declares three failures. `screened()` in
+    `retry_screened.py` converted `NotInteresting`, the walkthrough
+    said why, and no sentence said what became of `NoArticle`, a
+    failure as deterministic as the one the listing converts
+    (exercise 7 asks about retrying "`Unavailable` alone"). A probe
+    under `uv run` and `ty` showed that a `screened()` that converts
+    both runs and types cleanly (`RetryError[Unavailable]`), so the
+    listing converts both, and each of the three failures has a
+    sentence: "A missing article stays missing between attempts, so
+    `screened()` catches `NoArticle` along with `NotInteresting`", "A
+    feed that is offline on one attempt can be online on the next, so
+    `screened()` leaves `Unavailable` in its error channel".
+  - The test for a pass: a union in a signature is a list. When a
+    listing's argument sorts its members (worth another attempt or
+    not), count the members the listing and its walkthrough account
+    for.
+
+**Home.** `ambiguity` (Accrued shapes) | `super-prose` pass 6 and the
+reader's-read list | this file. No tool lists the shape: `tip
+overclaims` reads a bound, and these lists state none.
+
+### R76. A code-span name's first mention says what it is
+
+**Test.** For each code-span name in an example, a lead-in, or a
+walkthrough (a dunder, a library name, a class, a type expansion),
+and for each name a new listing uses, find its first mention in the
+chapter, and in the book for a name an earlier chapter could have
+taught. That first mention says what the name is and, for a method,
+what calls it and when. Three faults so far:
+- The first mention is inside an example of something else:
+  `Effect[Need[Console], KeyError, None]`, shown for the three type
+  parameters before any sentence had said what `Need` is. Introduce
+  the name in the sentence before the example, with what it is and a
+  link on the name to the section that teaches it, and give the
+  reason for a form the definition above did not lead the reader to
+  expect ("why isn't it just `Console`?"). A sentence that reads the
+  form aloud (R47) is not the reason, and neither is a link to a
+  later section (R7).
+- A walkthrough names a method that no sentence in the book has
+  introduced (`__aiter__()`). Introduce it where the construct that
+  calls it is first explained, against the counterpart an earlier
+  chapter taught: "In place of `__iter__()` it calls `__aiter__()`
+  once ... In place of `__next__()` it awaits `__anext__()` on each
+  pass."
+- A form stands above the definition or the section it follows from:
+  a type expansion 220 lines above the union it is computed from, a
+  listing that uses `RetryError[...]` one section above the section
+  that explains it. Move the expansion under the definition, or give
+  the one fact the sentence needs. When the sentence that explains a
+  listing's names is below the listing, the listing or the section
+  moves.
+
+**Keep when.** None seen yet: every site read so far needed its
+introduction. Two cases are outside the test. A name the listing on
+the page defines needs no sentence, since its `def` or `class` line
+introduces it. A term an earlier chapter defined takes a link at its
+first use in the chapter (R16) and no second definition.
+
+**Sightings.** 4, three chapters. Promoted by Bruce 2026-12-12 (his
+"do the suggestions"). These were sightings 2 to 4 of C79 and the
+second of its two 2026-12-12 sightings. C79's Promotion line had
+proposed them "as a rule of its own", for the three chapters here.
+C79's own rule and its other two sightings are R77.
+- `45_Effects--Generators` 2026-11-13, a name with no introduction,
+  Bruce: "have we talked about `__aiter__()`? not clear why it's
+  mentioned here otherwise":
+  - "`AsyncIterator` supplies an `__aiter__()` that returns `self`."
+    stood under the second listing, and no sentence in the book had
+    said what `__aiter__()` is. The first listing's walkthrough said
+    only "on each pass it awaits the generator's `__anext__()`". ->
+    that walkthrough now gives the protocol by its taught
+    counterpart: "`async for` follows the `for` loop's protocol from
+    [Iterators] with two other methods. In place of `__iter__()` it
+    calls `__aiter__()` once ... In place of `__next__()` it awaits
+    `__anext__()` on each pass."
+  - The repair is R77's: chapter 22 taught `__iter__()` and
+    `__next__()`, so the new pair is named against that pair. The
+    test that finds the fault is a grep: for each dunder or library
+    name in a walkthrough, find its first mention in the book, and
+    check that the first mention says what calls it and when.
+    Straighten's "a term used before it is introduced" covers prose
+    terms and was never applied to a code span. Claude's 2026-11-13
+    pass made it worse by naming `__aiter__()` a second time ("Python
+    supplies the generator's `__aiter__()` and `__anext__()`")
+    without asking where it was introduced.
+- `46_Effects--Stateless` 2026-11-17 (`4a441c90`), the second
+  chapter, was Claude-written, Bruce: "This is the first time we see
+  'Need' and it is unexpected", "the reader will wonder 'why isn't it
+  just Console?'", and "the first sentence states the obvious but
+  nothing explains that, the link doesn't mention Need":
+  - "For example: `Effect[Need[Console], KeyError, None]` ... The
+    first parameter is `Need[Console]` rather than `Console`. ...
+    [Nothing Runs Yet] explains why that request must be a value of
+    its own." -> a paragraph ahead of the example: "The Ability that
+    asks for a dependency is [`Need`](#declaring-a-dependency). An
+    Effect that uses a `Console` yields a `Need[Console]` to request
+    one, and `supply()` answers that request with a `Console`. `A` is
+    the type of the request, `Need[Console]`:"
+  - Three faults in one passage. The example for one thing (the
+    three parameters) held a name the chapter had not introduced. The
+    sentence after it read the annotation aloud (R47) where the
+    reader wanted the reason. The reason was left to a later section
+    through a link whose text does not say `Need` (R7).
+  - The test for a pass: for each code-span name in an example or a
+    lead-in, find its first mention in the chapter. If that is the
+    example, introduce the name in the sentence before it, with what
+    it is and a link to the section that teaches it, and give the
+    reason for a form the definition above did not lead the reader to
+    expect.
+  - Probe, `ty` 0.0.104: `Effect[Console, KeyError, None]` draws
+    `invalid-type-arguments`, "Type `Console` is not assignable to
+    upper bound `Ability[Any]` of type variable `A`".
+- `46_Effects--Stateless` 2026-11-18, the super-prose pass, a form
+  used before the definition it follows from, was Claude-written
+  (2026-11-17):
+  - "A union with `Never` is therefore the same type as the union
+    without `Never`." stood in The Effect Type, 220 lines above the
+    `A | E` union in The Effect Definition, so the reader asked which
+    union. -> moved under the definition, with the case that uses it:
+    "`Depend[Need[Console], None]`, whose `E` is `Never`, is
+    therefore `Generator[Need[Console], Any, None]`", the type `ty`
+    reveals for `greet` 150 lines later.
+  - "so its instances satisfy `Success[int]`, the alias for
+    `Generator[Never, Any, int]`" stood in The Simplest Effect, where
+    the one expansion on the page was the table's
+    `Effect[Never, Never, R]`. -> "and [`Effect` is an alias for a
+    `Generator`](#the-effect-definition), so a `SuccessEffect`
+    satisfies `Success[int]`". The reason is in the clause and the
+    link is on the claim.
+  - The test for a pass: for each type expansion in the prose, find
+    the definition it is computed from. If the definition comes
+    later, move the expansion to it, or give the one fact the
+    sentence needs.
+- `47_Effects--Stateless_in_Practice` 2026-12-12, in the work Bruce
+  asked for with "do the suggestions" (the reading is Claude's), a
+  listing ahead of its explanation:
+  - `retry_screened.py` (`84ccf19f`) used `RetryError[...]`,
+    `outcome.args[0]`, and the `Time()` in `supply()` one section
+    above "What Retry Does to the Signature", which explains all
+    three. That section moved up, above "What Retry Cannot Judge"
+    (C115 has what the move did to the pointers).
+  - The test for a pass: when a listing is added, list the names it
+    uses that an earlier listing showed and no sentence has
+    explained, and find the sentence that explains each. If that
+    sentence is below the listing, in its section or the next, the
+    listing or the section moves.
+
+**Home.** `cohesion` (Accrued patterns) | `super-prose` pass 4 and
+the reader's-read list | this file. No tool lists the shape: the pass
+greps for each name's first mention.
+
+### R77. A thing the book taught under a name is called by that name when it returns
+
+**Test.** A sentence describes behavior in general words ("Each
+request passes through every awaiting caller on its way to the event
+loop"), or gives a thing a label of its own ("the thesis of both
+chapters"), and the chapter or the Part has taught that thing under a
+name, with a vocabulary (`yield from`: "delegates to an inner
+generator", "every request the inner generator yields passes out to
+the driver", "evaluates to the inner generator's return value"; the
+Part's term, Effect tracking). The reader recognizes it and has to
+ask whether it is the same thing. Probe that it is, then say so with
+the taught name and its words: "An `await` on a coroutine delegates
+to that coroutine, as `yield from` delegates to an inner generator,
+and it evaluates to the coroutine's return value."
+
+**Keep when.** The likeness is partial and the difference would need
+a paragraph, or the taught section is in a later chapter.
+
+**Sightings.** 2, two chapters. Promoted by Bruce 2026-12-12 (his
+"do the suggestions"); was C79, whose other four sightings are R76.
+The second sighting is Claude's reading, reported to Bruce the same
+day.
+- `45_Effects--Generators` 2026-11-13, Bruce: "is this like 'yield
+  from'?":
+  - "Each request passes through every awaiting caller on its way to
+    the event loop," -> the delegation sentence quoted in the test,
+    in front of "Each request the inner coroutine yields passes
+    through every awaiting caller on its way to the event loop,".
+  - Why the passes missed it: the sentence is true and literal. C74
+    tests an analogy that is on the page for its mapping, and nothing
+    tests for an analogy that is missing. The section 400 lines later
+    says "`await` uses the implementation of `yield from`", so the
+    chapter had the fact and stated it after the place the reader
+    needed it.
+- `47_Effects--Stateless_in_Practice` 2026-12-12, in the work Bruce
+  asked for with "do the suggestions" (the reading is Claude's), a
+  label for a thing the Part taught under a name:
+  - "The added `Need[Time]` is the thesis of both chapters applied to
+    a cross-cutting concern." -> "The added `Need[Time]` is Effect
+    tracking applied to a
+    [cross-cutting concern](14_Techniques--Decorators.md)." No
+    sentence in chapter 46 or 47 calls anything a thesis. The phrase
+    dates from the split of one chapter into two (`da9df2ba`), and
+    the paragraph's next sentence already says "In a system with
+    untracked Effects".
+
+**Home.** `cohesion` (Accrued patterns) | `super-prose` pass 4 | this
+file. No tool lists the shape: for each sentence that describes a
+relay, a delegation, a suspension, or a cleanup in general words, the
+pass checks the chapter's headings for the section that taught it.
 
 ## Candidates
 
@@ -6830,81 +7102,6 @@ generator with ansering the request":
 **Home.** cohesion (Accrued patterns) | super-prose (pass 4) | this
 file.
 
-### C75. A list of what two things share says what the reader's missing member does
-
-**Test.** A sentence lists the members two things have in common ("A
-coroutine object has `send()`, `throw()`, and `close()`, as a
-generator does") and the chapter has taught one more member of the
-first thing (`next()`, used in every listing). The reader counts the
-list against what they know and asks about the one left out. Probe
-the second thing for that member and state the result in the next
-sentence, with its consequence: "It is not an iterator, so `next()`
-on a coroutine object raises a `TypeError`, and each `asyncio` task
-starts and resumes one coroutine with `send(None)`."
-
-**Keep when.** The list is complete for what the chapter has taught,
-or the sentence says "among others" and the difference plays no part
-in what follows.
-
-**Sightings.** 1, `45_Effects--Generators` 2026-11-13, Bruce: "but no
-next()?":
-- "A coroutine object has `send()`, `throw()`, and `close()`, as a
-  generator does, and each `asyncio` task resumes one coroutine with
-  `send()`." -> the list sentence, then the two clauses quoted in the
-  test.
-- Why the passes missed it: the list is true, and every pass that
-  checks a claim checks the members listed. `tip overclaims` reads a
-  bound ("only", "three") and this list states none. C70 covers a
-  modifier that implies other cases differ; a short list implies it
-  the same way, and here the implication was true and unstated.
-
-2, `46_Effects--Stateless` 2026-11-17 (`4a441c90`), the second
-chapter, was Claude-written, Bruce: "does it not mention the result
-channel?":
-- "This chapter calls `A` the *Ability channel* and `E` the *error
-  channel*." stood under a list of three parameters, `A`, `E`, and
-  `R`, and gave no word to `R`. -> two sentences after it: "Both are
-  parts of the Effect's [yield channel]. The Effect returns its
-  result, of type `R`, on its return channel."
-- The set the reader counted against was on the page, five lines up,
-  and chapter 45 had given the word "channel" to all three parts of a
-  generator. So the test widens: the list may be one the passage just
-  gave, and the sentence may name or classify its members where the
-  first sighting listed them.
-- The facts: `Effect` is `Generator[A | E, Any, R]`, so `A` and `E`
-  share chapter 45's yield channel and `R` is on its return channel.
-  Neither chapter says "result channel".
-- An edit of Bruce's in the same pass had the opening say the Effect
-  "yields its dependencies, its failures, and its result", and the
-  question followed from it (R3 has that sighting).
-- The sibling, `47_Effects--Stateless_in_Practice`: "the two channels
-  an `Effect[A, E, R]` carries" now names both (R66).
-- `47_Effects--Stateless_in_Practice` 2026-12-12, was Claude-written
-  (Opus 5.5, `84ccf19f`): the list is a union in a listing's
-  signature. Reported by the super-prose pass over "What Retry Cannot
-  Judge" and applied at Bruce's "do the suggestions". `research()`
-  declares three failures. `screened()` in `retry_screened.py`
-  converted `NotInteresting`, the walkthrough said why, and no
-  sentence said what became of `NoArticle`, a failure as
-  deterministic as the one the listing converts (exercise 7 asks
-  about retrying "`Unavailable` alone"). A probe under `uv run` and
-  `ty` showed that a `screened()` that converts both runs and types
-  cleanly (`RetryError[Unavailable]`), so the listing converts both,
-  and each of the three failures has a sentence: "A missing article
-  stays missing between attempts, so `screened()` catches `NoArticle`
-  along with `NotInteresting`", "A feed that is offline on one
-  attempt can be online on the next, so `screened()` leaves
-  `Unavailable` in its error channel".
-- The test for a pass: a union in a signature is a list. When a
-  listing's argument sorts its members (worth another attempt or
-  not), count the members the listing and its walkthrough account
-  for.
-
-**Promotion.** Proposed: three chapters (45, 46, 47).
-
-**Home.** ambiguity (Accrued shapes) | super-prose (pass 6) | this
-file.
-
 ### C76. A restatement of a cited description says how it differs from the citation
 
 **Test.** One sentence reports how another chapter describes a
@@ -7027,136 +7224,6 @@ an earlier sentence in the paragraph so it confuses me":
 
 **Home.** cohesion (Accrued patterns) | stutter (Accrued shapes) |
 super-prose (pass 4) | this file.
-
-### C79. A mechanism the chapter taught under a name is called by that name when it returns
-
-**Test.** A sentence describes behavior in general words ("Each
-request passes through every awaiting caller on its way to the event
-loop") and the chapter has a section that taught that behavior for
-another construct, with a name and a vocabulary (`yield from`:
-"delegates to an inner generator", "every request the inner generator
-yields passes out to the driver", "evaluates to the inner generator's
-return value"). The reader recognizes it and has to ask whether it is
-the same thing. Probe that it is, then say so with the taught
-construct's name and its words: "An `await` on a coroutine delegates
-to that coroutine, as `yield from` delegates to an inner generator,
-and it evaluates to the coroutine's return value."
-
-**Keep when.** The likeness is partial and the difference would need
-a paragraph, or the taught section is in a later chapter.
-
-**Sightings.** 1, `45_Effects--Generators` 2026-11-13, Bruce: "is
-this like 'yield from'?":
-- "Each request passes through every awaiting caller on its way to
-  the event loop," -> the delegation sentence quoted in the test, in
-  front of "Each request the inner coroutine yields passes through
-  every awaiting caller on its way to the event loop,".
-- Why the passes missed it: the sentence is true and literal. C74
-  tests an analogy that is on the page for its mapping, and nothing
-  tests for an analogy that is missing. The section 400 lines later
-  says "`await` uses the implementation of `yield from`", so the
-  chapter had the fact and stated it after the place the reader
-  needed it.
-
-**Home.** cohesion (Accrued patterns) | super-prose (pass 4) | this
-file.
-
-2, the same section the same day, a name with no introduction, Bruce:
-"have we talked about `__aiter__()`? not clear why it's mentioned
-here otherwise":
-- "`AsyncIterator` supplies an `__aiter__()` that returns `self`."
-  stood under the second listing, and no sentence in the book had
-  said what `__aiter__()` is. The first listing's walkthrough said
-  only "on each pass it awaits the generator's `__anext__()`". ->
-  that walkthrough now gives the protocol by its taught counterpart:
-  "`async for` follows the `for` loop's protocol from [Iterators]
-  with two other methods. In place of `__iter__()` it calls
-  `__aiter__()` once ... In place of `__next__()` it awaits
-  `__anext__()` on each pass."
-- The repair is the rule's: chapter 22 taught `__iter__()` and
-  `__next__()`, so the new pair is named against that pair. The test
-  that finds the fault is a grep: for each dunder or library name in
-  a walkthrough, find its first mention in the book, and check that
-  the first mention says what calls it and when. Straighten's "a term
-  used before it is introduced" covers prose terms and was never
-  applied to a code span. Claude's 2026-11-13 pass made it worse by
-  naming `__aiter__()` a second time ("Python supplies the
-  generator's `__aiter__()` and `__anext__()`") without asking where
-  it was introduced.
-
-3, `46_Effects--Stateless` 2026-11-17 (`4a441c90`), the second chapter
-for the name with no introduction, was Claude-written, Bruce: "This
-is the first time we see 'Need' and it is unexpected", "the reader
-will wonder 'why isn't it just Console?'", and "the first sentence
-states the obvious but nothing explains that, the link doesn't
-mention Need":
-- "For example: `Effect[Need[Console], KeyError, None]` ... The first
-  parameter is `Need[Console]` rather than `Console`. ... [Nothing
-  Runs Yet] explains why that request must be a value of its own." ->
-  a paragraph ahead of the example: "The Ability that asks for a
-  dependency is [`Need`](#declaring-a-dependency). An Effect that
-  uses a `Console` yields a `Need[Console]` to request one, and
-  `supply()` answers that request with a `Console`. `A` is the type
-  of the request, `Need[Console]`:"
-- Three faults in one passage. The example for one thing (the three
-  parameters) held a name the chapter had not introduced. The
-  sentence after it read the annotation aloud (R47) where the reader
-  wanted the reason. The reason was left to a later section through a
-  link whose text does not say `Need` (R7).
-- The test for a pass: for each code-span name in an example or a
-  lead-in, find its first mention in the chapter. If that is the
-  example, introduce the name in the sentence before it, with what it
-  is and a link to the section that teaches it, and give the reason
-  for a form the definition above did not lead the reader to expect.
-- Probe, `ty` 0.0.104: `Effect[Console, KeyError, None]` draws
-  `invalid-type-arguments`, "Type `Console` is not assignable to
-  upper bound `Ability[Any]` of type variable `A`".
-
-4, the same chapter 2026-11-18, the super-prose pass, a form used
-before the definition it follows from, was Claude-written
-(2026-11-17):
-- "A union with `Never` is therefore the same type as the union
-  without `Never`." stood in The Effect Type, 220 lines above the
-  `A | E` union in The Effect Definition, so the reader asked which
-  union. -> moved under the definition, with the case that uses it:
-  "`Depend[Need[Console], None]`, whose `E` is `Never`, is therefore
-  `Generator[Need[Console], Any, None]`", the type `ty` reveals for
-  `greet` 150 lines later.
-- "so its instances satisfy `Success[int]`, the alias for
-  `Generator[Never, Any, int]`" stood in The Simplest Effect, where
-  the one expansion on the page was the table's
-  `Effect[Never, Never, R]`. -> "and [`Effect` is an alias for a
-  `Generator`](#the-effect-definition), so a `SuccessEffect`
-  satisfies `Success[int]`". The reason is in the clause and the
-  link is on the claim.
-- The test for a pass: for each type expansion in the prose, find
-  the definition it is computed from. If the definition comes later,
-  move the expansion to it, or give the one fact the sentence needs.
-- `47_Effects--Stateless_in_Practice` 2026-12-12, two sightings in
-  the work Bruce asked for with "do the suggestions" (the readings
-  are Claude's).
-  A thing the Part taught under a name: "The added `Need[Time]` is
-  the thesis of both chapters applied to a cross-cutting concern." ->
-  "The added `Need[Time]` is Effect tracking applied to a
-  [cross-cutting concern](14_Techniques--Decorators.md)." No sentence
-  in chapter 46 or 47 calls anything a thesis. The phrase dates from
-  the split of one chapter into two (`da9df2ba`), and the paragraph's
-  next sentence already says "In a system with untracked Effects".
-  A listing ahead of its explanation: `retry_screened.py`
-  (`84ccf19f`) used `RetryError[...]`, `outcome.args[0]`, and the
-  `Time()` in `supply()` one section above "What Retry Does to the
-  Signature", which explains all three. That section moved up, above
-  "What Retry Cannot Judge" (C112 has what the move did to the
-  pointers).
-- The test for a pass: when a listing is added, list the names it
-  uses that an earlier listing showed and no sentence has explained,
-  and find the sentence that explains each. If that sentence is below
-  the listing, in its section or the next, the listing or the section
-  moves.
-
-**Promotion.** Proposed, as a rule of its own: a code-span name's
-first mention says what it is. Three chapters (45's `__aiter__()`,
-46's `Need`, 47's `RetryError[...]` under `retry_screened.py`).
 
 ### C80. Two paragraphs that make one point between them become one paragraph that states it
 
@@ -8490,7 +8557,7 @@ place and the adjective a relation to it ("reachable from the root",
 
 **Home.** `ambiguity` (Accrued shapes) | this file.
 
-### C112. A listing inserted above a walkthrough takes its positional pointers: name the file
+### C115. A listing inserted above a walkthrough takes its positional pointers: name the file
 
 **Test.** A commit adds a listing between an earlier listing and
 prose that reads the earlier one by position ("the third run", "the
@@ -8553,7 +8620,12 @@ Claude's; Bruce has not ruled on it):
 **Home.** antecedents (Accrued patterns) | super-prose (pass 5) |
 `tools/PROSE_CHECKS.md` (`tip positional`) | this file.
 
-### C113. A function's code span, parentheses and all, is a noun: give the sentence a verb
+**Number.** Logged as C112 on 2026-12-12, and commits `d50d5321`,
+`4d547ae9`, and `863873cf` call it that. Renumbered C115 the same
+day: the C112 of 2026-11-26 had become R73, and a number is used
+once.
+
+### C116. A function's code span, parentheses and all, is a noun: give the sentence a verb
 
 **Test.** A function's name in a code span, with its call
 parentheses, stands where the sentence needs a verb: "`catch()` the
@@ -8591,6 +8663,10 @@ it):
 **Home.** stutter (Accrued shapes; no pass owns the shape, and the
 stutter test comes closest: a code span doing a prose word's job) |
 super-prose (pass 11) | this file.
+
+**Number.** Logged as C113 on 2026-12-12, and commit `863873cf`
+calls it that. Renumbered C116 the same day: the C113 of 2026-11-28
+had become R74, and a number is used once.
 
 ## Retired
 

@@ -241,7 +241,7 @@ none, accept. A legacy three-field line matches no hit, prints as
 stale with `(?)` for the listing, and `--accept` drops it. The key
 covers the pointers the check has a pattern for. A bare name that
 both listings define (`outcome`, "the `match`") is still read by
-hand, from the new listing down to the next one. C112 in
+hand, from the new listing down to the next one. C115 in
 `bruce_edit_db.md`.
 The migration that day carried all 280 entries over with their
 listings (284 accepted hits before and after, none new, none stale).

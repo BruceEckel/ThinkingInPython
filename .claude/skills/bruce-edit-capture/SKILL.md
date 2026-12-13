@@ -146,7 +146,10 @@ Read `bruce_edit_db.md` first and route each proposal:
   cover both.
 - **Matches a Candidate from the same chapter:** not independent. Add the
   sighting, leave it a candidate.
-- **New:** propose as a Candidate.
+- **New:** propose as a Candidate. Its number is one more than the highest
+  `C` number anywhere in the store, the "was C114" notes of promoted rules
+  included: a promoted candidate's heading is gone from the Candidates
+  section, and a number is used once.
 
 For each proposed promotion, also propose a `Home`: the global CLAUDE.md
 watch list for a vocabulary rule, `activate`'s accrued patterns for a

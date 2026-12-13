@@ -329,7 +329,7 @@ each pass hands the next one less to do.
    "This is the first time we see 'Need' and it is unexpected" ->
    "The Ability that asks for a dependency is
    [`Need`](#declaring-a-dependency). ... `A` is the type of the
-   request, `Need[Console]`:", C79). For each name in an example or
+   request, `Need[Console]`:", R76). For each name in an example or
    a lead-in, find its first mention in the chapter. A listing
    added to a section gets the check one level up: list the names it
    uses that no sentence has explained, and find the sentence that
@@ -337,10 +337,10 @@ each pass hands the next one less to do.
    section or the next, the listing or the section moves (chapter
    47's `retry_screened.py` used `RetryError[...]`,
    `outcome.args[0]`, and the `Time()` in `supply()` one section
-   above "What Retry Does to the Signature", which moved up, C79).
+   above "What Retry Does to the Signature", which moved up, R76).
    A thing the Part taught under a name takes that name, never a
    label for it ("the thesis of both chapters" -> "Effect
-   tracking", C79). A form the
+   tracking", R77). A form the
    definition above did not lead the reader to expect gets its
    reason beside it ("why isn't it just `Console`?"), never a
    sentence that reads the form aloud (R47) or a link to a later
@@ -519,7 +519,7 @@ each pass hands the next one less to do.
    positional pointers ("so the third run catches `RetryError`",
    written for `retrying.py`, stood under `retry_screened.py` once
    chapter 47 gained that listing -> "the third run of
-   `retrying.py`", C112). Since 2026-12-12 `tip positional` keys a
+   `retrying.py`", C115). Since 2026-12-12 `tip positional` keys a
    keep by its sentence and the nearest named listing above it, so
    an inserted or moved listing prints each keep below it as `NEW`
    beside a `stale` line that names the old listing. Read each pair
@@ -540,7 +540,7 @@ each pass hands the next one less to do.
    does") is counted against what the chapter taught the first
    thing to have; for a member left out, probe the second thing and
    say what it does ("It is not an iterator, so `next()` on a
-   coroutine object raises a `TypeError`", C75). The list can be one
+   coroutine object raises a `TypeError`", R75). The list can be one
    the passage has just given: three parameters, then "This chapter
    calls `A` the *Ability channel* and `E` the *error channel*"
    (Bruce: "does it not mention the result channel?") gets a
@@ -551,7 +551,7 @@ each pass hands the next one less to do.
    walkthrough account for (`research()` declares three failures,
    `screened()` converted `NotInteresting`, and no sentence said
    what became of `NoArticle`; the listing now converts both, and
-   each failure has a sentence, C75). A trailing
+   each failure has a sentence, R75). A trailing
    appositive with a role noun ("starts the event loop, a driver
    like ...") gets a sentence with its own subject (C67). A modifier that narrows a
    true claim tells the reader the other cases differ ("raise a
@@ -750,7 +750,7 @@ each pass hands the next one less to do.
     Where the sentence needs a verb, write the verb in prose
     ("`catch()` the failures that retrying cannot help" -> "write a
     function that catches the deterministic failures"; "`catch()`
-    the `RetryError`" -> "and then with `catch(RetryError)`", C113).
+    the `RetryError`" -> "and then with `catch(RetryError)`", C116).
     A keyword with no parentheses stays ("must `await` a call"). The
     scan is quiet, so grep the scope for
     `` `[a-z_]+\(\)` (the|a|an|each|every|that|it) `` and read each
@@ -946,7 +946,7 @@ check that the page answers it before the paragraph ends:
 - A type expansion: is the definition it follows from on the page
   yet? ("the alias for `Generator[Never, Any, int]`" and "A union
   with `Never`", both 150 lines or more above `Effect`'s definition,
-  C79 sighting 4.)
+  R76, sighting 3.)
 - A pointer to another place: does the sentence need the reason here?
   ("below, says why".)
 - A sentence beside a listing: does the listing show it, and does the
@@ -1068,9 +1068,16 @@ For each one, in the same turn as the edit:
    session.
 4. **Record it in `bruce_edit_db.md`**: a sighting on the rule or the
    candidate it matches, or a new candidate stated as narrowly as the
-   one edit supports, with a `Home` that names the pass. A second
+   one edit supports, with a `Home` that names the pass. A new
+   candidate takes a number the store has never used: one more than
+   the highest `C` number anywhere in the file, the "was C114" notes
+   of promoted rules included. A promoted candidate's heading is
+   gone from the Candidates section, and on 2026-12-12 two new
+   candidates took numbers that had become R73 and R74. A second
    chapter earns a `**Promotion.** Proposed` line. Promoting is
-   Bruce's call.
+   Bruce's call. When he promotes an entry that holds two rules,
+   each rule gets its own number and its own sightings (C79 became
+   R76 and R77), and every reference is moved to the rule it means.
 5. **Grep both trees for the shape.** Fix the sibling sites in the
    chapter at hand, and give the count of the others in the store
    entry.

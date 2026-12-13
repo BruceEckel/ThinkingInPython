@@ -545,4 +545,4 @@ and it becomes part of every future pass.
   `retry()`".
   "The trace" is outside the check's patterns, so reread the first
   sentence of each section a move touches.
-  C112 in `bruce_edit_db.md`.
+  C115 in `bruce_edit_db.md`.
