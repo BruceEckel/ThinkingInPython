@@ -227,21 +227,11 @@ Chapters/47_Effects--Stateless_in_Practice.md	[PAST] raised: Add a fourth failur
 Chapters/47_Effects--Stateless_in_Practice.md	[PAST] spread: The pipeline is in there, spread across three CODE blocks.
 Chapters/47_Effects--Stateless_in_Practice.md	[PAST] was: Each was a class with a method per product.
 Solutions/02_Foundations--Tour/README.md	[PAST] included: CODE always shows two digits after the decimal point, a trailing zero included.
-Solutions/02_Foundations--Tour/README.md	[PAST] renamed: each renamed CODE and CODE prints the same output as the original, CODE in the book's repository reports CODE on the camelCase names and accepts the uppercase ones, and you can say what each form tells a reader about whether the value changes.
 Solutions/03_Foundations--Containers/README.md	[PAST] stored: Reading CODE earlier stored that CODE under CODE.
-Solutions/04_Foundations--Control_Flow/README.md	[PAST] split: Call CODE on the CODE and split the result into lines.
-Solutions/05_Foundations--Functions/README.md	[PAST] arrived: If the output shows CODE, the dictionary arrived as one more positional argument.
-Solutions/05_Foundations--Functions/README.md	[PAST] read: The error message names the missing parameter, so read it closely.
 Solutions/05_Foundations--Functions/README.md	[PAST] thought: The message, CODE, names the parameter the caller thought they were filling.
 Solutions/06_Foundations--Modules_and_Packages/README.md	[PAST-HEADING] imported: A fourth module, imported three ways
 Solutions/06_Foundations--Modules_and_Packages/README.md	[PAST] included: Changing the import back to CODE while the file is still CODE raises CODE on every platform, Windows and macOS included.
 Solutions/06_Foundations--Modules_and_Packages/README.md	[PAST] read: When a module may rebind a name to a new list or dict, import the module and read the name through it each time, as in CODE.
-Solutions/06_Foundations--Modules_and_Packages/README.md	[PAST] updated: your script outside CODE prints CODE after four loading messages, the same script runs again with the directory renamed to CODE and the import updated, and you can cite the convention in File Names that the capital letter breaks.
-Solutions/06_Foundations--Modules_and_Packages/README.md	[PAST] wrote: you wrote a prediction before each run, the CODE version prints CODE, and you have the result of the CODE run against CODE on your machine.
-Solutions/06_Foundations--Modules_and_Packages/README.md	[PAST] wrote: you wrote your prediction before running, CODE without the line prints a list that matches it and differs from CODE by two names, and after you restore the line it prints CODE again.
-Solutions/07_Foundations--Classes/README.md	[PAST] removed: With the decorator removed, CODE prints CODE.
-Solutions/08_Foundations--Static_Types/README.md	[PAST] found: before the widening, CODE reports CODE on the CODE call with CODEExpected CODE, found CODE CODE.
-Solutions/08_Foundations--Static_Types/README.md	[PAST] found: with the comment removed, CODE reports CODE on CODE, marking CODE with CODEExpected CODE, found CODE CODE, and you can say what CODE returns at run time.
 Solutions/09_Foundations--Class_Attributes/README.md	[PAST-HEADING] shared: A mutable CODE shared down the hierarchy
 Solutions/09_Foundations--Class_Attributes/README.md	[PAST] declared: Combined, the mutable value and the inheritance lookup produce one list, declared on the base class, that every subclass mutates under its own name.
 Solutions/09_Foundations--Class_Attributes/README.md	[PAST] gave: The line CODE gave CODE its own instance attribute, and that attribute shadows the class attribute when you read CODE.
@@ -249,24 +239,10 @@ Solutions/09_Foundations--Class_Attributes/README.md	[PAST] read: ** CODE and CO
 Solutions/10_Foundations--Cleanup/README.md	[PAST-HEADING] guarded: An CODE that fails, unguarded and guarded
 Solutions/11_Techniques--Testing/README.md	[PAST-HEADING] injected: 5. Stubbing a boundary, patched and then injected
 Solutions/11_Techniques--Testing/README.md	[PAST-HEADING] injected: The environment variable, patched and then injected
-Solutions/11_Techniques--Testing/README.md	[PAST] put: Create and fund the CODE before the CODE, and put the CODE on its balance after the CODE.
-Solutions/12_Techniques--Data_Classes_as_Types/README.md	[PAST] Built: Defaults Built Fresh, Not Shared shows CODE rejecting a mutable default and CODE as the fix.
-Solutions/12_Techniques--Data_Classes_as_Types/README.md	[PAST] put: A subclass is free to define one, so put the check there and call CODE afterward.
-Solutions/13_Techniques--Pattern_Matching/README.md	[PAST] put: CODE tries cases top to bottom, so put the narrow list shapes before the wider one.
-Solutions/13_Techniques--Pattern_Matching/README.md	[PAST] put: For the first fix, put the constant in a namespace so the pattern is a dotted name.
 Solutions/15_Techniques--Context_Managers/README.md	[PAST-HEADING] restored: CODE with its CODE/CODE restored
 Solutions/15_Techniques--Context_Managers/README.md	[PAST-HEADING] stacked: 5. Two CODE decorators stacked on one function
-Solutions/15_Techniques--Context_Managers/README.md	[PAST] entered: Combining Context Managers shows several managers on one CODE statement, entered left to right.
 Solutions/15_Techniques--Context_Managers/README.md	[PAST] included: CODE accepts a count settled at runtime, such as the number of names on a command line, zero included.
-Solutions/15_Techniques--Context_Managers/README.md	[PAST] wrote: you wrote your prediction before running, and your function prints CODE first and CODE last, with the two CODE lines nested inside them around the body line.
-Solutions/15_Techniques--Context_Managers/README.md	[PAST] wrote: you wrote your six-line prediction before running, and your edited CODE prints CODE right after CODE and CODE right before CODE, the last line.
-Solutions/16_Techniques--Comprehensions/README.md	[PAST] predicted: you predicted the count before running, and the edited CODE, with a CODE added, prints that number.
-Solutions/16_Techniques--Comprehensions/README.md	[PAST] wrote: you wrote down all three printed values before running, and the edited CODE prints them in that order.
-Solutions/16_Techniques--Comprehensions/README.md	[PAST] wrote: you wrote down the entries before running, and the edited CODE prints the keys and values you wrote.
-Solutions/16_Techniques--Comprehensions/README.md	[PAST] wrote: you wrote the whole printed dictionary, keys in order, before running, and the edited CODE prints what you wrote.
-Solutions/17_Techniques--Metaprogramming/README.md	[PAST] put: Define CODE as an ordinary function, then put it in the dictionary beside CODE.
 Solutions/18_Techniques--Performance/README.md	[PAST] measured: One machine measured CODE about 19 times faster at 10,000 parts and about 7 times faster at 100.
-Solutions/18_Techniques--Performance/README.md	[PAST] read: CODE attaches the same event to every Python code object in the process, so read the CODE for entries beyond your two functions.
 Solutions/19_Techniques--Concurrency/README.md	[PAST] cancelled: CODE still sleeps for CODE, so the group cancels it during that sleep and its task ends cancelled.
 Solutions/19_Techniques--Concurrency/README.md	[PAST] cancelled: The original CODE has both CODE and CODE cancelled because both are still sleeping when CODE and CODE fail.
 Solutions/19_Techniques--Concurrency/README.md	[PAST] read: Two threads can be inside CODE at the same moment, read the same CODE, and return the same ticket, as they do without the lock.
@@ -274,12 +250,9 @@ Solutions/19_Techniques--Concurrency/README.md	[PAST] run: The read-modify-write
 Solutions/20_Patterns--Rethinking_Objects/README.md	[PAST-HEADING] plugged: A leaking CODE list, then plugged
 Solutions/21_Patterns--Design_Patterns/README.md	[PAST] crossed: Everything crossed out serves a language where a method belongs to a class.
 Solutions/21_Patterns--Design_Patterns/README.md	[PAST] was: Removing CODE's CODE parameter means inlining CODE where the call through CODE was and dropping the second argument from each call.
-Solutions/21_Patterns--Design_Patterns/README.md	[PAST] written: you have removed one piece, run the program and CODE, and written down what changed in the output and in the requirement the program meets.
 Solutions/22_Patterns--Iterators/README.md	[PAST] dropped: That stored item restores the CODE that GoF had and Python dropped.
 Solutions/22_Patterns--Iterators/README.md	[PAST] measured: ** One machine measured about 9,300 bytes at CODE of 100 and about 416,000 at CODE of 10,000.
-Solutions/23_Patterns--Singleton/README.md	[PAST] gone: your file prints the accumulated CODE list and CODE, as the chapter's CODE does, and CODE passes on it with the sentinel and the guard gone.
 Solutions/23_Patterns--Singleton/README.md	[PAST] included: The wrapper takes the lock on every call, cache hits included, because the cache lookup runs inside CODE, which the wrapper calls with the lock held.
-Solutions/23_Patterns--Singleton/README.md	[PAST] reached: You can say which name the assignment changes, and why the original mutation reached both names.
 Solutions/24_Patterns--Template_Method/README.md	[PAST-HEADING] customized: A file-processing framework, customized both ways
 Solutions/26_Patterns--Factory/README.md	[PAST-HEADING] forgot: Finding the class that forgot CODE
 Solutions/26_Patterns--Factory/README.md	[PAST] changed: The CODE runs described next use CODE with CODE added and CODE changed to CODE.
@@ -291,13 +264,9 @@ Solutions/27_Patterns--Function_Objects/README.md	[PAST] returned: CODE reads th
 Solutions/28_Patterns--Data_Transfer_Objects/README.md	[PAST] accepted: The CODE changed, and both Python and the type checker accepted the change.
 Solutions/28_Patterns--Data_Transfer_Objects/README.md	[PAST] changed: The CODE changed, and both Python and the type checker accepted the change.
 Solutions/28_Patterns--Data_Transfer_Objects/README.md	[PAST] checked: Freezing the data class makes that check final, since every field keeps the value CODE checked.
-Solutions/28_Patterns--Data_Transfer_Objects/README.md	[PAST] wrote: your file prints CODE for CODE and CODE for CODE, you wrote both predictions down before running it, and you can explain each answer from the CODE each side carries.
 Solutions/30_Patterns--Observer/README.md	[PAST-HEADING] returned: 5. Failures returned as values
 Solutions/30_Patterns--Observer/README.md	[PAST] split: The six sizes split three ways.
-Solutions/31_Patterns--State_Machines/README.md	[PAST] blocked: closing the doors with the sensor blocked reopens them, and closing them again unblocked leaves the car idle, through two rules under one CODE key.
 Solutions/32_Patterns--Multiple_Dispatching/README.md	[PAST] ranked: Each CODE kind holds two of six weapon types, ranked around a cycle.
-Solutions/32_Patterns--Multiple_Dispatching/README.md	[PAST] read: The CODE and CODE cells each read CODE from the item that is the CODE.
-Solutions/32_Patterns--Multiple_Dispatching/README.md	[PAST] reversed: CODE returns CODE, CODE, CODE, CODE against CODE, CODE, CODE, and CODE, each reversed duel returns the opposite result (a draw stays a draw), and you can state how many methods you added against exercise 1's seven rows.
 Solutions/32_Patterns--Multiple_Dispatching/README.md	[PAST] wrote: The method must put them back in the order the source wrote them.
 Solutions/35_Patterns--Flyweight/README.md	[PAST-HEADING] shared: 2. CODE, shared vs. unshared tiles
 Solutions/35_Patterns--Flyweight/README.md	[PAST] saved: That difference repeats in every cell, so the bytes saved grow with the map.
@@ -305,10 +274,7 @@ Solutions/36_Patterns--Memento/README.md	[PAST] included: ** CODE copies the str
 Solutions/36_Patterns--Memento/README.md	[PAST] undid: After CODE, CODE returns CODE, then CODE, the states CODE undid, in the order CODE recorded them.
 Solutions/37_Patterns--Pattern_Refactoring/README.md	[PAST] included: If you decorate the CODE methods with CODE instead of CODE, the loop prints "no special handling" for all five materials, CODE included.
 Solutions/38_Patterns--Simulation/README.md	[PAST] requested: The one requested change forces three more edits, because a caller must CODE an CODE to get its result.
-Solutions/38_Patterns--Simulation/README.md	[PAST] wrote: you wrote your prediction before running the view, and for mode CODE the rendered plate shows one vertical and two horizontal interior lines plus the four edges, with agitation falling toward zero as in CODE.
-Solutions/40_Functional--Foundations/README.md	[PAST] changed: CODE still raises a CODE, and no calling code changed.
 Solutions/40_Functional--Foundations/README.md	[PAST] consumed: The first CODE, at CODE, consumed the iterator, which stays exhausted, so every later pass gets an empty result.
-Solutions/40_Functional--Foundations/README.md	[PAST] wrote: you wrote a prediction before running, and CODE prints CODE.
 Solutions/43_Functional--Confidence/README.md	[PAST-HEADING] ran: 1. Which process ran each call
 Solutions/43_Functional--Confidence/README.md	[PAST-HEADING] ran: 2. Which thread ran each call
 Solutions/43_Functional--Confidence/README.md	[PAST] ran: The number is greater than one, so some of the work ran outside the main process.
@@ -319,7 +285,6 @@ Solutions/44_Effects--Effect_Management/README.md	[PAST] read: Both read their a
 Solutions/45_Effects--Generators/README.md	[PAST] found: Under CODE a generator must return CODE, so CODE rejects CODE's CODE with an CODE: expected CODE, found CODE.
 Solutions/45_Effects--Generators/README.md	[PAST] stopped: The interview stopped after one answer, waiting at its second question, before it built a CODE, and CODE is not a CODE in any case.
 Solutions/45_Effects--Generators/README.md	[PAST] told: The type checker told you more.
-Solutions/45_Effects--Generators/README.md	[PAST] wrote: you wrote the full sequence of lines before running the modified CODE, and it matches the run line for line, including which sends print two lines and what CODE prints.
 Solutions/46_Effects--Stateless/README.md	[PAST-HEADING] declared: 2. An undeclared need, declared
 Solutions/46_Effects--Stateless/README.md	[PAST] answered: At runtime the handler answered three requests across the two CODE calls, two for CODE and one for CODE, although CODE annotates its parameter CODE.
 Solutions/46_Effects--Stateless/README.md	[PAST] applied: That split between the table and the body is the chapter's split between an Effect and its environment, applied to a test.
@@ -329,8 +294,4 @@ Solutions/46_Effects--Stateless/README.md	[PAST] read: ** CODE at strength CODE 
 Solutions/46_Effects--Stateless/README.md	[PAST] was: That CODE was the body's only yield expression, so without it CODE returns CODE where its annotation declares a CODE.
 Solutions/46_Effects--Stateless/README.md	[PAST] was: The body of CODE was correct before the fix.
 Solutions/47_Effects--Stateless_in_Practice/README.md	[PAST] made: The trace has one CODE line, so CODE made one attempt.
-Solutions/47_Effects--Stateless_in_Practice/README.md	[PAST] read: Give the Ability fields for the range, and read them off the request in the handler.
-Solutions/47_Effects--Stateless_in_Practice/README.md	[PAST] started: your handler, started at CODE with a one-second step, makes the chapter's CODE return CODE for the entry CODE.
 Solutions/47_Effects--Stateless_in_Practice/README.md	[PAST] widened: CODE's error parameter, widened to include CODE.
-Solutions/47_Effects--Stateless_in_Practice/README.md	[PAST] wrote: you wrote both predictions before running.
-Solutions/47_Effects--Stateless_in_Practice/README.md	[PAST] wrote: you wrote your prediction before running, and the run prints CODE and then CODE, with no CODE line.

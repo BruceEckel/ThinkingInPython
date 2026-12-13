@@ -615,10 +615,30 @@ completed state the present loses ("after the previous lock holder
 has written it"); 41 sites that day, C57 in `bruce_edit_db.md`. Skips
 print nothing: a sentence with a year, a version number, or a PEP number
 (a dated event), a sentence with a modal (would, could, might, should), a
-verb inside double quotes, a `Hint:` or `Done when:` paragraph, a
+verb inside double quotes, a `Hint:` or `Done when:` paragraph, the
+text of a ladder's "Where to look" and "Done when" steps, a
 main-clause past whose subject is "I" or "we", and an "If" or "When"
 sentence with "were". The baseline holds the keeps: a narrated run, a
 measurement, and history without a year.
+
+The ladder skip dates from 2026-12-13. `tip steps` replaces the
+`Hint:` and `Done when:` prefixes with `<summary>` lines, and
+`parse_check.skipped()` tests for the prefix, so until that day the
+skip matched in no laddered file and each criterion's "you wrote" went
+into the baseline. `ladder_lines()` in `past_tense.py` skips the text
+under `<summary>Where to look</summary>` and
+`<summary>Done when</summary>`, up to the next `<details>`,
+`</details>`, or `<summary>` line, and the check still reads the
+"Solution" step. The change retired 39 keeps. Of the 27 in criteria,
+17 were a past about the reader's finished work or its run ("you wrote
+your prediction before running", "no calling code changed") and 10
+were misreads (seven participles, two "found" in a quoted diagnostic,
+one perfect). All 12 in hints were misreads: nine imperatives of
+"put", "read", and "split", a participle, a section title, and a
+plural present "read". A real past in a hint ("the chapter showed") is
+skipped with them. `tip subject-gap`, `tip sentence-shapes`,
+`tip passive`, and `tip expletives` call `skipped()` alone, so they
+still read both steps of a ladder.
 
 ## `tip expletives`
 

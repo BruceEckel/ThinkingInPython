@@ -80,7 +80,13 @@ sentence with a modal "would", "could", "might", or "should" is a
 conditional or hypothetical, a different rule. A verb inside double
 quotes (an odd number of `"` characters before it in the sentence) is
 quoted speech or output. A paragraph starting `Hint:` or `Done when:` is
-skipped whole. Two more skips: a `[PAST]` verb whose subject is "I" or
+skipped whole, and so is the text of a laddered solution's "Where to
+look" and "Done when" steps (`tools/solution_steps.py` replaces those
+prefixes with `<summary>` lines), up to the next `<details>`,
+`</details>`, or `<summary>` line; the "Solution" step is read as
+usual. `parse_check.skipped()` sees only the flat prefix and the other
+parse checks share it, so the ladder skip lives here, in
+`ladder_lines()`. Two more skips: a `[PAST]` verb whose subject is "I" or
 "we" is the author's own narrative ("I began adding material"), and a
 "were" in a sentence that opens with "If" or "When" is a subjunctive;
 the second applies to `[PAST-SUB]` too, since a subjunctive is never
@@ -170,6 +176,7 @@ from tools.parsed_prose import (
 )
 from tools.prose import HEADING
 from tools.report import Finding
+from tools.solution_steps import CLOSE, DONE, OPEN, SUMMARY, WHERE
 from tools.stranded_prepositions import clean, display  # noqa: F401
 
 BASELINE: Final = DATA_DIR / "past_tense_baseline.txt"
@@ -383,10 +390,44 @@ def heading_paragraphs(docs: list[Document],
     ]
 
 
+LADDER_SKIPPED: Final = frozenset({WHERE, DONE})
+"""The ladder steps the check skips.
+
+A criterion reports the reader's finished work ("you wrote your
+prediction before running"), where a past is right. A hint is an
+instruction, and the parser reads an imperative "put", "read", or
+"split" as a past, since each verb has one form for both.
+"""
+
+
+def ladder_lines(doc: Document) -> frozenset[int]:
+    """1-based lines under a `Where to look` or `Done when` summary.
+
+    A region runs from the summary line to the next `<details>`,
+    `</details>`, or `<summary>` line. `tools/solution_steps.py` owns
+    the labels and the tags.
+    """
+    found: set[int] = set()
+    inside = False
+    for index, line in enumerate(doc.lines):
+        stripped = line.strip()
+        match = SUMMARY.match(stripped)
+        if match:
+            inside = match.group(1) in LADDER_SKIPPED
+        elif stripped in (OPEN, CLOSE):
+            inside = False
+        elif inside:
+            found.add(index + 1)
+    return frozenset(found)
+
+
 def find(docs: list[Document], parser: Parser = parse) -> Iterator[Finding]:
     """A finding per past-tense verb, in sentences and in headings."""
     for doc, paras in zip(docs, parsed(docs, parser), strict=True):
+        ladder = ladder_lines(doc)
         for paragraph in paras:
+            if paragraph.lines and paragraph.lines[0] in ladder:
+                continue
             for hit in hits(paragraph):
                 yield Finding(doc.path, first_line(paragraph, hit.sentence),
                               message(paragraph, hit))

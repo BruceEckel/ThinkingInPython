@@ -206,3 +206,58 @@ def test_survey_lines_print_only_under_survey(
     out = capsys.readouterr().out
     assert "survey   " in out and "[PAST-SUB] passed:" in out
     assert "0 new, 0 accepted" in out and "1 survey" in out
+
+
+LADDER = """\
+Some prose.
+
+<details>
+<summary>Where to look</summary>
+
+HINT
+
+<details>
+<summary>Done when</summary>
+
+DONE
+
+<details>
+<summary>Solution</summary>
+
+SOLUTION
+
+</details>
+</details>
+</details>
+"""
+
+
+PAST = "One design served three jobs."
+PRESENT = "One design serves three jobs in this chapter."
+SOLVED = "In every case the observer was a callable."
+
+
+def ladder_messages(hint: str, done: str, solution: str) -> list[str]:
+    source = (LADDER.replace("HINT", hint).replace("DONE", done)
+              .replace("SOLUTION", solution))
+    doc = Document.from_text(source, Path("fixture.md"))
+    return [f.message for f in find([doc], recorded_parser)]
+
+
+def test_a_laddered_hint_is_skipped() -> None:
+    assert ladder_messages(PAST, PRESENT, PRESENT) == []
+
+
+def test_a_laddered_done_when_is_skipped() -> None:
+    assert ladder_messages(PRESENT, PAST, PRESENT) == []
+
+
+def test_a_laddered_solution_is_still_read() -> None:
+    found = ladder_messages(PAST, PAST, SOLVED)
+    assert found == [f"[PAST] was: {SOLVED}"]
+
+
+def test_flat_hint_is_still_skipped() -> None:
+    doc = Document.from_text("Hint: the loop ran first.\n",
+                             Path("fixture.md"))
+    assert list(find([doc], recorded_parser)) == []
