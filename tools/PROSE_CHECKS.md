@@ -253,6 +253,14 @@ both in chapter 46 under listings added on 2026-11-17
 (`effect_runs_once.py`, `except_vs_catch.py`). Both stay: "returns
 `None` on the second run" is a runtime order, and "the inner
 `except`" has one candidate in the listing above it.
+The key's first firing came the same day. Chapter 47's "What Retry
+Does to the Signature" moved above "What Retry Cannot Judge", back
+under `retrying.py`, and the run printed both "third run" keeps as
+`NEW` with `(retrying.py)` beside `stale` lines with
+`(retry_screened.py)`. A moved section changes the nearest listing
+of the section it passes too, and that section's pointer ("Read the
+trace") matched no pattern, so the first sentence of each section a
+move touches is still read by hand.
 
 ## `tip trailing`
 

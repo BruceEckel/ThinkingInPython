@@ -250,3 +250,25 @@ sentence, the date, and the repair.
   result of the `yield` expression"). The book has 45 of those, and
   they are the "topic noun named again" keep above.
   C110 in `bruce_edit_db.md`.
+- 2026-12-12, Solutions 47 exercise 7: a function's code span as the
+  sentence's verb.
+  "`catch()` the failures that retrying cannot help, and convert
+  each one to a value that is not an exception" (found in the pass
+  Bruce asked for with "do the suggestions"; the reading is
+  Claude's).
+  Code font and the call parentheses say "a function", the grammar
+  asks for an action, and the reader sorts the word twice.
+  No pass owned the shape; this one's test comes closest, a code
+  span doing a prose word's job.
+  Write the verb in prose and keep the span as a noun: "write a
+  function that catches the deterministic failures and converts each
+  one". Or write the call the reader makes: the exercise's hint,
+  "`catch()` the `RetryError`", became "and then with
+  `catch(RetryError)`".
+  Keep a keyword with no parentheses, which the book uses as a verb
+  ("the caller must `await` a call to any of the three").
+  The scan is quiet, so grep the scope for
+  `` `[a-z_]+\(\)` (the|a|an|each|every|that|it) `` and read each
+  hit for a span in verb position. Both trees held three sites, all
+  about `catch()`.
+  C113 in `bruce_edit_db.md`.

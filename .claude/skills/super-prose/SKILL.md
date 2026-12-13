@@ -330,7 +330,17 @@ each pass hands the next one less to do.
    "The Ability that asks for a dependency is
    [`Need`](#declaring-a-dependency). ... `A` is the type of the
    request, `Need[Console]`:", C79). For each name in an example or
-   a lead-in, find its first mention in the chapter. A form the
+   a lead-in, find its first mention in the chapter. A listing
+   added to a section gets the check one level up: list the names it
+   uses that no sentence has explained, and find the sentence that
+   explains each. If that sentence is below the listing, in its
+   section or the next, the listing or the section moves (chapter
+   47's `retry_screened.py` used `RetryError[...]`,
+   `outcome.args[0]`, and the `Time()` in `supply()` one section
+   above "What Retry Does to the Signature", which moved up, C79).
+   A thing the Part taught under a name takes that name, never a
+   label for it ("the thesis of both chapters" -> "Effect
+   tracking", C79). A form the
    definition above did not lead the reader to expect gets its
    reason beside it ("why isn't it just `Console`?"), never a
    sentence that reads the form aloud (R47) or a link to a later
@@ -517,7 +527,13 @@ each pass hands the next one less to do.
    lacks stays. The key covers the pointers the check matches (an
    ordinal, a count, a repeated construct), so a bare name that both
    listings define (`outcome`, "the `match`") is still read by hand,
-   from the new listing down to the next one.
+   from the new listing down to the next one. A section that moves
+   changes the nearest listing of two sections, the one that moved
+   and the one it passed, so the pointers of both are reread: when
+   the signature section went back under `retrying.py`, its two
+   anchors came off ("the third run of `retrying.py`" -> "the third
+   run"), and the section it passed gained one ("Read the trace" ->
+   "Read the trace of `retrying.py`").
 6. `ambiguity`: every sentence that counts, compares, coordinates,
    modifies, or limits keeps one reading. A list of what two things
    share ("has `send()`, `throw()`, and `close()`, as a generator
@@ -529,7 +545,13 @@ each pass hands the next one less to do.
    calls `A` the *Ability channel* and `E` the *error channel*"
    (Bruce: "does it not mention the result channel?") gets a
    sentence that says where `R` goes. After every list or table,
-   count the members the next sentences speak of. A trailing
+   count the members the next sentences speak of. A union in a
+   listing's signature is such a list: when the listing's argument
+   sorts its members, count the members the listing and its
+   walkthrough account for (`research()` declares three failures,
+   `screened()` converted `NotInteresting`, and no sentence said
+   what became of `NoArticle`; the listing now converts both, and
+   each failure has a sentence, C75). A trailing
    appositive with a role noun ("starts the event loop, a driver
    like ...") gets a sentence with its own subject (C67). A modifier that narrows a
    true claim tells the reader the other cases differ ("raise a
@@ -724,6 +746,15 @@ each pass hands the next one less to do.
     becomes the result of the `yield` expression"). The scan's window
     is three tokens, so grep the scope for `, and (that|this|the) `
     and read each hit for a noun the sentence has used.
+    A function's code span, with its call parentheses, is a noun.
+    Where the sentence needs a verb, write the verb in prose
+    ("`catch()` the failures that retrying cannot help" -> "write a
+    function that catches the deterministic failures"; "`catch()`
+    the `RetryError`" -> "and then with `catch(RetryError)`", C113).
+    A keyword with no parentheses stays ("must `await` a call"). The
+    scan is quiet, so grep the scope for
+    `` `[a-z_]+\(\)` (the|a|an|each|every|that|it) `` and read each
+    hit for a code span in verb position.
 
 ## Before the read
 
@@ -899,7 +930,8 @@ check that the page answers it before the paragraph ends:
   an example, `SuccessEffect` under a signature that says `Success`.)
 - A list or a table, then a sentence about some of its members: what
   about the others? (Three parameters and two channels, three aliases
-  and "In `Success`".)
+  and "In `Success`", three failures in a signature and a listing
+  that converts one.)
 - A modifier or a limiter: what is the other case? ("A synchronous
   program", "alone", "only".)
 - A pronoun that ends a clause: which noun? ("answers it".)

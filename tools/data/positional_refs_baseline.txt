@@ -157,8 +157,8 @@ Chapters/47_Effects--Stateless_in_Practice.md	second run	`run_load()` draws from
 Chapters/47_Effects--Stateless_in_Practice.md	the inner loop	`draw()` returns `None` on success, so anything else in `failure` is the `Drained` that ends the inner loop.	microgrid.py
 Chapters/47_Effects--Stateless_in_Practice.md	the last handler	`run()` is that loop applied after the last handler.	ask_tell_demo.py
 Chapters/47_Effects--Stateless_in_Practice.md	the next line	The stop comes before the `need(Encyclopedia)` on the next line, and so before any call to `Library.article()`.	scenarios.py
-Chapters/47_Effects--Stateless_in_Practice.md	third run	The error becomes `RetryError[Crashed]`, so the third run of `retrying.py` catches `RetryError` rather than `Crashed`.	retry_screened.py
-Chapters/47_Effects--Stateless_in_Practice.md	third run	The third run of `retrying.py` counts them there, after the `match` narrows `outcome` from `str | RetryError` to the error.	retry_screened.py
+Chapters/47_Effects--Stateless_in_Practice.md	third run	The error becomes `RetryError[Crashed]`, so the third run catches `RetryError` rather than `Crashed`.	retrying.py
+Chapters/47_Effects--Stateless_in_Practice.md	third run	The third run counts them there, after the `match` narrows `outcome` from `str | RetryError` to `RetryError`.	retrying.py
 Chapters/47_Effects--Stateless_in_Practice.md	three attempts	In `naive`, each attempt returns the `NotInteresting` that `catch()` catches, so `retry()` counts all three attempts as failed.	retry_screened.py
 Chapters/47_Effects--Stateless_in_Practice.md	three attempts	The same schedule that governed three attempts now governs three repetitions of `save_user()`, and the tuple holds every result in order.	repeating.py
 Chapters/47_Effects--Stateless_in_Practice.md	three runs	Those three runs are claims about testability, so each one becomes a test.	frozen_clock.py

@@ -23,14 +23,17 @@ match outcome:
 #: ['NotInteresting', 'NotInteresting', 'NotInteresting']
 
 def screened() -> Effect[
-    Need[Feed] | Need[Encyclopedia],
-    Unavailable | NoArticle,
-    str,
+    Need[Feed] | Need[Encyclopedia], Unavailable, str
 ]:
-    found = yield from catch(NotInteresting)(research)()
-    if isinstance(found, NotInteresting):
-        return "nothing worth researching"
-    return found
+    caught = catch(NotInteresting, NoArticle)
+    found = yield from caught(research)()
+    match found:
+        case NotInteresting():
+            return "nothing worth researching"
+        case NoArticle():
+            return "no article on that topic"
+        case _:
+            return found
 
 print(run(env(retry(three)(screened))()))
 #: feed: fetching

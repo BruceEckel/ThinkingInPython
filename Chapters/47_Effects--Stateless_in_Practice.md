@@ -1625,9 +1625,53 @@ gives.
 The Effect is a generator, one `run()` spends it,
 and only the function can build a second description.
 
+### What Retry Does to the Signature
+
+`save_user()` is `(str) -> Effect[Need[Database], Crashed, str]`.
+Under `reveal_type()`, `retried` is:
+
+```text
+(user: str) -> Generator[
+    Need[Database] | Need[Time] | Async | RetryError[Crashed],
+    Any,
+    str,
+]
+```
+
+`retry()` changes the signature in three ways.
+The error becomes `RetryError[Crashed]`,
+so the third run catches `RetryError` rather than `Crashed`.
+`Async` appears because waiting between attempts is asynchronous.
+And `Need[Time]` appears, so `supply()` gains a `Time()`.
+Retrying needs a clock, and the signature says so.
+If you leave the `Time()` out, the type checker rejects the `run()` call.
+
+The added `Need[Time]` is Effect tracking applied to a [cross-cutting concern](14_Techniques--Decorators.md).
+In a system with untracked Effects,
+adding retry to a hundred call sites leaves every signature as it was.
+Here adding retry changes a type.
+Every caller that runs the retried function without a `Time` fails the check.
+
+The new error type allows a mistake that the type checker accepts.
+If you write `catch(Crashed)(retried)`, catching the original error,
+the checker accepts the call.
+The result type gains a `Crashed` branch that cannot occur,
+while `RetryError[Crashed]` stays in the error channel.
+At runtime the failure propagates past the useless `catch()` and out of `run()`.
+`catch()` must specify what the channel holds at the point of decoration,
+and after `retry()` that is `RetryError[Crashed]`, not `Crashed`.
+
+`RetryError` declares an `errors` attribute,
+but `retry()` builds the exception as `RetryError(tuple(errors))`,
+which leaves that attribute unset.
+The collected failures therefore sit in `outcome.args[0]`,
+and `outcome.errors` raises `AttributeError`.
+The third run counts them there,
+after the `match` narrows `outcome` from `str | RetryError` to `RetryError`.
+
 ### What Retry Cannot Judge
 
-Read the trace before you use `retry()` on real code.
+Read the trace of `retrying.py` before you use `retry()` on real code.
 Each attempt line is `Database.save()` running again,
 so the decorated function runs its whole body once per attempt.
 Retrying a charge or an append duplicates it.
@@ -1676,14 +1720,17 @@ match outcome:
 #: ['NotInteresting', 'NotInteresting', 'NotInteresting']
 
 def screened() -> Effect[
-    Need[Feed] | Need[Encyclopedia],
-    Unavailable | NoArticle,
-    str,
+    Need[Feed] | Need[Encyclopedia], Unavailable, str
 ]:
-    found = yield from catch(NotInteresting)(research)()
-    if isinstance(found, NotInteresting):
-        return "nothing worth researching"
-    return found
+    caught = catch(NotInteresting, NoArticle)
+    found = yield from caught(research)()
+    match found:
+        case NotInteresting():
+            return "nothing worth researching"
+        case NoArticle():
+            return "no article on that topic"
+        case _:
+            return found
 
 print(run(env(retry(three)(screened))()))
 #: feed: fetching
@@ -1704,54 +1751,17 @@ which turns every failure into a return value.
 In `naive`, each attempt returns the `NotInteresting` that `catch()` catches,
 so `retry()` counts all three attempts as failed.
 
-In place of the `NotInteresting`, `screened()` returns a `str`,
+A missing article stays missing between attempts,
+so `screened()` catches `NoArticle` along with `NotInteresting`.
+In place of either failure, `screened()` returns a `str`,
 the message that `report()` in `scenarios.py` returns for that failure.
 `retry()` counts a `str` as a success and stops after one fetch.
 
-### What Retry Does to the Signature
-
-`save_user()` is `(str) -> Effect[Need[Database], Crashed, str]`.
-Under `reveal_type()`, `retried` is:
-
-```text
-(user: str) -> Generator[
-    Need[Database] | Need[Time] | Async | RetryError[Crashed],
-    Any,
-    str,
-]
-```
-
-`retry()` changes the signature in three visible ways.
-The error becomes `RetryError[Crashed]`,
-so the third run of `retrying.py` catches `RetryError` rather than `Crashed`.
-`Async` appears because waiting between attempts is asynchronous.
-And `Need[Time]` appears, so `supply()` gains a `Time()`.
-Retrying needs a clock, and the signature says so.
-If you leave the `Time()` out, the type checker rejects the `run()` call.
-
-The added `Need[Time]` is the thesis of both chapters applied to a cross-cutting concern.
-In a system with untracked Effects,
-adding retry to a hundred call sites leaves every signature as it was.
-Here adding retry changes a type.
-Every caller that runs the retried function without a `Time` fails the check.
-
-The renamed error allows a mistake the type checker accepts.
-If you write `catch(Crashed)(retried)`, catching the original error,
-the checker accepts the call.
-The result type gains a `Crashed` branch that cannot occur,
-while `RetryError[Crashed]` stays in the error channel.
-At runtime the failure propagates past the useless `catch()` and out of `run()`.
-`catch()` must specify what the channel holds at the point of decoration,
-and after `retry()` that is `RetryError[Crashed]`, not `Crashed`.
-
-The library leaves one gap here.
-`RetryError` declares an `errors` attribute,
-but `retry()` builds one as `RetryError(tuple(errors))`,
-which leaves that attribute unset.
-The collected failures therefore sit in `outcome.args[0]`,
-and `outcome.errors` raises `AttributeError`.
-The third run of `retrying.py` counts them there,
-after the `match` narrows `outcome` from `str | RetryError` to the error.
+A feed that is offline on one attempt can be online on the next,
+so `screened()` leaves `Unavailable` in its error channel.
+`retry()` tries again after an `Unavailable`, until the schedule runs out.
+The `RetryError` that follows holds `Unavailable` errors,
+and its type is `RetryError[Unavailable]`.
 
 ### `repeat()` and `memoize()`
 

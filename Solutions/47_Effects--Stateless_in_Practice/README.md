@@ -1100,7 +1100,7 @@ a different design, a detail, or an equivalent alternative.
 
 [What Retry Cannot Judge](../../Chapters/47_Effects--Stateless_in_Practice.md#what-retry-cannot-judge)
 describes `retry()` applying one schedule to the whole error channel.
-Wrap `research()` with `retry()`, `catch()` the `RetryError`,
+Wrap `research()` with `retry()` and then with `catch(RetryError)`,
 and supply a `Time()` along with the feed and encyclopedia.
 Ask whether a headline that is the same on every attempt can produce a different result,
 then look at what `retry()` takes as arguments.
@@ -1188,15 +1188,15 @@ Its schedule decides when to try again,
 while every declared failure gets another try.
 ZIO provides that retry as `retryWhile`, which takes a predicate on the error.
 
-In Stateless, a selective retry means narrowing the channel first.
-`catch()` the failures that retrying cannot help,
-and convert each one to a value that is not an exception,
+To retry selectively in Stateless,
+write a function that catches the deterministic failures and converts each one to a value that is not an exception,
 as `screened()` does in [What Retry Cannot Judge](../../Chapters/47_Effects--Stateless_in_Practice.md#what-retry-cannot-judge).
-`retry()` counts any returned `Exception` as a failed attempt,
-so without the conversion it retries the `NotInteresting` that `catch()` returns.
-Then apply `retry()` to what remains.
-That narrowing takes more machinery than a predicate,
-and the converted value becomes part of the result type.
+Then apply `retry()` to that function.
+Without the conversion,
+`retry()` retries the `NotInteresting` that `catch()` returns,
+because it counts any returned `Exception` as a failed attempt.
+A function like `screened()` is more code than a predicate,
+and it moves each deterministic failure from the error channel into the result.
 
 Before you move on, name what separates your attempt from this one:
 a different design, a detail, or an equivalent alternative.

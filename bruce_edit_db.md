@@ -610,6 +610,21 @@ already stated nearby, as in a summary sentence that closes a section.
   value against a failure, a bottom, or special syntax, and stay.
   The one sibling, in Solutions 47 exercise 7 (Opus, `11473a0e`),
   took the same repair.
+- `47_Effects--Stateless_in_Practice` and its Solutions file
+  2026-12-12, was Claude-written, found by the reader's read Bruce
+  asked for with "do the suggestions" (the readings are Claude's):
+  "The library leaves one gap here. `RetryError` declares an `errors`
+  attribute, but ..." -> the first sentence cut. It rated what the
+  next sentence states, with a figure ("gap") and a count no reader
+  can check.
+  Solutions 47 exercise 7: "In Stateless, a selective retry means
+  narrowing the channel first." -> "To retry selectively in
+  Stateless, write a function that catches the deterministic failures
+  and converts each one to a value that is not an exception", and
+  "That narrowing takes more machinery than a predicate" -> "A
+  function like `screened()` is more code than a predicate". No
+  statement in `screened()` narrows a channel: the function catches
+  two failures and converts them.
 
 **Home.** literal (Accrued patterns and the "Vague descriptions"
 section), the pass that owns figures; deep-review (prose pass, "Vague").
@@ -896,7 +911,17 @@ reads the others as "prefer the noun" will overshoot.
   referents, `catch()` and the `NotInteresting`. The rewrite names
   both: "each attempt returns the `NotInteresting` that `catch()`
   catches, so `retry()` counts all three attempts as failed".
-  47 sightings, 8 chapters.
+- `47_Effects--Stateless_in_Practice` 2026-12-12, was Claude-written
+  (older passes), two sites found by the reader's read of "What Retry
+  Does to the Signature" that Bruce asked for with "do the
+  suggestions".
+  "`RetryError` declares an `errors` attribute, but `retry()` builds
+  one as `RetryError(tuple(errors))`" -> "builds the exception as".
+  The nearest noun "one" could stand for was the attribute.
+  "after the `match` narrows `outcome` from `str | RetryError` to the
+  error" -> "to `RetryError`", one sentence after "`outcome.errors`
+  raises `AttributeError`".
+  49 sightings, 8 chapters.
 
 **Home.** the `antecedents` skill, as a keep-when (its "zero ambiguous
 pointers, not zero pronouns" line). Not a separate sweep. Promoted
@@ -1043,6 +1068,12 @@ where-to-read-more sentence closing a section.
   the book demonstrates links the feature to the demonstration. The
   book came first: chapter 8 has `Annotated` only as a table row, and
   the Python docs would have been the third choice.
+- `47_Effects--Stateless_in_Practice` 2026-12-12, was Claude-written,
+  found by the reader's read Bruce asked for with "do the
+  suggestions": "applied to a cross-cutting concern." -> "applied to
+  a [cross-cutting concern](14_Techniques--Decorators.md)." Chapter
+  14 defines the term in its first paragraph, with retrying among its
+  examples, and no chapter between 14 and 47 uses it.
 
 **Home.** this file only: a linking convention rather than a prose
 register. Promoted 2026-09-16 on the second chapter's sighting (C12 -> R16).
@@ -3334,6 +3365,13 @@ the book-wide read that day (Opus agents, brief in
   holds three `NotInteresting` errors. A sentence that gives the
   reason for a step often describes the run without the step, so
   read each reason inside a recipe for which version it is true of.
+  The paragraph was rewritten later that day (Bruce's "do the
+  suggestions"). Both steps now come first ("write a function that
+  catches the deterministic failures and converts each one ... Then
+  apply `retry()` to that function"), and the framed reason follows
+  them: "Without the conversion, `retry()` retries the
+  `NotInteresting` that `catch()` returns, because it counts any
+  returned `Exception` as a failed attempt."
 
 **Home.** alternative (its own pass, `.claude/skills/alternative/SKILL.md`)
 | ambiguity (catalog and Accrued shapes) |
@@ -4327,6 +4365,15 @@ the free relative, Bruce: "a little awkward". Claude-written:
   Solutions 36), where the sentence is about a difference in content.
   No tool lists the shape; grep
   `(from|of|to|on) what \S+ \S+ (calls|raises|returns|yields|performs)`.
+
+Solutions `47_Effects--Stateless_in_Practice` 2026-12-12, exercise 7,
+was Claude-written (Opus 5.5, `11473a0e`), found in the pass Bruce
+asked for with "do the suggestions":
+- "Then apply `retry()` to what remains." -> "Then apply `retry()` to
+  that function." The sentence before had told the reader to write
+  the function, so the thing had a noun. The grep above misses "what
+  remains", which has no subject between "what" and its verb: add
+  `to what (remains|is left|follows)` to the read.
 
 **Home.** the global CLAUDE.md watch list (Tier 2, "whatever", with
 its paragraph, since 2026-11-16) | the project CLAUDE.md |
@@ -6832,8 +6879,28 @@ channel?":
   question followed from it (R3 has that sighting).
 - The sibling, `47_Effects--Stateless_in_Practice`: "the two channels
   an `Effect[A, E, R]` carries" now names both (R66).
+- `47_Effects--Stateless_in_Practice` 2026-12-12, was Claude-written
+  (Opus 5.5, `84ccf19f`): the list is a union in a listing's
+  signature. Reported by the super-prose pass over "What Retry Cannot
+  Judge" and applied at Bruce's "do the suggestions". `research()`
+  declares three failures. `screened()` in `retry_screened.py`
+  converted `NotInteresting`, the walkthrough said why, and no
+  sentence said what became of `NoArticle`, a failure as
+  deterministic as the one the listing converts (exercise 7 asks
+  about retrying "`Unavailable` alone"). A probe under `uv run` and
+  `ty` showed that a `screened()` that converts both runs and types
+  cleanly (`RetryError[Unavailable]`), so the listing converts both,
+  and each of the three failures has a sentence: "A missing article
+  stays missing between attempts, so `screened()` catches `NoArticle`
+  along with `NotInteresting`", "A feed that is offline on one
+  attempt can be online on the next, so `screened()` leaves
+  `Unavailable` in its error channel".
+- The test for a pass: a union in a signature is a list. When a
+  listing's argument sorts its members (worth another attempt or
+  not), count the members the listing and its walkthrough account
+  for.
 
-**Promotion.** Proposed: two chapters.
+**Promotion.** Proposed: three chapters (45, 46, 47).
 
 **Home.** ambiguity (Accrued shapes) | super-prose (pass 6) | this
 file.
@@ -7065,10 +7132,31 @@ before the definition it follows from, was Claude-written
 - The test for a pass: for each type expansion in the prose, find
   the definition it is computed from. If the definition comes later,
   move the expansion to it, or give the one fact the sentence needs.
+- `47_Effects--Stateless_in_Practice` 2026-12-12, two sightings in
+  the work Bruce asked for with "do the suggestions" (the readings
+  are Claude's).
+  A thing the Part taught under a name: "The added `Need[Time]` is
+  the thesis of both chapters applied to a cross-cutting concern." ->
+  "The added `Need[Time]` is Effect tracking applied to a
+  [cross-cutting concern](14_Techniques--Decorators.md)." No sentence
+  in chapter 46 or 47 calls anything a thesis. The phrase dates from
+  the split of one chapter into two (`da9df2ba`), and the paragraph's
+  next sentence already says "In a system with untracked Effects".
+  A listing ahead of its explanation: `retry_screened.py`
+  (`84ccf19f`) used `RetryError[...]`, `outcome.args[0]`, and the
+  `Time()` in `supply()` one section above "What Retry Does to the
+  Signature", which explains all three. That section moved up, above
+  "What Retry Cannot Judge" (C112 has what the move did to the
+  pointers).
+- The test for a pass: when a listing is added, list the names it
+  uses that an earlier listing showed and no sentence has explained,
+  and find the sentence that explains each. If that sentence is below
+  the listing, in its section or the next, the listing or the section
+  moves.
 
 **Promotion.** Proposed, as a rule of its own: a code-span name's
-first mention says what it is. Two chapters (45's `__aiter__()`, 46's
-`Need`).
+first mention says what it is. Three chapters (45's `__aiter__()`,
+46's `Need`, 47's `RetryError[...]` under `retry_screened.py`).
 
 ### C80. Two paragraphs that make one point between them become one paragraph that states it
 
@@ -8447,9 +8535,62 @@ Claude's; Bruce has not ruled on it):
   explains `RetryError[...]`, the `Time()` in `supply()`, and
   `outcome.args[0]`, all of which the new listing uses. Section order
   is a teaching-pass matter and went into the report.
+- Later that day, at Bruce's "do the suggestions", the signature
+  section moved above "What Retry Cannot Judge", back under
+  `retrying.py`. The two anchors came off ("the third run of
+  `retrying.py`" -> "the third run"), and the file name went to the
+  opener of the section the move left further from the listing:
+  "Read the trace before you use `retry()` on real code." -> "Read
+  the trace of `retrying.py` before you use `retry()` on real code."
+  A move changes the nearest listing of two sections, the one that
+  moved and the one it passed, so the pointers of both are reread.
+- The check's first firing: under the key of `4d547ae9`,
+  `tip positional CH=47` printed both keeps as `NEW` with
+  `(retrying.py)`, beside `stale` lines with `(retry_screened.py)`.
+  The opener's pointer, "the trace", is outside the check's patterns
+  and was found by the reread.
 
 **Home.** antecedents (Accrued patterns) | super-prose (pass 5) |
 `tools/PROSE_CHECKS.md` (`tip positional`) | this file.
+
+### C113. A function's code span, parentheses and all, is a noun: give the sentence a verb
+
+**Test.** A function's name in a code span, with its call
+parentheses, stands where the sentence needs a verb: "`catch()` the
+failures that retrying cannot help". Code font and `()` say "a
+function", the grammar asks for an action, and the sentence parses on
+the second read. Write the verb in prose and keep the code span as a
+noun ("write a function that catches the deterministic failures"), or
+write the call the reader makes ("and then with
+`catch(RetryError)`").
+
+**Keep when.** A keyword with no parentheses that Python programmers
+use as a verb, as the book does ("the caller must `await` a call to
+any of the three").
+
+**Sightings.** 1, Solutions `47_Effects--Stateless_in_Practice`
+2026-12-12, exercise 7, was Claude-written (Opus 5.5, `11473a0e`, and
+a hint from `c6271a94`), found in the pass Bruce asked for with "do
+the suggestions" (the reading is Claude's; Bruce has not ruled on
+it):
+- "`catch()` the failures that retrying cannot help, and convert each
+  one to a value that is not an exception" -> "write a function that
+  catches the deterministic failures and converts each one to a value
+  that is not an exception".
+- The hint: "Wrap `research()` with `retry()`, `catch()` the
+  `RetryError`, and supply a `Time()`" -> "Wrap `research()` with
+  `retry()` and then with `catch(RetryError)`, and supply a
+  `Time()`".
+- The chapter had a third, repaired earlier that day under R12 for
+  its pronoun: "`catch()` it inside a function of your own" -> "catch
+  that failure inside a function of your own".
+- A grep of both trees for a code span with parentheses before "the",
+  "a", "an", "each", "every", "that", or "it" found no other site.
+  All three were written about one function.
+
+**Home.** stutter (Accrued shapes; no pass owns the shape, and the
+stutter test comes closest: a code span doing a prose word's job) |
+super-prose (pass 11) | this file.
 
 ## Retired
 

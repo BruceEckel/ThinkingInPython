@@ -533,4 +533,16 @@ and it becomes part of every future pass.
   listings define) is still read by hand, from the new listing down
   to the next listing.
   Keep a name the new listing lacks ("`retried` is:").
+  Later that day the signature section moved above "What Retry
+  Cannot Judge", back under `retrying.py` (Bruce's "do the
+  suggestions"), and the check printed both keeps as `NEW` with
+  `(retrying.py)`.
+  A move changes the nearest listing of two sections, the one that
+  moved and the one it passed.
+  The moved section's anchors came off ("the third run"), and the
+  section it passed gained one: "Read the trace before you use
+  `retry()`" became "Read the trace of `retrying.py` before you use
+  `retry()`".
+  "The trace" is outside the check's patterns, so reread the first
+  sentence of each section a move touches.
   C112 in `bruce_edit_db.md`.

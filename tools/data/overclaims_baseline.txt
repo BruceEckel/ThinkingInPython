@@ -793,6 +793,7 @@ Chapters/47_Effects--Stateless_in_Practice.md	[BOUND] An Effect that asks for te
 Chapters/47_Effects--Stateless_in_Practice.md	[BOUND] CODE also decorates a generator function, so one function can make the request and declare the failure
 Chapters/47_Effects--Stateless_in_Practice.md	[BOUND] CODE and CODE in one function
 Chapters/47_Effects--Stateless_in_Practice.md	[BOUND] CODE asks for two things, and both are leaves
+Chapters/47_Effects--Stateless_in_Practice.md	[BOUND] CODE changes the signature in three ways
 Chapters/47_Effects--Stateless_in_Practice.md	[BOUND] CODE comes from the only two schedule combinators the library has
 Chapters/47_Effects--Stateless_in_Practice.md	[BOUND] CODE handles the two channels differently
 Chapters/47_Effects--Stateless_in_Practice.md	[BOUND] CODE in Error Handling has the same two operations, with the chaining written as CODE calls
@@ -822,7 +823,6 @@ Chapters/47_Effects--Stateless_in_Practice.md	[BOUND] The accessor gives the req
 Chapters/47_Effects--Stateless_in_Practice.md	[BOUND] The difference between the two ways in is what the type checker verifies
 Chapters/47_Effects--Stateless_in_Practice.md	[BOUND] The error channel you have seen has one way in and one way out
 Chapters/47_Effects--Stateless_in_Practice.md	[BOUND] The library gives you no way to acquire a resource in one Effect and release it after a later one finishes
-Chapters/47_Effects--Stateless_in_Practice.md	[BOUND] The library leaves one gap here
 Chapters/47_Effects--Stateless_in_Practice.md	[BOUND] The run at CODE prints its outcome alone, since CODE raises CODE where CODE prints CODE
 Chapters/47_Effects--Stateless_in_Practice.md	[BOUND] The second call's answer comes from CODE's cache entry, because CODE keys on CODE alone
 Chapters/47_Effects--Stateless_in_Practice.md	[BOUND] The two calls repeat the CODE and CODE runs of CODE

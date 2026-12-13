@@ -573,3 +573,25 @@ and it becomes part of every future pass.
   half the chapter. A subsection that needs the fourth level is a
   sign to measure the parent and look one level up.
   C106 in `bruce_edit_db.md`.
+- **A listing ahead of the section that explains it.**
+  Chapter 47's `retry_screened.py` (2026-12-12, added by `84ccf19f`)
+  used `RetryError[...]`, `outcome.args[0]`, and the `Time()` in
+  `supply()`.
+  "What Retry Does to the Signature", one section further down,
+  explains all three.
+  At Bruce's "do the suggestions" that section moved above the
+  listing's section.
+  When a listing is added, list the names it uses that no sentence
+  has explained, and find the sentence that explains each.
+  If that sentence is below the listing, in its section or the next,
+  the listing or the section moves.
+  After a move, reread the first sentence of each section the move
+  touched and of the section that follows them, for a pointer the
+  move stranded (the antecedents skill has the two this move
+  changed).
+  The same pass renamed a label: "The added `Need[Time]` is the
+  thesis of both chapters applied to a cross-cutting concern" became
+  "is Effect tracking applied to a [cross-cutting concern]".
+  No sentence in either chapter calls anything a thesis, and the
+  Part's term was one sentence away ("untracked Effects").
+  C79 in `bruce_edit_db.md`.

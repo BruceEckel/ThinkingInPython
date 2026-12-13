@@ -561,3 +561,24 @@ Shapes Bruce flags that the catalog above did not name, dated, with the sentence
   The scan of both trees that day found nine other sentences, all
   kept.
   C59 in `bruce_edit_db.md`.
+- 2026-12-12, chapter 47: a union in a listing's signature is a
+  list, and the listing spoke for one member.
+  `research()` declares `Unavailable | NotInteresting | NoArticle`.
+  `screened()` in `retry_screened.py` converted `NotInteresting`,
+  the walkthrough said why, and no sentence said what became of
+  `NoArticle`, a failure as deterministic as the one converted
+  (reported by the super-prose pass, applied at Bruce's "do the
+  suggestions").
+  It is the list-of-three shape above with the list in code: the
+  reader counts the union's members against the cases the listing
+  handles.
+  A probe under `uv run` and `ty` showed that a `screened()` that
+  converts both runs and types cleanly, so the listing converts
+  both, and each failure has a sentence that opens on the fact about
+  it: "A missing article stays missing between attempts, so
+  `screened()` catches `NoArticle` along with `NotInteresting`", "A
+  feed that is offline on one attempt can be online on the next, so
+  `screened()` leaves `Unavailable` in its error channel".
+  When a listing's argument sorts the members of a union, count the
+  members the listing and its walkthrough account for.
+  C75 in `bruce_edit_db.md`.
