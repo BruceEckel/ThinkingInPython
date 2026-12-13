@@ -555,6 +555,28 @@ and it becomes part of every future pass.
   No sentence tells the reader how the book is built: grep the scope
   for `book's (listings|build)`, `unattended`, and `no (terminal|keyboard)`.
   C31 in `bruce_edit_db.md`, sighting 5.
+- **A claim about a run the listing never makes gets an exercise.**
+  "A missing article stays missing between attempts, so `screened()`
+  catches `NoArticle` along with `NotInteresting`" and "`retry()`
+  tries again after an `Unavailable`, until the schedule runs out"
+  stood under chapter 47's `retry_screened.py`, which runs
+  `screened()` under the `WEATHER` feed alone (2026-12-12, a find of
+  Claude's in the reader's read, run at Bruce's "do the suggestions").
+  The reader saw neither claim run, in a listing or in an exercise.
+  For each walkthrough sentence that says what the listing's function
+  does with an input, find the call that passes that input: in the
+  listing, in another listing of the chapter, in its Exercises, or in
+  its Solutions file.
+  When no call exists and the section's argument needs the output on
+  the page, the repair is a listing (the bullet above).
+  Otherwise add an exercise at the end of the chapter's list, so that
+  no exercise number moves, and put "(see exercise n)" on the claim.
+  Probe the run before writing the exercise: its outputs become the
+  solution's `#:` markers and its "Done when".
+  A solution cannot import a chapter listing whose demo code runs at
+  import, so it copies the function, and its hint tells the reader to
+  copy it too.
+  C31 in `bruce_edit_db.md`, sighting 6.
 - **A list whose order matters says "in order".**
   "A Koka function type has three parts: the parameter types, the
   Effect row, and the result type. The row sits between the other

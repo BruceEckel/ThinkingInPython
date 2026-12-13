@@ -5480,6 +5480,34 @@ instead of describing it":
   production version", "the real implementation", or "the other
   version" does, and the page has no listing of it.
 
+6, `47_Effects--Stateless_in_Practice` 2026-12-12, the exercise-sized
+form. A find of Claude's in the reader's read of "What Retry Cannot
+Judge" (the report of `d50d5321`), run at Bruce's "do the
+suggestions", and not counted toward promotion:
+- "A missing article stays missing between attempts, so `screened()`
+  catches `NoArticle` along with `NotInteresting`" and "`retry()`
+  tries again after an `Unavailable`, until the schedule runs out"
+  stood under `retry_screened.py`, which runs `screened()` under the
+  `WEATHER` feed alone. No listing in the chapter and no exercise ran
+  either case. -> exercise 15 runs `retry(three)(screened)` under
+  `STOCKS` with `EMPTY` and under `DeadWire`, and the second claim
+  carries "(see exercise 15)".
+- The test for the exercise-sized form: a walkthrough sentence says
+  what the listing's function does with an input the listing never
+  passes. Grep the chapter's listings, its Exercises, and its
+  Solutions file for a call that passes that input. When none does
+  and the section's argument needs the output on the page, the repair
+  is the listing (sightings 4 and 5). Otherwise it is an exercise at
+  the end of the chapter's list, so that no exercise number moves,
+  with "(see exercise n)" on the claim.
+- Probe the run before writing the exercise. Its outputs become the
+  solution's `#:` markers and its "Done when" (here one `feed:
+  fetching` line and `no article on that topic`, and a `RetryError`
+  that holds three `Unavailable` errors).
+- A solution cannot import a chapter listing whose demo code runs at
+  import, so `exercise_15.py` copies `screened()`, and its hint tells
+  the reader to copy the function and why.
+
 **Promotion.** Proposed: three chapters.
 
 **Home.** this file; the deep-review skill (teaching) if promoted;

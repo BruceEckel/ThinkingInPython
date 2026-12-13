@@ -291,8 +291,14 @@ Solutions/46_Effects--Stateless/README.md	the second `info`	In the second `info`
 Solutions/46_Effects--Stateless/README.md	the second `run()`	The type checker removes `Need[Console]` from the requirements and leaves `Need[Clock]` open, so the second `run()` needs a `# type: ignore`.	exercise_6.py
 Solutions/47_Effects--Stateless_in_Practice/README.md	The line that	**Lift the failure into the channel.** The line that restores the guarantee is `@throws(KeyError)`.	exercise_2.py
 Solutions/47_Effects--Stateless_in_Practice/README.md	both runs	Each call to `ticking()` builds a fresh handler with its own stored moment, so both runs in the listing start at 23:59:59.	advancing_clock.py
+Solutions/47_Effects--Stateless_in_Practice/README.md	each attempt	The trace of this run is empty, so the count comes from the `RetryError`: three `Unavailable` errors, one for each attempt.	exercise_15.py
+Solutions/47_Effects--Stateless_in_Practice/README.md	each attempt	`screened()` leaves `Unavailable` in its error channel, so `retry()` counts each attempt as failed and tries again until the schedule `three` runs out.	exercise_15.py
+Solutions/47_Effects--Stateless_in_Practice/README.md	every attempt	**Use every attempt.** `DeadWire.latest()` raises `Unavailable` on every call.	exercise_15.py
+Solutions/47_Effects--Stateless_in_Practice/README.md	every attempt	`DeadWire` is offline on every attempt, so all three fail.	exercise_15.py
 Solutions/47_Effects--Stateless_in_Practice/README.md	every attempt	`WEATHER`'s headline and `TOPICS`'s two topics are the same on every attempt, so `topic_of()` returns the same answer every time.	exercise_7.py
 Solutions/47_Effects--Stateless_in_Practice/README.md	first attempt	It ends with the answer the first attempt produced.	exercise_7.py
+Solutions/47_Effects--Stateless_in_Practice/README.md	second attempt	A missing article stays missing, so a second attempt would raise `NoArticle` again.	exercise_15.py
 Solutions/47_Effects--Stateless_in_Practice/README.md	the inner loop	Each time a draw fails, `run_load()` breaks out of the inner loop, leaves the `connected` block, and asks for another source.	exercise_4.py
 Solutions/47_Effects--Stateless_in_Practice/README.md	the last `Put`	The `Cell` version has one piece of state, so the next `Get` returns the value the last `Put` wrote.	test_ch47_wallet.py
 Solutions/47_Effects--Stateless_in_Practice/README.md	the next `Get`	The `Cell` version has one piece of state, so the next `Get` returns the value the last `Put` wrote.	test_ch47_wallet.py
+Solutions/47_Effects--Stateless_in_Practice/README.md	three attempts	The predictions are one attempt that ends in `no article on that topic`, and three attempts that end in a `RetryError`.	exercise_15.py

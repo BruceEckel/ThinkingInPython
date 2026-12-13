@@ -704,6 +704,7 @@ Chapters/47_Effects--Stateless_in_Practice.md	[CAN] That state can fail in one w
 Chapters/47_Effects--Stateless_in_Practice.md	[CAN] The handler answering it is an ordinary function, so the answer can differ at every request.
 Chapters/47_Effects--Stateless_in_Practice.md	[CAN] The program reads something from outside, and each reading can differ from the last.
 Chapters/47_Effects--Stateless_in_Practice.md	[CAN] The reclaiming can come after an CODE clause around CODE has handled the exception and finished.
+Chapters/47_Effects--Stateless_in_Practice.md	[CAN] What Retry Cannot Judge describes two more cases: a missing article and an offline feed.
 Chapters/47_Effects--Stateless_in_Practice.md	[CAUS] Need Dependencies shows: That error is the CODE that Dependencies That Need Dependencies shows in full.
 Chapters/47_Effects--Stateless_in_Practice.md	[CAUS] make version fail: Then make each version fail with an undeclared exception type and compare what the type checker reports for each.
 Chapters/47_Effects--Stateless_in_Practice.md	[CAUS] needs Concurrency describes: Processes re-import the module, so the driver needs the CODE guard Concurrency describes.
@@ -1064,6 +1065,7 @@ Solutions/46_Effects--Stateless/README.md	[SAME+NEW] work: Retrying means runnin
 Solutions/46_Effects--Stateless/README.md	[TWO] So CODE gives the same result for a spent Effect as for one that succeeds and returns CODE.
 Solutions/46_Effects--Stateless/README.md	[TWO] When the body raises a CODE, CODE catches the exception and yields it as a value instead of letting it propagate up the stack.
 Solutions/47_Effects--Stateless_in_Practice/README.md	[CAN] A caller that takes a CODE can no longer assemble a mismatched set by accident, because it receives a whole cast, with the actors chosen inside it.
+Solutions/47_Effects--Stateless_in_Practice/README.md	[CAN] A feed that is offline on one attempt can be online on the next, so another attempt can succeed.
 Solutions/47_Effects--Stateless_in_Practice/README.md	[CAN] A handler still chooses the moment, and it can choose 23:59:59, but both strings then carry that moment.
 Solutions/47_Effects--Stateless_in_Practice/README.md	[CAN] CODE builds an ordinary function from an CODE to a CODE, so a test can call that function with an CODE and check which CODE it returns.
 Solutions/47_Effects--Stateless_in_Practice/README.md	[CAN] Exercise 13 extends the chapter's bakery, repeated here without its demo so the solution can import it:

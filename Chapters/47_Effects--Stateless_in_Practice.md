@@ -1760,7 +1760,8 @@ the message that `report()` in `scenarios.py` returns for that failure.
 
 A feed that is offline on one attempt can be online on the next,
 so `screened()` leaves `Unavailable` in its error channel.
-`retry()` tries again after an `Unavailable`, until the schedule runs out.
+`retry()` tries again after an `Unavailable`, until the schedule runs out
+(see exercise 15).
 The `RetryError` that follows holds `Unavailable` errors,
 and its type is `RetryError[Unavailable]`.
 
@@ -2556,3 +2557,10 @@ Try each exercise before opening its [solution](../Solutions/47_Effects--Statele
     and say what that recovers of the *Abstract Factory* and what it does not.
     Then add a fourth actor to `encounter()` and count the lines you edit in `quest.py`,
     `casts.py`, and `two_games.py`.
+15. `retry_screened.py` runs `screened()` under `WEATHER`.
+    [What Retry Cannot Judge](#what-retry-cannot-judge)
+    describes two more cases: a missing article and an offline feed.
+    Run `retry(three)(screened)` for each case,
+    under `STOCKS` with the `EMPTY` shelf and under `DeadWire` with `SHELF`.
+    Before each run, predict how many attempts `retry()` makes and how the run ends.
+    Then say why the two runs differ.

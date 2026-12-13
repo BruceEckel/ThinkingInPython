@@ -382,7 +382,16 @@ each pass hands the next one less to do.
    of describing it" -> `greet_console.py`). First grep the
    chapter's Exercises and its Solutions file for that code: a
    listing that answers an exercise takes the exercise's place, and
-   which exercise replaces it is Bruce's call. Under a listing that introduces
+   which exercise replaces it is Bruce's call. A claim about an
+   input the listing never passes is the same fault at exercise size
+   ("`retry()` tries again after an `Unavailable`, until the schedule
+   runs out" under chapter 47's `retry_screened.py`, which runs the
+   `WEATHER` feed alone). Grep the chapter's listings, its Exercises,
+   and its Solutions file for a call that passes that input. When
+   none does and the section's argument stands without the output on
+   the page, add an exercise at the end of the chapter's list that
+   makes the run, and put "(see exercise n)" on the claim (C31
+   sighting 6, a find of Claude's). Under a listing that introduces
    several names, list the paragraphs by the name each is about; a
    name at two places in the list fails, and its sentences are
    gathered in the listing's order, signature, body, call (chapter
@@ -1007,6 +1016,13 @@ check that the page answers it before the paragraph ends:
   would a plain function print the same output? The repair says in the
   listing's lead-in that it is the trivial case, then adds one minimal
   listing per kind, each doing one thing, C97.)
+- A claim about what the listing's function does with an input the
+  listing never passes: where does the reader see that run? ("A
+  missing article stays missing between attempts, so `screened()`
+  catches `NoArticle`", under `retry_screened.py`, which runs the
+  `WEATHER` feed alone. A listing when the section's argument needs
+  the output on the page; otherwise an exercise that makes the run,
+  with "(see exercise n)" on the claim, C31 sighting 6.)
 
 A question the page leaves open is a finding, under any rule or none.
 Fix it under the pass that owns it. When no pass does, say so in the

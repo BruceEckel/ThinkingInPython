@@ -768,6 +768,7 @@ STOCKS: Final[Wire] = Wire("stock market rising")
 WEATHER: Final[Wire] = Wire("mild and cloudy")
 SHELF: Final[Library] = Library(
     {"stock market": "a history"})
+EMPTY: Final[Library] = Library({})
 ```
 
 ```python
@@ -2342,6 +2343,158 @@ because the new actor stays inside the factories.
 That distribution is the argument for the factory.
 The functions that name a whole cast take the edits,
 and the code that calls a factory to stage a scene stays the same.
+
+Before you move on, name what separates your attempt from this one:
+a different design, a detail, or an equivalent alternative.
+
+</details>
+</details>
+</details>
+</details>
+
+## 15. A missing article and a dead wire
+
+> `retry_screened.py` runs `screened()` under `WEATHER`.
+> [What Retry Cannot Judge](../../Chapters/47_Effects--Stateless_in_Practice.md#what-retry-cannot-judge)
+> describes two more cases: a missing article and an offline feed.
+> Run `retry(three)(screened)` for each case,
+> under `STOCKS` with the `EMPTY` shelf and under `DeadWire` with `SHELF`.
+> Before each run, predict how many attempts `retry()` makes and how the run ends.
+> Then say why the two runs differ.
+
+<details>
+<summary>Where to look</summary>
+
+[What Retry Cannot Judge](../../Chapters/47_Effects--Stateless_in_Practice.md#what-retry-cannot-judge)
+says which failures `screened()` converts to a `str` and which failure it leaves in its error channel.
+Copy `screened()` and `three` into a new file,
+because an import from `retry_screened.py` executes that listing's two runs.
+The `DeadWire` run has an empty trace,
+so count its attempts from the errors that the `RetryError` holds.
+To get the `RetryError` as a value,
+wrap the retried function in `catch(RetryError)`,
+as `retry_screened.py` does for `naive`.
+
+<details>
+<summary>The shape</summary>
+
+```python
+# The shape of exercise_15.py
+from datetime import timedelta
+from feeds import EMPTY, SHELF, STOCKS, DeadWire
+from research import (Encyclopedia, Feed, NoArticle,
+                      NotInteresting, Unavailable, research)
+from stateless import (Effect, Need, catch, retry, run,
+                       supply)
+from stateless.functions import RetryError
+from stateless.schedule import recurs, spaced
+from stateless.time import Time
+
+def screened() -> Effect[
+    Need[Feed] | Need[Encyclopedia], Unavailable, str
+]:
+    ...
+
+def run_screened(
+    feed: Feed, book: Encyclopedia
+) -> str | RetryError:
+    ...
+```
+
+<details>
+<summary>Done when</summary>
+
+you wrote both predictions before running.
+Under `STOCKS` with `EMPTY`,
+your run prints one `feed: fetching` line and one `library:` line,
+and ends with `no article on that topic`.
+Under `DeadWire`, your `RetryError` holds three `Unavailable` errors.
+Your explanation says which of the two failures can change between attempts.
+
+<details>
+<summary>Solution</summary>
+
+If you leave out `catch(RetryError)`,
+as `retry_screened.py` does for `screened()` under `WEATHER`,
+`run()` raises the `RetryError` in the `DeadWire` scenario.
+The script stops at a traceback that ends with the three `Unavailable` errors.
+The solution adds `catch(RetryError)`,
+so `run()` returns the `RetryError` as a value.
+
+```python
+# exercise_15.py
+from datetime import timedelta
+from feeds import EMPTY, SHELF, STOCKS, DeadWire
+from research import (Encyclopedia, Feed, NoArticle,
+                      NotInteresting, Unavailable, research)
+from stateless import (Effect, Need, catch, retry, run,
+                       supply)
+from stateless.functions import RetryError
+from stateless.schedule import recurs, spaced
+from stateless.time import Time
+
+three = recurs(3, spaced(timedelta(milliseconds=1)))
+
+def screened() -> Effect[
+    Need[Feed] | Need[Encyclopedia], Unavailable, str
+]:
+    caught = catch(NotInteresting, NoArticle)
+    found = yield from caught(research)()
+    match found:
+        case NotInteresting():
+            return "nothing worth researching"
+        case NoArticle():
+            return "no article on that topic"
+        case _:
+            return found
+
+retried = catch(RetryError)(retry(three)(screened))
+
+def run_screened(
+    feed: Feed, book: Encyclopedia
+) -> str | RetryError:
+    return run(supply(feed, book, Time())(retried)())
+
+print(run_screened(STOCKS, EMPTY))
+#: feed: fetching
+#: library: looking up stock market
+#: no article on that topic
+dead = run_screened(DeadWire(), SHELF)
+match dead:
+    case RetryError():
+        print([type(e).__name__ for e in dead.args[0]])
+#: ['Unavailable', 'Unavailable', 'Unavailable']
+```
+
+The predictions are one attempt that ends in `no article on that topic`,
+and three attempts that end in a `RetryError`.
+
+**Upcast at the boundary.**
+The `Feed` and `Encyclopedia` annotations on `run_screened()` upcast each implementation,
+as `as_type()` does in `retry_screened.py`'s `env`.
+
+**Stop after one attempt.**
+`STOCKS`'s headline names the topic `stock market`.
+`EMPTY` is `Library({})`,
+so its `article()` prints the `library:` line and raises `NoArticle`.
+`screened()` returns a `str` for `NoArticle`,
+so `retry()` counts the attempt as a success and stops.
+The trace has one `feed: fetching` line, so `retry()` made one attempt.
+
+**Use every attempt.**
+`DeadWire.latest()` raises `Unavailable` on every call.
+`screened()` leaves `Unavailable` in its error channel,
+so `retry()` counts each attempt as failed and tries again until the schedule `three` runs out.
+The trace of this run is empty, so the count comes from the `RetryError`:
+three `Unavailable` errors, one for each attempt.
+
+The runs differ because `screened()` converts `NoArticle` to a result and leaves `Unavailable` as a failure.
+`Unavailable` is the failure that can change between attempts.
+A feed that is offline on one attempt can be online on the next,
+so another attempt can succeed.
+A missing article stays missing,
+so a second attempt would raise `NoArticle` again.
+`DeadWire` is offline on every attempt, so all three fail.
 
 Before you move on, name what separates your attempt from this one:
 a different design, a detail, or an equivalent alternative.

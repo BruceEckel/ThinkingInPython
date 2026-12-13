@@ -328,7 +328,9 @@ Solutions/46_Effects--Stateless/README.md	[PAST] put: Two of the six orderings p
 Solutions/46_Effects--Stateless/README.md	[PAST] read: ** CODE at strength CODE exceeds the robotic nailer's force of CODE, so both its rows read CODE.
 Solutions/46_Effects--Stateless/README.md	[PAST] was: That CODE was the body's only yield expression, so without it CODE returns CODE where its annotation declares a CODE.
 Solutions/46_Effects--Stateless/README.md	[PAST] was: The body of CODE was correct before the fix.
+Solutions/47_Effects--Stateless_in_Practice/README.md	[PAST] made: The trace has one CODE line, so CODE made one attempt.
 Solutions/47_Effects--Stateless_in_Practice/README.md	[PAST] read: Give the Ability fields for the range, and read them off the request in the handler.
 Solutions/47_Effects--Stateless_in_Practice/README.md	[PAST] started: your handler, started at CODE with a one-second step, makes the chapter's CODE return CODE for the entry CODE.
 Solutions/47_Effects--Stateless_in_Practice/README.md	[PAST] widened: CODE's error parameter, widened to include CODE.
+Solutions/47_Effects--Stateless_in_Practice/README.md	[PAST] wrote: you wrote both predictions before running.
 Solutions/47_Effects--Stateless_in_Practice/README.md	[PAST] wrote: you wrote your prediction before running, and the run prints CODE and then CODE, with no CODE line.

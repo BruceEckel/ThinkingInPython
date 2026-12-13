@@ -62,6 +62,7 @@ Chapters/State_Machines	State_Machines	2	The mood machine, as `Enum` members
 Chapters/State_Machines	State_Machines	3	A word-driven state machine with per-state transition tables
 Chapters/State_Machines	State_Machines	9	A `Nickel` with No Rule
 Chapters/Stateless	Effect_Management	2	Threading a `Log` Effect through every signature
+Chapters/Stateless_in_Practice	Stateless_in_Practice	15	A missing article and a dead wire
 Chapters/Stateless_in_Practice	Stateless_in_Practice	5	A fourth failure
 Chapters/Static_Types	Static_Types	10	A `Final` tuple
 Chapters/Static_Types	Static_Types	5	What a missing type parameter default loses
