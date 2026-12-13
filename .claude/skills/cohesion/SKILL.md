@@ -340,6 +340,20 @@ and it becomes part of every future pass.
   `__iter__()` it calls `__aiter__()` once ... In place of
   `__next__()` it awaits `__anext__()` on each pass."
   R76 in `bruce_edit_db.md`.
+  A state has a taught word too (2026-12-12, chapter 47, in a pass
+  Bruce asked for; the reading is Claude's): "That is the same silent
+  `None` that [An Effect Runs Once] shows for a spent Effect" linked
+  a section that says "exhausts the generator" and "that exhausted
+  generator", and chapter 22 teaches the state under the heading "An
+  Exhausted Generator Is Silently Empty". The chapter said "spent"
+  four times and now says "exhausted".
+  For each word the scope gives an object's state after use (spent,
+  used up, consumed, drained, finished), open the section the
+  sentence links, or the chapter that taught the state, and write
+  that section's word.
+  Keep a word for a different state ("a half-spent generator", one
+  partly consumed).
+  R77 in `bruce_edit_db.md`, sighting 3.
 - **Two paragraphs that make one point between them.**
   Chapter 45's "Half a Coroutine by Design" opened with a paragraph
   that recalled a premise ("The chapter's opening treats a function's

@@ -701,7 +701,6 @@ Chapters/47_Effects--Stateless_in_Practice.md	[CAN] CODE also decorates a genera
 Chapters/47_Effects--Stateless_in_Practice.md	[CAN] CODE can recover a defect, and the runtime logs it as a dying fiber.
 Chapters/47_Effects--Stateless_in_Practice.md	[CAN] It can print, it can fail, and you can retry it.
 Chapters/47_Effects--Stateless_in_Practice.md	[CAN] That state can fail in one way, and the failure is silent.
-Chapters/47_Effects--Stateless_in_Practice.md	[CAN] The Effect is a generator, one CODE spends it, and only the function can build a second description.
 Chapters/47_Effects--Stateless_in_Practice.md	[CAN] The handler answering it is an ordinary function, so the answer can differ at every request.
 Chapters/47_Effects--Stateless_in_Practice.md	[CAN] The program reads something from outside, and each reading can differ from the last.
 Chapters/47_Effects--Stateless_in_Practice.md	[CAN] The reclaiming can come after an CODE clause around CODE has handled the exception and finished.

@@ -146,7 +146,8 @@ state and "the message the action set" reads as a set of actions.
 **Keep when.** The prose word names the identifier itself ("`run()` runs
 the steps" is about `run()`).
 
-**Sightings.** 6 (additive), 3 chapters
+**Sightings.** 9 (additive), 6 chapters (the line read "6 (additive),
+3 chapters" until 2026-12-12, two bullets behind the list)
 - `26_Patterns--Factory` 2026-09-01 (`40323f50`), was Claude-written, in
   a chapter whose class is `Shape`: "the shape a factory-object design
   takes" -> "the form a factory-object design takes"
@@ -187,6 +188,25 @@ the steps" is about `run()`).
   next two questions ("does it not mention the result channel?",
   "why isn't it just 'Console'?") followed from the two words the
   edit had dropped.
+- `47_Effects--Stateless_in_Practice` 2026-12-12, was Claude-written,
+  found in the super-prose pass Bruce asked for over "`retry()` and a
+  Flaky Database" and "`repeat()` and `memoize()`" (the reading is
+  Claude's; Bruce has not ruled on it):
+  - "A repeat call with the same argument gets that object back from
+    the cache." -> "A later call with the same argument gets that
+    object back from the cache." The subsection is titled "`repeat()`
+    and `memoize()`", and two paragraphs up `repeat()` makes three
+    calls, so "a repeat call" reads as one of those. "Repeat" is a
+    common verb, which the content-word limit above skips. The limit
+    fits a word whose identifier is elsewhere in the chapter, and
+    here the identifier is the section's subject.
+  - "`spaced()` yields the same interval forever, and `recurs()`
+    stops it after `n` yields." -> "`spaced()` returns a schedule
+    that yields the same interval forever, and `recurs()` keeps the
+    first `n` intervals of that schedule." In a Part whose mechanism
+    is `yield`, "`spaced()` yields" says `spaced()` is a generator
+    function. `stateless/schedule.py` 0.6.1 has it return a
+    `Schedule`, and the schedule's iterator yields.
 
 **Home.** this file only. Promoted at Bruce's call (2026-08-29).
 
@@ -630,6 +650,18 @@ already stated nearby, as in a summary sentence that closes a section.
   function like `screened()` is more code than a predicate". No
   statement in `screened()` narrows a channel: the function catches
   two failures and converts them.
+- `47_Effects--Stateless_in_Practice` 2026-12-12, "`repeat()` and
+  `memoize()`", was Claude-written, found in the super-prose pass
+  Bruce asked for (the reading is Claude's): "That wrapper exists
+  because a generator runs once. For the same reason, `retry()`
+  decorates the function." -> "If you apply `functools.lru_cache` to
+  `save_user()` directly, a later call gets the exhausted generator
+  back, so `run()` produces `None`." The reason was a property of
+  generators, and the reader had to work out what goes wrong without
+  the wrapper. The repair shows that design and its result, under a
+  frame (R57), after a probe: with `lru_cache` on `save_user()`, the
+  second `run()` printed `None`. The second sentence restated the
+  `retry()` paragraph 190 lines up and went (R19).
 
 **Home.** literal (Accrued patterns and the "Vague descriptions"
 section), the pass that owns figures; deep-review (prose pass, "Vague").
@@ -3880,6 +3912,21 @@ so the read still applies test 6 by hand. One was test 7.
   language put each claim beside its reference. "The same X" said of
   several things is one claim for each of them: check every member,
   and give a member that differs a sentence of its own.
+- `47_Effects--Stateless_in_Practice` 2026-12-12, a second term two
+  listings up, found in the super-prose pass Bruce asked for over
+  "`repeat()` and `memoize()`" (the reading is Claude's): "The same
+  schedule that governed three attempts now governs three repetitions
+  of `save_user()`, and the tuple holds every result in order." ->
+  "Under the schedule that limits `retry()` to three attempts,
+  `repeat()` calls `save_user()` three times. The tuple holds every
+  result in order." Three listings define `three` with one
+  expression, and two walkthroughs above say "three attempts",
+  `retrying.py`'s and `retry_screened.py`'s (C115, sighting 2). The
+  repair names the schedule by what it does to `retry()`, which is
+  true in each of those listings, and gives each function its own
+  verb, so the sentence points at no run. "Governed" was a past for a
+  run on the page, and "governs" was a figure for the count that the
+  schedule sets.
 
 **Home.** CLAUDE.md (the "same" bullet) | ambiguity (the comparison
 entry and Accrued shapes) | `[SAME]` (shape 5) and `[SAME+NEW]`
@@ -4869,7 +4916,7 @@ the page defines needs no sentence, since its `def` or `class` line
 introduces it. A term an earlier chapter defined takes a link at its
 first use in the chapter (R16) and no second definition.
 
-**Sightings.** 4, three chapters. Promoted by Bruce 2026-12-12 (his
+**Sightings.** 5, three chapters. Promoted by Bruce 2026-12-12 (his
 "do the suggestions"). These were sightings 2 to 4 of C79 and the
 second of its two 2026-12-12 sightings. C79's Promotion line had
 proposed them "as a rule of its own", for the three chapters here.
@@ -4957,6 +5004,26 @@ C79's own rule and its other two sightings are R77.
     explained, and find the sentence that explains each. If that
     sentence is below the listing, in its section or the next, the
     listing or the section moves.
+- `47_Effects--Stateless_in_Practice` 2026-12-12, after the
+  promotion, in the super-prose pass Bruce asked for over "`retry()`
+  and a Flaky Database" (the reading is Claude's), a class named in a
+  quoted signature and described nowhere:
+  - The lead-in of `retrying.py` quotes
+    `retry(schedule: Schedule[A])`, and the walkthrough said "`three`
+    comes from the only two schedule combinators the library has."
+    Chapter 46 says twice that `retry()` "takes a schedule", and no
+    sentence in either chapter said what a `Schedule` is. -> "`three`
+    is a `Schedule`, a series of intervals, built with the library's
+    two schedule functions. `spaced()` returns a schedule that yields
+    the same interval forever, and `recurs()` keeps the first `n`
+    intervals of that schedule."
+  - Read from `stateless/schedule.py` 0.6.1 first: a `Schedule` wraps
+    a function whose Effect returns an iterator of `timedelta`s,
+    `spaced()` builds that iterator with `itertools.repeat`, and
+    `recurs()` cuts it with `itertools.islice`.
+  - The test for a pass: a name inside a signature that the lead-in
+    quotes is a first mention like any other. The first walkthrough
+    sentence that uses the listing's instance of it says what it is.
 
 **Home.** `cohesion` (Accrued patterns) | `super-prose` pass 4 and
 the reader's-read list | this file. No tool lists the shape: the pass
@@ -4980,7 +5047,7 @@ and it evaluates to the coroutine's return value."
 **Keep when.** The likeness is partial and the difference would need
 a paragraph, or the taught section is in a later chapter.
 
-**Sightings.** 2, two chapters. Promoted by Bruce 2026-12-12 (his
+**Sightings.** 3, two chapters. Promoted by Bruce 2026-12-12 (his
 "do the suggestions"); was C79, whose other four sightings are R76.
 The second sighting is Claude's reading, reported to Bruce the same
 day.
@@ -5007,6 +5074,36 @@ day.
     dates from the split of one chapter into two (`da9df2ba`), and
     the paragraph's next sentence already says "In a system with
     untracked Effects".
+- `47_Effects--Stateless_in_Practice` 2026-12-12, after the
+  promotion, in the super-prose pass Bruce asked for over "`retry()`
+  and a Flaky Database" and "`repeat()` and `memoize()`" (the reading
+  is Claude's), a second word for a state the book taught under one:
+  - "shows for a spent Effect" -> "shows for an exhausted Effect";
+    "The Effect is a generator, one `run()` spends it" -> "so one
+    `run()` exhausts it"; "instead of driving its spent generator" ->
+    "its exhausted generator"; and "`memoize()` solves the
+    spent-generator problem:" went with its lead-in.
+  - The first of the four sits beside a link to chapter 46's An
+    Effect Runs Once, which says "The `run()` at `[1]` exhausts the
+    generator. The `run()` at `[2]` drives that exhausted generator".
+    Chapter 22 teaches the state under the heading "An Exhausted
+    Generator Is Silently Empty", and chapter 45 says "an exhausted
+    iterator". A reader who follows the link finds another word and
+    has to decide that it is the same state.
+  - "The spent-generator problem" was also a coined name (R39) for a
+    thing the book has a section title for.
+  - The test for a pass: for each word the scope gives an object's
+    state after use (spent, used up, consumed, drained, finished),
+    open the section the sentence links, or the chapter that taught
+    the state, and write that section's word.
+  - A grep of both trees for `spent` and `spends?` in this sense, the
+    sites outside chapter 47 left as written: chapter 22 says "the
+    spent generator" once in prose under that heading and once in a
+    listing comment, and "a half-spent generator" once, which is a
+    different state, partly consumed. Solutions 22 titles exercise 4
+    "Two fixes for a spent generator". Solutions 46 says "a spent
+    Effect" twice, and chapter 46 has an editing pass open. Chapter
+    15's "a spent manager" is a context manager.
 
 **Home.** `cohesion` (Accrued patterns) | `super-prose` pass 4 | this
 file. No tool lists the shape: for each sentence that describes a
@@ -6389,7 +6486,29 @@ Claude-written (2a6ffd5a), Bruce's edit in the working tree:
   the section covers the sentence's claim, and both pass with the name
   outside the brackets. No tool lists the shape.
 
-**Home.** super-prose (pass 5) | this file.
+2, `47_Effects--Stateless_in_Practice` 2026-12-12, a link Claude wrote
+and repaired in one pass, the super-prose pass Bruce asked for over
+"`repeat()` and `memoize()`" (Claude's reading, not a flag of Bruce's,
+so it is not counted toward promotion):
+- The first repair of "`memoize()` solves the spent-generator
+  problem:" was "`memoize()`
+  [memoizes](41_Functional--Toolkits.md#cache) a function that
+  returns an Effect:". The target teaches `@cache`, and the link text
+  was a verb made from this chapter's function. -> "`memoize()` is
+  [`@cache`](41_Functional--Toolkits.md#cache) for a function that
+  returns an Effect:".
+- A tool does see this form. `tip self-reference-report` listed the
+  sentence as `SR002`, since chapter 41 never says `memoize`, and
+  `tip grounding-triage` scored the first wording 0.42 against the
+  gate's 0.4, a misattribution. The second scored 0.34 and passes.
+  `tip verify-ch` runs neither, so the super-prose skill's "After the
+  edits" now has the step.
+- The name a link carries is the name the target uses for the thing.
+  A verb or a noun derived from the linking chapter's identifier is
+  that chapter's word, even when it is also the target's topic.
+
+**Home.** super-prose (pass 5, and "After the edits" step 5) | this
+file.
 
 ### C65. "then" goes where the sentence order already gives the order
 
@@ -7053,6 +7172,26 @@ but 'leaves' is a strange way to put it":
   leaves the pool and comes back" -> "the lease takes an item from
   the pool and returns it"). These are Claude's finds, not flags of
   Bruce's, so they are not counted toward promotion.
+
+3, `47_Effects--Stateless_in_Practice` 2026-12-12, the test's last
+sentence alone, an object as the subject of "raises", found in the
+super-prose pass Bruce asked for over "`repeat()` and `memoize()`"
+(Claude's find, not a flag of Bruce's, so it is not counted toward
+promotion):
+- "An unhashable one, such as a `list`, raises a `TypeError` at the
+  call." -> "A call with an unhashable argument, such as a `list`,
+  raises a `TypeError`." The argument raises no exception.
+  `lru_cache` hashes the arguments when the memoized function is
+  called, and that call raises (probed: `TypeError: unhashable type:
+  'list'`, before any `run()`). With the call as the subject, "at the
+  call" had nothing left to say.
+- The test for a pass: grep the scope for `raises` and read each
+  subject. A value, an argument, a key, or a field gives the verb to
+  the call or the statement that received it.
+- This sentence of the test, the source of an exception, now has two
+  chapters, and the skipped-statement test above it has one. If it is
+  promoted, it is a rule of its own. C79 held two rules and was split
+  at promotion into R76 and R77.
 
 **Home.** literal (Accrued patterns) | super-prose (pass 1) | this
 file.
@@ -8575,7 +8714,10 @@ above the hit as a fourth field (Bruce's "do the suggestions"), so
 `uv run tip positional CH=NN` prints each keep below an inserted or
 moved listing as `NEW`, beside a `stale` line that names the old
 listing. A bare name that both listings define is outside the
-check's patterns and is still read by hand.
+check's patterns and is still read by hand. So is a pointer in a
+later listing's walkthrough that reaches back past the new listing
+(sighting 2): its nearest listing is its own, before the insertion
+and after it.
 
 **Keep when.** The pointer is a name the new listing lacks
 ("`retried` is:", under a listing with no `retried`), so one
@@ -8616,6 +8758,26 @@ Claude's; Bruce has not ruled on it):
   `(retrying.py)`, beside `stale` lines with `(retry_screened.py)`.
   The opener's pointer, "the trace", is outside the check's patterns
   and was found by the reread.
+
+2, the same chapter the same day, a pointer that reaches past its own
+listing, found in the super-prose pass Bruce asked for over "`repeat()`
+and `memoize()`" (the reading is Claude's; Bruce has not ruled on it):
+- "The same schedule that governed three attempts now governs three
+  repetitions of `save_user()`" stood under `repeating.py` and
+  pointed at `retrying.py`, whose second and third runs make three
+  attempts each. Since `84ccf19f`,
+  `retry_screened.py` sits between the two, with a `three` of its own
+  and a walkthrough that says "Three attempts fetch the headline
+  three times". R63 has the repair.
+- The listing key did not fire, and cannot. The sentence's nearest
+  listing is `repeating.py` before the insertion and after it, so
+  `tip positional CH=47` printed nothing for its `count+unit` keep on
+  "three attempts". The key covers a pointer at the listing a
+  sentence sits under.
+- The test for a pass: after a listing is added or a section moves,
+  read every sentence from there to the end of the `##` section for
+  a pointer at an earlier listing: `same`, `again`, `earlier`,
+  `above`, `before`, and a past tense for a run further up.
 
 **Home.** antecedents (Accrued patterns) | super-prose (pass 5) |
 `tools/PROSE_CHECKS.md` (`tip positional`) | this file.
@@ -8667,6 +8829,46 @@ super-prose (pass 11) | this file.
 **Number.** Logged as C113 on 2026-12-12, and commit `863873cf`
 calls it that. Renumbered C116 the same day: the C113 of 2026-11-28
 had become R74, and a number is used once.
+
+### C117. A term of art the book defines nowhere becomes the noun the passage already has
+
+**Test.** A noun from functional programming, type theory, or a
+library's documentation ("combinator") names a thing in a walkthrough
+of the book's own code, and no sentence in the book sets the term in
+italics or says what it means. R16 covers a term the book defines in
+another chapter, which takes a link at its first use. This term has
+no sentence to link, so the reader has to bring it from outside.
+Write the noun the passage already uses for the thing ("function",
+"decorator", "operator"), or define the term where it first appears.
+Check that the term fits each thing it is said of: `spaced()`
+combines nothing.
+
+**Keep when.** The book defines the term in any chapter (then R16
+applies). The sentence is about another system whose documentation
+uses the word, and the next sentence shows an instance.
+
+**Sightings.** 1, `47_Effects--Stateless_in_Practice` 2026-12-12,
+was Claude-written, found in the super-prose pass Bruce asked for
+over "`retry()` and a Flaky Database" (the reading is Claude's;
+Bruce has not ruled on it):
+- "`three` comes from the only two schedule combinators the library
+  has." -> "`three` is a `Schedule`, a series of intervals, built
+  with the library's two schedule functions."
+  `stateless/schedule.py` 0.6.1 defines `spaced()` and `recurs()` and
+  no other function that returns a `Schedule`, so the count stays and
+  its "only" goes (R24).
+- The sibling in the chapter: "Stateless provides no timeout,
+  `race`, fallback combinator, or finalizer." -> "fallback operator",
+  the noun of that paragraph's opening sentence, "The operator set is
+  small" (C67).
+- A grep of both trees for `combinator` found one more site, in
+  chapter 46: "so the combinators in those libraries are operations
+  on that value", said of ZIO and Effect-TS, with a ZIO example in
+  the next sentence. It meets the keep.
+
+**Home.** antecedents (Accrued patterns) | super-prose (pass 5) |
+this file. No tool lists the shape: for each term of art in the
+scope, grep the book for the sentence that defines it.
 
 ## Retired
 

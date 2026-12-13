@@ -330,6 +330,14 @@ and it becomes part of every future pass.
   already removed that job from `ready`, and the `continue` skips the
   `append()` that puts a job back". Add `leaves?` to the grep; the
   transitive "leaves `x` as it was" is a keep.
+  An argument as the subject of "raises" is the object form again
+  (2026-12-12, chapter 47, in a pass Bruce asked for; the reading is
+  Claude's): "An unhashable one, such as a `list`, raises a
+  `TypeError` at the call" became "A call with an unhashable
+  argument, such as a `list`, raises a `TypeError`". The argument
+  raises no exception: `lru_cache` hashes it when the memoized
+  function is called. Grep the scope for `raises` and read each
+  subject for a value, an argument, a key, or a field.
 - **An expression evaluates to a value.**
   "the `await` expression takes that value and the coroutine keeps
   running" (Bruce, 2026-11-13: "'takes' is unclear").

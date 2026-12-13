@@ -12,7 +12,7 @@
  },
  "40269c5a2d110ef4": {
   "file": "04_Foundations--Control_Flow.md",
-  "line": 768,
+  "line": 769,
   "target": "03_Foundations--Containers.md",
   "terms": [
    "scores"
@@ -23,7 +23,7 @@
  },
  "a800f43efa7e5b09": {
   "file": "07_Foundations--Classes.md",
-  "line": 680,
+  "line": 681,
   "target": "08_Foundations--Static_Types.md",
   "terms": [
    "Derived"
@@ -78,7 +78,7 @@
  },
  "7c9a753f95d1c66a": {
   "file": "14_Techniques--Decorators.md",
-  "line": 1258,
+  "line": 1259,
   "target": "07_Foundations--Classes.md",
   "terms": [
    "trace_class"
@@ -89,7 +89,7 @@
  },
  "9d74798f33eb179b": {
   "file": "15_Techniques--Context_Managers.md",
-  "line": 496,
+  "line": 497,
   "target": "08_Foundations--Static_Types.md",
   "terms": [
    "exc_type"
@@ -130,17 +130,6 @@
   "sentence": "`Times` [names them](28_Patterns--Data_Transfer_Objects.md#returning-multiple-values).",
   "p_terms": 0.03,
   "asked": "2026-10-16"
- },
- "e767a82a7d57ae4f": {
-  "file": "21_Patterns--Design_Patterns.md",
-  "line": 201,
-  "target": "20_Patterns--Rethinking_Objects.md",
-  "terms": [
-   "Callable"
-  ],
-  "sentence": "A function with a `Callable` parameter can replace a pattern's interface and classes, so the chapters ahead keep asking a question from [Rethinking Objects](20_Patterns--Rethinking_Objects.md#guidelines):",
-  "p_terms": 0.01,
-  "asked": "2026-11-09"
  },
  "04acbadd1165eaba": {
   "file": "22_Patterns--Iterators.md",
@@ -189,7 +178,7 @@
  },
  "7af500ad34e92834": {
   "file": "23_Patterns--Singleton.md",
-  "line": 705,
+  "line": 706,
   "target": "25_Patterns--Surrogate.md",
   "terms": [
    "__call__"
@@ -222,7 +211,7 @@
  },
  "7d6ca0d9bffc09a1": {
   "file": "25_Patterns--Surrogate.md",
-  "line": 769,
+  "line": 768,
   "target": "31_Patterns--State_Machines.md",
   "terms": [
    "change_to"
@@ -326,7 +315,7 @@
  },
  "174f9c2a8b0e1a24": {
   "file": "31_Patterns--State_Machines.md",
-  "line": 791,
+  "line": 780,
   "target": "25_Patterns--Surrogate.md",
   "terms": [
    "UnpredictablePerson",
@@ -339,7 +328,7 @@
  },
  "919cfd41be150204": {
   "file": "31_Patterns--State_Machines.md",
-  "line": 806,
+  "line": 795,
   "target": "22_Patterns--Iterators.md",
   "terms": [
    "mouse_move_generator",
@@ -442,7 +431,7 @@
  },
  "cfbc0527ad9d260c": {
   "file": "44_Effects--Effect_Management.md",
-  "line": 1012,
+  "line": 1081,
   "target": "19_Techniques--Concurrency.md",
   "terms": [
    "greet"
@@ -453,7 +442,7 @@
  },
  "bbfe6d91420386f6": {
   "file": "45_Effects--Generators.md",
-  "line": 1684,
+  "line": 1685,
   "target": "36_Patterns--Memento.md",
   "terms": [
    "Enum"
@@ -464,7 +453,7 @@
  },
  "fb116a4957a08910": {
   "file": "45_Effects--Generators.md",
-  "line": 1923,
+  "line": 1924,
   "target": "22_Patterns--Iterators.md",
   "terms": [
    "async"
@@ -473,9 +462,20 @@
   "p_terms": 0.0,
   "asked": "2026-11-14"
  },
+ "371e6a8ea5712567": {
+  "file": "46_Effects--Stateless.md",
+  "line": 263,
+  "target": "11_Techniques--Testing.md",
+  "terms": [
+   "Need"
+  ],
+  "sentence": "Stateless does [dependency injection](11_Techniques--Testing.md#random-numbers) with `Need`.",
+  "p_terms": 0.21,
+  "asked": "2026-12-12"
+ },
  "66259d22eeb4fc05": {
   "file": "47_Effects--Stateless_in_Practice.md",
-  "line": 446,
+  "line": 447,
   "target": "44_Effects--Effect_Management.md",
   "terms": [
    "Flip"
@@ -495,5 +495,16 @@
   "sentence": "`Oven` and `Toaster` are distinct types, so the ambiguity of [When Two Implementations Match](46_Effects--Stateless.md#when-two-implementations-match) cannot arise here.",
   "p_terms": 0.01,
   "asked": "2026-09-27"
+ },
+ "2ee8739f0d325f30": {
+  "file": "47_Effects--Stateless_in_Practice.md",
+  "line": 1796,
+  "target": "41_Functional--Toolkits.md",
+  "terms": [
+   "memoize"
+  ],
+  "sentence": "`memoize()` is [`@cache`](41_Functional--Toolkits.md#cache) for a function that returns an Effect:",
+  "p_terms": 0.34,
+  "asked": "2026-12-12"
  }
 }

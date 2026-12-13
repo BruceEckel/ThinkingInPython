@@ -263,7 +263,7 @@ This one never propagates.
 If you ask `count_heads()` for six tosses from this five-value script,
 `run()` produces `None` instead of a count, with no exception.
 That is the same silent `None` that [An Effect Runs Once](46_Effects--Stateless.md#an-effect-runs-once)
-shows for a spent Effect.
+shows for an exhausted Effect.
 If the handler indexes a list rather than walking an iterator,
 the mistake becomes an `IndexError` that propagates out of `run()`.
 
@@ -1613,17 +1613,18 @@ match outcome:
 ```
 
 The first run is the baseline: one attempt, no retry, and it fails.
-`three` comes from the only two schedule combinators the library has.
-`spaced()` yields the same interval forever,
-and `recurs()` stops it after `n` yields.
-`save_user()` stays as written through all of it.
+`three` is a `Schedule`, a series of intervals,
+built with the library's two schedule functions.
+`spaced()` returns a schedule that yields the same interval forever,
+and `recurs()` keeps the first `n` intervals of that schedule.
+`save_user()` stays as written.
 
 `retry()` decorates the function `save_user`,
 not the Effect `save_user("Morty")`,
 for the reason [An Effect Runs Once](46_Effects--Stateless.md#an-effect-runs-once)
 gives.
-The Effect is a generator, one `run()` spends it,
-and only the function can build a second description.
+The Effect is a generator, so one `run()` exhausts it.
+For each attempt, `retry()` calls the function and gets a new Effect.
 
 ### What Retry Does to the Signature
 
@@ -1765,7 +1766,7 @@ and its type is `RetryError[Unavailable]`.
 
 ### `repeat()` and `memoize()`
 
-`repeat()` is the sibling that runs an Effect on a schedule and collects every result:
+`repeat()` is the sibling that repeats a call on a schedule and collects every result:
 
 ```python
 # repeating.py
@@ -1785,13 +1786,15 @@ print(run(env(repeated)("Morty")))
 #: ('Morty saved', 'Morty saved', 'Morty saved')
 ```
 
-The same schedule that governed three attempts now governs three repetitions of `save_user()`,
-and the tuple holds every result in order.
+Under the schedule that limits `retry()` to three attempts,
+`repeat()` calls `save_user()` three times.
+The tuple holds every result in order.
 Where `retry()` stops at the first success,
 `repeat()` continues until the schedule runs out.
 A failure on any repetition propagates unchanged rather than becoming a `RetryError`.
 
-`memoize()` solves the spent-generator problem:
+`memoize()` is [`@cache`](41_Functional--Toolkits.md#cache)
+for a function that returns an Effect:
 
 ```python
 # memoizing.py
@@ -1809,20 +1812,20 @@ print(f"attempts: {db.attempts}")
 #: attempts: 1
 ```
 
-`memoize()` caches by argument through `functools.lru_cache`.
-It wraps the Effect in an object that records the result.
-A repeat call with the same argument gets that object back from the cache.
-The object replays the recorded result instead of driving its spent generator.
-That wrapper exists because a generator runs once.
-For the same reason, `retry()` decorates the function.
+`memoize()` wraps the Effect that `save_user()` returns in an object that records the result,
+and caches that object by argument through `functools.lru_cache`.
+A later call with the same argument gets that object back from the cache.
+The object replays the recorded result instead of driving its exhausted generator.
+If you apply `functools.lru_cache` to `save_user()` directly,
+a later call gets the exhausted generator back, so `run()` produces `None`.
 
 Because the cache is an `lru_cache`, every argument must be hashable.
-An unhashable one, such as a `list`, raises a `TypeError` at the call.
-The cache's `maxsize` also defaults to `None`,
-so it keeps every result as long as the memoized function exists.
-`memoize(maxsize=128)` bounds it.
+A call with an unhashable argument, such as a `list`, raises a `TypeError`.
+`memoize()`'s `maxsize` defaults to `None`,
+so the cache keeps every result as long as the memoized function exists.
+`memoize(maxsize=128)` bounds the cache.
 
-That cache key is the argument, not the scenario.
+The cache key is the argument, not the scenario.
 `memoize()` wraps `save_user()` before `supply()` runs,
 so the memoized call returns the same cache entry for any `Database` you supply:
 
@@ -1843,10 +1846,13 @@ print(db1.attempts, db2.attempts)
 #: 1 0
 ```
 
-The second call's answer comes from `db1`'s cache entry,
-because `memoize()` keys on `"Morty"` alone.
-Memoize a function only where one scenario serves the memoized call for its whole lifetime,
-or key the cache on the scenario too.
+The call under `db2` gets the cache entry that the call under `db1` made,
+because both calls have the key `"Morty"`.
+
+Memoize a function when every call to it runs under one scenario.
+When the function runs under more than one scenario,
+memoize the supplied function, as in `memoize(supply(db1)(save_user))`,
+so that each scenario has its own cache.
 
 ## Running Effects in Parallel
 
@@ -2326,7 +2332,7 @@ with no way to specify the one worth retrying.
 To end the retry at a deterministic failure,
 convert that failure to a value that is not an exception,
 as `screened()` does in [What Retry Cannot Judge](#what-retry-cannot-judge).
-Stateless provides no timeout, `race`, fallback combinator, or finalizer.
+Stateless provides no timeout, `race`, fallback operator, or finalizer.
 The missing `race` rules out the hedging strategy that races a delayed second request.
 
 Concurrency is `fork()` and `wait()` with no guarded mutable cell.

@@ -617,13 +617,11 @@ Chapters/47_Effects--Stateless_in_Practice.md	never: This one never propagates
 Chapters/47_Effects--Stateless_in_Practice.md	never: and the driver never resumes the generator
 Chapters/47_Effects--Stateless_in_Practice.md	never: in code that compares the integer CODE returned with CODE and never sees the cell
 Chapters/47_Effects--Stateless_in_Practice.md	only: Add a wind turbine to CODE that is available only during a set windy stretch of the evening
-Chapters/47_Effects--Stateless_in_Practice.md	only: CODE comes from the only two schedule combinators the library has
 Chapters/47_Effects--Stateless_in_Practice.md	only: Stateless offers only the first of the three
 Chapters/47_Effects--Stateless_in_Practice.md	only: That restriction is the only one the checker enforces
 Chapters/47_Effects--Stateless_in_Practice.md	only: The channel carries only what you put into it
 Chapters/47_Effects--Stateless_in_Practice.md	only: These two are the only functions that perform work
 Chapters/47_Effects--Stateless_in_Practice.md	only: Trust a green check only where you have seen the same construct produce a red one
-Chapters/47_Effects--Stateless_in_Practice.md	only: and only the function can build a second description
 Chapters/47_Effects--Stateless_in_Practice.md	only: and whose body is only the success path
 Chapters/47_Effects--Stateless_in_Practice.md	only: so the only evidence is a bug report saying the log file is occasionally short by a few lines
 Chapters/47_Effects--Stateless_in_Practice.md	price: Assert that CODE attempts every price and writes once per purchase

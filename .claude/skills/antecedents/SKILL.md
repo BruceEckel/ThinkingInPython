@@ -546,3 +546,38 @@ and it becomes part of every future pass.
   "The trace" is outside the check's patterns, so reread the first
   sentence of each section a move touches.
   C115 in `bruce_edit_db.md`.
+  The key is also blind to a pointer that reaches past its own
+  listing (the same day, in the pass over the two subsections on
+  either side; the reading is Claude's).
+  "The same schedule that governed three attempts now governs three
+  repetitions of `save_user()`" stood under `repeating.py` and
+  pointed at `retrying.py`.
+  `retry_screened.py` went in between them with a `three` and three
+  attempts of its own, and the sentence's nearest listing was still
+  `repeating.py`, so the check printed nothing.
+  It became "Under the schedule that limits `retry()` to three
+  attempts, `repeat()` calls `save_user()` three times", which names
+  the schedule by what it does and points at no run.
+  After a listing is added or a section moves, read every sentence
+  from there to the end of the `##` section for a pointer at an
+  earlier listing: `same`, `again`, `earlier`, `above`, `before`,
+  and a past tense for a run further up.
+- 2026-12-12, chapter 47: a term of art the book defines nowhere.
+  "`three` comes from the only two schedule combinators the library
+  has" (found in a super-prose pass Bruce asked for; the reading is
+  Claude's).
+  R16's test greps the book for the sentence that sets a term in
+  italics and links it.
+  For "combinator" that grep finds no sentence, so there is nothing
+  to link, and the reader has to bring the word from outside.
+  It also misnames one of the two functions: `spaced()` combines
+  nothing.
+  Write the noun the passage already has: "the library's two
+  schedule functions".
+  The chapter's other site, "fallback combinator", took the noun of
+  its paragraph's opening sentence, "The operator set is small", and
+  is now "fallback operator".
+  Keep a term said of another system whose documentation uses it,
+  when the next sentence shows an instance (chapter 46's "the
+  combinators in those libraries", of ZIO and Effect-TS).
+  C117 in `bruce_edit_db.md`.

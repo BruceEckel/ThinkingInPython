@@ -582,3 +582,23 @@ Shapes Bruce flags that the catalog above did not name, dated, with the sentence
   When a listing's argument sorts the members of a union, count the
   members the listing and its walkthrough account for.
   R75 in `bruce_edit_db.md`.
+- 2026-12-12, chapter 47: "the same X" whose second term is two
+  listings up.
+  "The same schedule that governed three attempts now governs three
+  repetitions of `save_user()`" (found in a super-prose pass Bruce
+  asked for; the reading is Claude's).
+  The sentence stood under `repeating.py` and meant the schedule in
+  `retrying.py`.
+  Since `retry_screened.py` went in between, two listings above
+  define `three`, and both walkthroughs say "three attempts", so
+  "same as what?" has two answers.
+  Name the thing by what it does where the reader last saw it, and
+  give each function its verb: "Under the schedule that limits
+  `retry()` to three attempts, `repeat()` calls `save_user()` three
+  times."
+  The description is true in every listing that defines `three`, so
+  the sentence compares no runs.
+  For each "the same X" whose second term is above the nearest
+  listing, count the listings between that hold an X.
+  R63 in `bruce_edit_db.md`; C115 there has why `tip positional`
+  printed nothing.

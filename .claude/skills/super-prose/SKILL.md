@@ -51,7 +51,13 @@ each pass hands the next one less to do.
    catches the `StopIteration` from a job ... and drops that job" ->
    "`next(job)` raises `StopIteration` ... before `append()` runs,
    and that job stays out of `ready`", C73). The exception comes from
-   the call that raises it (`next(job)`), not from the object. A
+   the call that raises it (`next(job)`), not from the object. An
+   argument as the subject of "raises" is the same fault ("An
+   unhashable one, such as a `list`, raises a `TypeError` at the
+   call" -> "A call with an unhashable argument, such as a `list`,
+   raises a `TypeError`", C73 sighting 3): grep the scope for
+   `raises` and read each subject for a value, an argument, or a
+   key, and give the verb to the call. A
    thing that "leaves" or "drops out of" a container is the same
    shape: a statement removed it ("the job leaves `ready`" ->
    "`popleft()` has already removed that job from `ready`"). Grep
@@ -340,7 +346,14 @@ each pass hands the next one less to do.
    above "What Retry Does to the Signature", which moved up, R76).
    A thing the Part taught under a name takes that name, never a
    label for it ("the thesis of both chapters" -> "Effect
-   tracking", R77). A form the
+   tracking", R77). A state is such a thing, and a second word for
+   it is the same fault ("shows for a spent Effect", beside a link
+   to a section that says "exhausts the generator" and "that
+   exhausted generator" -> "an exhausted Effect", R77 sighting 3):
+   for each word the scope gives an object's state after use
+   (`spent`, `used up`, `consumed`, `drained`, `finished`), open the
+   section the sentence links, or the chapter that taught the state,
+   and write that section's word. A form the
    definition above did not lead the reader to expect gets its
    reason beside it ("why isn't it just `Console`?"), never a
    sentence that reads the form aloud (R47) or a link to a later
@@ -408,6 +421,24 @@ each pass hands the next one less to do.
    then [re-raises the exception the clause caught](...)" -> "The
    [bare `raise` re-raises the exception the clause caught](...)",
    C64). Read each link in the scope for where its brackets sit.
+   A link a pass adds is held to the same test, and the target's
+   name is the one the target uses: "`memoize()`
+   [memoizes](41_Functional--Toolkits.md#cache) a function that
+   returns an Effect" put the link on a verb made from this
+   chapter's function, and chapter 41 never says `memoize` ->
+   "`memoize()` is [`@cache`](41_Functional--Toolkits.md#cache) for
+   a function that returns an Effect" (C64 sighting 2; "After the
+   edits" has the check that caught it).
+   A term of art the book defines nowhere has no section to link,
+   so it becomes the noun the passage already uses for the thing
+   ("the only two schedule combinators the library has" -> "the
+   library's two schedule functions"; "fallback combinator" ->
+   "fallback operator", under a paragraph that opens "The operator
+   set is small", C117). For each term of art in the scope, grep
+   the book for the sentence that defines it: with one, R16 links
+   it, and with none, the plain noun goes in. Keep a term said of
+   another system whose documentation uses it, when the next
+   sentence shows an instance.
    One role, one name: a thing called "the engine" in one sentence
    and "such a driver" in the next reads as two things
    ("`trampoline()` is the engine, the loop at `[1]`. PEP 342 calls
@@ -533,7 +564,18 @@ each pass hands the next one less to do.
    the signature section went back under `retrying.py`, its two
    anchors came off ("the third run of `retrying.py`" -> "the third
    run"), and the section it passed gained one ("Read the trace" ->
-   "Read the trace of `retrying.py`").
+   "Read the trace of `retrying.py`"). The key is also blind to a
+   pointer that reaches past its own listing: "The same schedule
+   that governed three attempts now governs three repetitions of
+   `save_user()`" stood under `repeating.py`, pointed at
+   `retrying.py`, and kept `repeating.py` as its nearest listing
+   when `retry_screened.py` went in between with a `three` and
+   three attempts of its own (-> "Under the schedule that limits
+   `retry()` to three attempts, `repeat()` calls `save_user()` three
+   times", C115 sighting 2 and R63). After a listing is added or a
+   section moves, read every sentence from there to the end of the
+   `##` section for `same`, `again`, `earlier`, `above`, and a past
+   tense that points at a run further up.
 6. `ambiguity`: every sentence that counts, compares, coordinates,
    modifies, or limits keeps one reading. A list of what two things
    share ("has `send()`, `throw()`, and `close()`, as a generator
@@ -1006,7 +1048,20 @@ Two limits on what a pass may take as settled:
    (`ARGS='--only "has no"'`).
 4. Read `git diff Chapters/`: a changed `#:` marker means an edit
    strayed into code.
-5. Commit the chapter and any baseline files together, one commit,
+5. When the pass added a link to another chapter, or reworded a
+   sentence that holds one, run `uv run tip self-reference-report`.
+   `tip verify-ch` passes a new link that no verdict has judged,
+   and the report lists it as `SR002 ... no verdict yet`. Then run
+   `uv run tip grounding-triage` and read the score it prints: at
+   0.4 or more the gate fails the sentence as a misattribution.
+   Chapter 47's first `memoize()` lead-in scored 0.42 that way
+   (2026-12-12), since its link sat on a verb made from a name the
+   target never uses. The repair is pass 5's: put the link on the
+   target's own name. The triage writes
+   `tools/data/grounding_verdicts.json`, which is committed with
+   the chapter, and it prunes verdicts whose sentences have changed
+   anywhere in the book, so read that file's diff before the commit.
+6. Commit the chapter and any baseline files together, one commit,
    with the message listing the passes and what each changed
    (per [[commit-without-asking]], Bruce pushes).
 

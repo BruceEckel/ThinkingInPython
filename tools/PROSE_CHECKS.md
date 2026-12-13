@@ -261,6 +261,17 @@ under `retrying.py`, and the run printed both "third run" keeps as
 of the section it passes too, and that section's pointer ("Read the
 trace") matched no pattern, so the first sentence of each section a
 move touches is still read by hand.
+The key cannot see a pointer that reaches past its own listing. That
+day "The same schedule that governed three attempts now governs three
+repetitions of `save_user()`" stood under `repeating.py` and pointed
+at `retrying.py`, with `retry_screened.py` newly between them. The
+sentence's nearest listing was `repeating.py` before the insertion
+and after it, so its `count+unit` keep on "three attempts" stayed
+accepted and the run printed nothing. After a listing is added or a
+section moves, read every sentence from there to the end of the `##`
+section for a pointer at an earlier listing: `same`, `again`,
+`earlier`, `above`, `before`, and a past tense for a run further up
+(C115, sighting 2).
 
 ## `tip trailing`
 

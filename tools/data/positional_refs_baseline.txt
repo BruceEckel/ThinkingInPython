@@ -146,7 +146,7 @@ Chapters/46_Effects--Stateless.md	the inner `except`	The error propagates out of
 Chapters/46_Effects--Stateless.md	the line that	A language with built-in Effects transfers execution from the line that requests an Effect to a handler.	describe_only.py
 Chapters/47_Effects--Stateless_in_Practice.md	Each run	Each run's last line is the outcome that `report()` returns.	scenarios.py
 Chapters/47_Effects--Stateless_in_Practice.md	The outer loop	The outer loop then calls `plug()` again for a replacement.	microgrid.py
-Chapters/47_Effects--Stateless_in_Practice.md	The second call	The second call's answer comes from `db1`'s cache entry, because `memoize()` keys on `"Morty"` alone.	memoize_environment.py
+Chapters/47_Effects--Stateless_in_Practice.md	each attempt	For each attempt, `retry()` calls the function and gets a new Effect.	retrying.py
 Chapters/47_Effects--Stateless_in_Practice.md	each attempt	In `naive`, each attempt returns the `NotInteresting` that `catch()` catches, so `retry()` counts all three attempts as failed.	retry_screened.py
 Chapters/47_Effects--Stateless_in_Practice.md	each attempt	`retry()` runs each attempt through `catch_all()`, which turns every failure into a return value.	retry_screened.py
 Chapters/47_Effects--Stateless_in_Practice.md	each run	Those lines therefore record where each run stopped.	scenarios.py
@@ -154,13 +154,14 @@ Chapters/47_Effects--Stateless_in_Practice.md	first run	The first run is the bas
 Chapters/47_Effects--Stateless_in_Practice.md	first run	The object answering the need changes: four objects in turn during the first run.	microgrid_demo.py
 Chapters/47_Effects--Stateless_in_Practice.md	four runs	The four runs of one program differ only in what you supply.	scenarios.py
 Chapters/47_Effects--Stateless_in_Practice.md	second run	`run_load()` draws from the source `plug()` hands it, so the second run prints a different trace from the same code.	microgrid_demo.py
+Chapters/47_Effects--Stateless_in_Practice.md	the first `n`	`spaced()` returns a schedule that yields the same interval forever, and `recurs()` keeps the first `n` intervals of that schedule.	retrying.py
 Chapters/47_Effects--Stateless_in_Practice.md	the inner loop	`draw()` returns `None` on success, so anything else in `failure` is the `Drained` that ends the inner loop.	microgrid.py
 Chapters/47_Effects--Stateless_in_Practice.md	the last handler	`run()` is that loop applied after the last handler.	ask_tell_demo.py
 Chapters/47_Effects--Stateless_in_Practice.md	the next line	The stop comes before the `need(Encyclopedia)` on the next line, and so before any call to `Library.article()`.	scenarios.py
 Chapters/47_Effects--Stateless_in_Practice.md	third run	The error becomes `RetryError[Crashed]`, so the third run catches `RetryError` rather than `Crashed`.	retrying.py
 Chapters/47_Effects--Stateless_in_Practice.md	third run	The third run counts them there, after the `match` narrows `outcome` from `str | RetryError` to `RetryError`.	retrying.py
 Chapters/47_Effects--Stateless_in_Practice.md	three attempts	In `naive`, each attempt returns the `NotInteresting` that `catch()` catches, so `retry()` counts all three attempts as failed.	retry_screened.py
-Chapters/47_Effects--Stateless_in_Practice.md	three attempts	The same schedule that governed three attempts now governs three repetitions of `save_user()`, and the tuple holds every result in order.	repeating.py
+Chapters/47_Effects--Stateless_in_Practice.md	three attempts	Under the schedule that limits `retry()` to three attempts, `repeat()` calls `save_user()` three times.	repeating.py
 Chapters/47_Effects--Stateless_in_Practice.md	three runs	Those three runs are claims about testability, so each one becomes a test.	frozen_clock.py
 Chapters/47_Effects--Stateless_in_Practice.md	two runs	The two runs differ in their lengths and in the order of the tuple passed to `controller()`.	microgrid_demo.py
 Solutions/04_Foundations--Control_Flow/README.md	The `except` clause	The `except` clause specifies `ValueError`, so the `TypeError` propagates past it.	exercise_4.py
