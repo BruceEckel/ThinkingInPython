@@ -88,8 +88,8 @@ def test_sentence_is_whole_sentence() -> None:
 
 
 def test_key_has_no_line_number() -> None:
-    k = key("a.md", "the last line", "The  last line\tends.")
-    assert k == "a.md\tthe last line\tThe last line ends."
+    k = key("a.md", "the last line", "The  last line\tends.", "x.py")
+    assert k == "a.md\tthe last line\tThe last line ends.\tx.py"
 
 
 @pytest.fixture
@@ -398,3 +398,94 @@ def test_absent_subject_is_a_survey_rule(
     assert main(["--survey"]) == 0
     out = capsys.readouterr().out
     assert "[survey absent-subject] '`absent()`'" in out
+
+
+SENTENCE = ("The error becomes `RetryError[Crashed]`, so the third "
+            "run catches `RetryError` rather than `Crashed`.\n")
+FIRST = "```python\n# retrying.py\nprint(1)\n```\n"
+SECOND = "```python\n# retry_screened.py\nprint(2)\n```\n"
+TAIL = "\n## Next\n\n```text\nout\n```\n\n" + SENTENCE
+
+
+def listings(text: str) -> list[str]:
+    doc = Document.from_text(text, Path("fixture.md"))
+    return [h.listing for h in find(doc)]
+
+
+def test_hit_carries_its_listing_name() -> None:
+    assert listings(FIRST + "\nThe last line prints one.\n") == [
+        "retrying.py"]
+
+
+def test_unnamed_block_takes_the_named_block_above() -> None:
+    assert listings(FIRST + TAIL) == ["retrying.py"]
+
+
+def test_no_named_block_gives_a_dash() -> None:
+    assert listings(ONE + "\nThe last line prints one.\n") == ["-"]
+
+
+def test_continued_part_names_its_file() -> None:
+    text = (FIRST + "\nMore:\n\n"
+            "```python\n# retrying.py (continued)\nprint(3)\n```\n"
+            "\nThe last line prints three.\n")
+    assert listings(text) == ["retrying.py"]
+
+
+def test_slash_path_names_a_listing() -> None:
+    text = ("```koka\n// koka/greet.kk\nx\n```\n"
+            "\nThe last line prints three.\n")
+    assert listings(text) == ["koka/greet.kk"]
+
+
+def lines_of(out: str, mark: str) -> list[str]:
+    return [ln for ln in out.splitlines() if ln.startswith(mark)]
+
+
+def test_inserted_listing_reopens_a_keep(
+    book: Path, capsys: pytest.CaptureFixture[str],
+) -> None:
+    book.write_text(FIRST + TAIL, encoding="utf-8")
+    assert main(["--accept"]) == 0
+    capsys.readouterr()
+    assert main([]) == 0
+    assert "0 new, 1 accepted" in capsys.readouterr().out
+    book.write_text(FIRST + "\n" + SECOND + TAIL, encoding="utf-8")
+    assert main([]) == 0
+    out = capsys.readouterr().out
+    (new,) = lines_of(out, "NEW")
+    (stale,) = lines_of(out, "stale")
+    assert "(retry_screened.py)" in new
+    assert "(retrying.py)" in stale
+    assert "1 new, 0 accepted, 1 stale" in out
+
+
+def test_inserted_unnamed_block_changes_nothing(
+    book: Path, capsys: pytest.CaptureFixture[str],
+) -> None:
+    book.write_text(FIRST + TAIL, encoding="utf-8")
+    main(["--accept"])
+    capsys.readouterr()
+    book.write_text(
+        FIRST + "\n```text\nmore\n```\n" + TAIL, encoding="utf-8")
+    assert main([]) == 0
+    out = capsys.readouterr().out
+    assert "0 new, 1 accepted" in out and "stale" not in out
+
+
+def test_legacy_three_field_line_is_stale(
+    book: Path, capsys: pytest.CaptureFixture[str],
+) -> None:
+    book.write_text(FIRST + TAIL, encoding="utf-8")
+    legacy = (f"{display(book)}\tthe third run\t"
+              + " ".join(SENTENCE.split()))
+    (book.parent.parent / "baseline.txt").write_text(
+        legacy + "\n", encoding="utf-8")
+    assert main([]) == 0
+    out = capsys.readouterr().out
+    (stale,) = lines_of(out, "stale")
+    assert "(?)" in stale
+    assert "1 new, 0 accepted, 1 stale" in out
+    assert main(["--accept"]) == 0
+    assert all(e.count("\t") == 3 for e in load_baseline(
+        book.parent.parent / "baseline.txt"))

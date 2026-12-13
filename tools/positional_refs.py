@@ -202,10 +202,26 @@ It runs inside `tip prose` and alone as `tip positional`.
 
 Every hit that a human judged a keep lives in
 `tools/data/positional_refs_baseline.txt`, so a run prints only what is
-new. An entry is `path<TAB>phrase<TAB>sentence`: the matched phrase and
-the whole sentence, whitespace normalized, with no line number, so a
-reflow leaves the entry alone while an edit to the sentence retires it
-and the rewritten sentence reports as NEW. An entry is a judged keep,
+new. An entry is `path<TAB>phrase<TAB>sentence<TAB>listing`: the
+matched phrase, the whole sentence (whitespace normalized), and the
+name of the nearest named listing above the hit, or `-` when none
+opens above it. The name is the path in the listing's `# path.py`
+first line (a `//` path line for a non-Python listing). An unnamed
+block such as output or a quoted diagnostic is skipped, a heading
+does not stop the search, and a `(continued)` part carries its
+file's name. An entry holds no line number, so a reflow leaves it
+alone. An edit to the sentence reopens the keep, and so does a named
+listing inserted or moved above it, a rename of that listing, or the
+sentence moving under a different listing: the hit reports as NEW
+and the old entry as `stale`. When both lines of such a pair hold
+the same sentence, check whether the new listing offers a second
+candidate for the pointer (runs, calls, or lines of its own). If it
+does, name the file in the sentence or cite a tag. The listing joined
+the key on 2026-12-12: chapter 47's "so the third run catches
+`RetryError`", a keep written under `retrying.py`, stayed accepted
+when a commit put `retry_screened.py`, which has runs of its own,
+between the two (C112 in `bruce_edit_db.md`). A legacy three-field
+line matches no hit and prints as `stale`. An entry is a judged keep,
 not an exemption from the rule. The default run prints each NEW hit,
 then each `stale` entry (a baseline entry for a scanned file that
 matches no current hit), then a summary (`N new, M accepted[, K
@@ -228,7 +244,7 @@ import argparse
 import builtins
 import re
 from collections.abc import Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Final
 from tools.config import DATA_DIR, ROOT
@@ -355,17 +371,25 @@ ALT_KEYWORDS: Final = frozenset((
     "def", "match", "case", "raise", "del", "global", "nonlocal",
     "pass", "break", "continue", "import", "from", "assert",
 ))
+NO_LISTING: Final = "-"
 BASELINE: Final = DATA_DIR / "positional_refs_baseline.txt"
 HEADER: Final = (
     "# Prose that points at a listing line by position or by a\n"
     "# repeated construct, which a human read and judged a keep: a\n"
     "# runtime order, a variant, a position in data. An entry is not\n"
     "# an exemption from the rule.\n"
-    "# path<TAB>phrase<TAB>sentence, with the sentence's whitespace\n"
-    "# normalized and no line number, so a reflow leaves an entry\n"
-    "# alone and an edit to the sentence retires it. Rewritten by\n"
-    "# `tip positional-accept`; read the delta with `tip positional`\n"
-    "# before accepting.\n"
+    "# path<TAB>phrase<TAB>sentence<TAB>listing, with the sentence's\n"
+    "# whitespace normalized and no line number, so a reflow leaves\n"
+    "# an entry alone. The listing is the name of the nearest named\n"
+    "# listing above the sentence, or - when there is none. An edit\n"
+    "# to the sentence reopens the keep, and so does a named listing\n"
+    "# inserted or moved above it, a rename of that listing, or the\n"
+    "# sentence moving under a different listing. Before accepting a\n"
+    "# NEW and stale pair with the same sentence, check whether the\n"
+    "# new listing has runs, calls, or lines of its own that the\n"
+    "# pointer could mean; if it does, name the file in the sentence\n"
+    "# or cite a tag. Rewritten by `tip positional-accept`; read the\n"
+    "# delta with `tip positional` before accepting.\n"
     "# See tools/positional_refs.py.\n"
 )
 
@@ -378,12 +402,38 @@ SENTENCE_END = re.compile(r"[.?!]+(?=\s|$)")
 
 @dataclass(frozen=True)
 class Hit:
-    """One positional reference: where, what kind, and its sentence."""
+    """One positional reference: where, what kind, its sentence, and
+    the nearest named listing above it (`-` when none opens above)."""
 
     line: int
     kind: str
     phrase: str
     sentence: str
+    listing: str = NO_LISTING
+
+
+def listing_block(doc: Document, line: int) -> Block | None:
+    """The nearest named block that opens above the 1-based `line`.
+
+    A block is named by its `# path.py` first line, or by a `//` path
+    line for a non-Python listing. An unnamed block (output, a quoted
+    diagnostic) and a heading do not stop the search.
+    """
+    found: Block | None = None
+    for block in doc.blocks:
+        if block.open_at >= line - 1:
+            break
+        if block.slug or block.slash_slug:
+            found = block
+    return found
+
+
+def listing_name(doc: Document, line: int) -> str:
+    """The name of the listing that owns the hit at `line`, or `-`."""
+    block = listing_block(doc, line)
+    if block is None:
+        return NO_LISTING
+    return block.slug or block.slash_slug or NO_LISTING
 
 
 def region_paragraphs(
@@ -677,7 +727,14 @@ def absent_subject_hit(
 
 
 def find(doc: Document) -> Iterator[Hit]:
-    """A hit per positional reference in one document."""
+    """A hit per positional reference in one document, each with the
+    name of the nearest named listing above it."""
+    for hit in _find(doc):
+        yield replace(hit, listing=listing_name(doc, hit.line))
+
+
+def _find(doc: Document) -> Iterator[Hit]:
+    """The hits of one document, before each takes its listing."""
     yield from self_name_hits(doc)
     yield from absent_name_hits(doc)
     # A paragraph that is the next listing's lead-in belongs to that
@@ -723,10 +780,18 @@ def find(doc: Document) -> Iterator[Hit]:
         supplied[block.open_at] += " " + text
 
 
-def key(shown: str, phrase: str, sentence: str) -> str:
-    """The baseline line for a hit: path, phrase, sentence."""
+def key(shown: str, phrase: str, sentence: str, listing: str) -> str:
+    """The baseline line for a hit: path, phrase, sentence, listing."""
     return (f"{shown}\t{' '.join(phrase.split())}"
-            f"\t{' '.join(sentence.split())}")
+            f"\t{' '.join(sentence.split())}\t{listing}")
+
+
+def stale_line(entry: str) -> str:
+    """A stale entry for display; a legacy three-field one shows `(?)`."""
+    fields = entry.split("\t")
+    shown, phrase, sentence = (fields + ["", "", ""])[:3]
+    listing = fields[3] if len(fields) > 3 else "?"
+    return f"stale    {shown}: '{phrase}' ({listing}) :: {sentence}"
 
 
 def write_baseline(entries: set[str], path: Path | None = None) -> None:
@@ -769,11 +834,12 @@ def main(argv: list[str] | None = None) -> int:
              if not item[1].kind.startswith("survey")]
     baseline = load_baseline(BASELINE)
     scope = {e for e in baseline if e.split("\t", 1)[0] in shown_paths}
-    keys = [key(s, h.phrase, h.sentence) for s, h in found]
+    keys = [key(s, h.phrase, h.sentence, h.listing) for s, h in found]
     new = [item for item, k in zip(found, keys) if k not in baseline]
     stale = sorted(scope - set(keys))
     if args.accept:
-        added = {key(s, h.phrase, h.sentence) for s, h in new}
+        added = {key(s, h.phrase, h.sentence, h.listing)
+                 for s, h in new}
         write_baseline((baseline - set(stale)) | added)
         print(f"Baseline: added {len(added)}, dropped {len(stale)} "
               f"stale, in {display(BASELINE)}")
@@ -784,14 +850,13 @@ def main(argv: list[str] | None = None) -> int:
             continue
         mark = "accepted" if accepted else "NEW"
         print(f"{mark:8} {shown}:{hit.line}: [{hit.kind}] "
-              f"'{hit.phrase}' :: {hit.sentence}")
+              f"'{hit.phrase}' ({hit.listing}) :: {hit.sentence}")
     for entry in stale:
-        shown, phrase, sentence = entry.split("\t", 2)
-        print(f"stale    {shown}: '{phrase}' :: {sentence}")
+        print(stale_line(entry))
     if args.survey:
         for shown, hit in survey:
             print(f"survey   {shown}:{hit.line}: [{hit.kind}] "
-                  f"'{hit.phrase}' :: {hit.sentence}")
+                  f"'{hit.phrase}' ({hit.listing}) :: {hit.sentence}")
     print(f"{len(new)} new, {len(found) - len(new)} accepted"
           + (f", {len(stale)} stale" if stale else "")
           + (f", {len(survey)} survey" if args.survey else ""))

@@ -1483,7 +1483,10 @@ The noun list leaves out "argument", "version", and "element", so an
 ordinal naming a parameter, a variant, or data draws no hit. A runtime
 order ("the second `run()`") still matches and goes in the baseline as
 a keep. Tag the line, or name the construct when the listing holds
-one. The baseline is `tools/data/positional_refs_baseline.txt`.
+one. The baseline is `tools/data/positional_refs_baseline.txt`. An entry
+is `path<TAB>phrase<TAB>sentence<TAB>listing`, where the listing is the
+nearest named listing above the hit (`-` when none), so a listing
+inserted above a kept pointer reopens the keep as a NEW and stale pair.
 
 ```
 tip positional CH=30          # new hits

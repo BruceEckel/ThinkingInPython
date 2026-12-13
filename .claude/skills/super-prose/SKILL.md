@@ -509,12 +509,15 @@ each pass hands the next one less to do.
    positional pointers ("so the third run catches `RetryError`",
    written for `retrying.py`, stood under `retry_screened.py` once
    chapter 47 gained that listing -> "the third run of
-   `retrying.py`", C112). No check reports it, since a judged keep
-   is keyed by its sentence and the sentence is unchanged. After a
-   listing is added or a section moved, run
-   `tip positional CH=NN ARGS=--all` and read the hits from the new
-   listing down to the next listing; a name the new listing lacks
-   stays.
+   `retrying.py`", C112). Since 2026-12-12 `tip positional` keys a
+   keep by its sentence and the nearest named listing above it, so
+   an inserted or moved listing prints each keep below it as `NEW`
+   beside a `stale` line that names the old listing. Read each pair
+   against the new listing before the accept; a name the new listing
+   lacks stays. The key covers the pointers the check matches (an
+   ordinal, a count, a repeated construct), so a bare name that both
+   listings define (`outcome`, "the `match`") is still read by hand,
+   from the new listing down to the next one.
 6. `ambiguity`: every sentence that counts, compares, coordinates,
    modifies, or limits keeps one reading. A list of what two things
    share ("has `send()`, `throw()`, and `close()`, as a generator

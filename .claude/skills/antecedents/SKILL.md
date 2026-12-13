@@ -523,10 +523,14 @@ and it becomes part of every future pass.
   It is the position-pointer entry above ("anything further names
   the file"), reached with no edit to the sentence: "the third run
   of `retrying.py`", at both sites in the section.
-  `tip positional` was quiet, because a judged keep is keyed by its
-  sentence and the sentence was the same.
-  After a listing is added or a section is moved, run
-  `tip positional CH=NN ARGS=--all` and read the hits from the new
-  listing down to the next listing.
+  `tip positional` was quiet, because a judged keep was keyed by its
+  sentence alone and the sentence was the same.
+  Since that day the key also holds the nearest named listing above
+  the hit, so an inserted or moved listing prints each keep below it
+  as `NEW` beside a `stale` line that names the old listing.
+  Read the pair against the new listing before the scoped accept.
+  A pointer the check has no pattern for (a bare name that both
+  listings define) is still read by hand, from the new listing down
+  to the next listing.
   Keep a name the new listing lacks ("`retried` is:").
   C112 in `bruce_edit_db.md`.

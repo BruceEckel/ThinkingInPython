@@ -212,17 +212,47 @@ and 9 rewrites; the keeps are a library name as a known thing, a
 source the sentence already gives, a test named by name, a pipeline
 walkthrough naming its stages, and a Solutions paragraph reading
 across its exercise's listings.
-A judged keep is keyed by its sentence, so the check cannot see a
-listing added above a kept pointer (2026-12-12, chapter 47). "So the
+Since 2026-12-12 a judged keep is keyed by its sentence and by the
+name of the nearest named listing above it, so a listing added above
+a kept pointer reopens the keep. The reason is chapter 47: "so the
 third run catches `RetryError` rather than `Crashed`" was a keep
 written under `retrying.py`, and commit `84ccf19f` put
-`retry_screened.py` between the two with the sentence unchanged, so
-the run printed nothing. After a listing is added or a section is
-moved, `tip positional CH=NN ARGS=--all` prints the keeps with their
-line numbers. Read the ones from the new listing down to the next
-listing, and add the file name where the new listing has a candidate
-of its own ("the third run of `retrying.py`"). C112 in
+`retry_screened.py`, which has runs of its own, between the two with
+the sentence unchanged. Under a key of the sentence alone, the keep
+stayed accepted and the run printed nothing. An entry is now
+`path<TAB>phrase<TAB>sentence<TAB>listing`, and the listing is the
+`# path.py` first line of the nearest block that opens above the hit
+(a `//` path line for a non-Python listing), or `-` when none does.
+An unnamed block (output, a quoted diagnostic) and a heading do not
+stop the search, and a `(continued)` part carries its file's name.
+An edit to the sentence reopens the keep, and so does a named
+listing inserted or moved above it, a rename of that listing, or the
+sentence moving under a different listing. Each case prints a NEW
+line and a stale line:
+
+    NEW      Chapters/x.md:12: [count+unit] 'third run' (retry_screened.py) :: ...
+    stale    Chapters/x.md: 'third run' (retrying.py) :: ...
+
+When the sentence is the same in both lines, read the new listing for
+a second candidate for the pointer (runs, calls, or lines of its
+own). If it has one, name the file in the sentence ("the third run of
+`retrying.py`") or cite a tag, then run the scoped accept. If it has
+none, accept. A legacy three-field line matches no hit, prints as
+stale with `(?)` for the listing, and `--accept` drops it. The key
+covers the pointers the check has a pattern for. A bare name that
+both listings define (`outcome`, "the `match`") is still read by
+hand, from the new listing down to the next one. C112 in
 `bruce_edit_db.md`.
+The migration that day carried all 280 entries over with their
+listings (284 accepted hits before and after, none new, none stale).
+Two reads looked for a keep older than its listing. Of the 274
+accepted hits with a named listing, none sits on a line that `git
+blame` dates before the listing's oldest line. Two were judged
+before their listing was added, by the date of their baseline line,
+both in chapter 46 under listings added on 2026-11-17
+(`effect_runs_once.py`, `except_vs_catch.py`). Both stay: "returns
+`None` on the second run" is a runtime order, and "the inner
+`except`" has one candidate in the listing above it.
 
 ## `tip trailing`
 

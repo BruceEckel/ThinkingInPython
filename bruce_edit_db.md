@@ -8407,15 +8407,20 @@ place and the adjective a relation to it ("reachable from the root",
 **Test.** A commit adds a listing between an earlier listing and
 prose that reads the earlier one by position ("the third run", "the
 last call") or by a construct both listings hold ("the `match`",
-`outcome`). The prose is unchanged, so every check stays quiet: a
-judged keep in `tools/data/positional_refs_baseline.txt` is keyed by
-its sentence, and the sentence is the same. Each pointer now has the
-new listing as its nearest candidate. After adding a listing, or
-moving a section, read the prose from the new listing down to the
-next listing for an ordinal, a count, or a definite construct, and
-give each one its file: "the third run of `retrying.py`".
-`uv run tip positional CH=NN ARGS=--all` prints the judged keeps with
-their line numbers, so the ones below the new listing can be read.
+`outcome`). The prose is unchanged, so until 2026-12-12 every check
+stayed quiet: a judged keep in
+`tools/data/positional_refs_baseline.txt` was keyed by its sentence,
+and the sentence was the same. Each pointer now has the new listing
+as its nearest candidate. After adding a listing, or moving a
+section, read the prose from the new listing down to the next listing
+for an ordinal, a count, or a definite construct, and give each one
+its file: "the third run of `retrying.py`".
+Since 2026-12-12 the baseline key holds the nearest named listing
+above the hit as a fourth field (Bruce's "do the suggestions"), so
+`uv run tip positional CH=NN` prints each keep below an inserted or
+moved listing as `NEW`, beside a `stale` line that names the old
+listing. A bare name that both listings define is outside the
+check's patterns and is still read by hand.
 
 **Keep when.** The pointer is a name the new listing lacks
 ("`retried` is:", under a listing with no `retried`), so one
