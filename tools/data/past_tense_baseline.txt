@@ -225,6 +225,7 @@ Chapters/47_Effects--Stateless_in_Practice.md	[PAST] left: An CODE in a revealed
 Chapters/47_Effects--Stateless_in_Practice.md	[PAST] put: Add a wind turbine to CODE that is available only during a set windy stretch of the evening, put it between solar and the battery in the CODE order, and confirm CODE stays as written.
 Chapters/47_Effects--Stateless_in_Practice.md	[PAST] raised: Add a fourth failure to CODE: a CODE raised when an article exceeds some length.
 Chapters/47_Effects--Stateless_in_Practice.md	[PAST] spread: The pipeline is in there, spread across three CODE blocks.
+Chapters/47_Effects--Stateless_in_Practice.md	[PAST] suspended: CODE returns the CODE as the result of the run and leaves CODE suspended there.
 Chapters/47_Effects--Stateless_in_Practice.md	[PAST] was: Each was a class with a method per product.
 Solutions/02_Foundations--Tour/README.md	[PAST] included: CODE always shows two digits after the decimal point, a trailing zero included.
 Solutions/03_Foundations--Containers/README.md	[PAST] stored: Reading CODE earlier stored that CODE under CODE.

@@ -582,6 +582,35 @@ Shapes Bruce flags that the catalog above did not name, dated, with the sentence
   When a listing's argument sorts the members of a union, count the
   members the listing and its walkthrough account for.
   R75 in `bruce_edit_db.md`.
+- 2026-12-13, chapter 47: an equation with a tool the reader knows,
+  and one of the tool's behaviors left out.
+  "`memoize()` is [`@cache`] for a function that returns an Effect"
+  (Claude's find from a read of `memoize()`'s source, applied at
+  Bruce's "do the suggestions").
+  The section went on to account for hashable arguments, `maxsize`,
+  and the cache key, and every listing's first run succeeded.
+  A reader who knows `@cache` also knows that a call that raises an
+  exception stays out of the cache, so a later call runs the function
+  again, and the equation told that reader `memoize()` does the same.
+  It does not: `memoize()` caches its recording object before the
+  Effect runs, and after a failed first run a later call resumes the
+  used Effect and gets `None`, with the result type still `str`.
+  An equation ("X is Y for Z", "X is the Effect version of Y") is the
+  list-of-shared-members shape with the list unwritten: the members
+  are what the reader knows Y does.
+  Write that list down (a hit, a new argument, an unhashable one, an
+  exception) and probe X for each member the section leaves out.
+  Where X differs, the difference gets a listing, since the claim is
+  about a run that no other listing makes:
+  `memoize_failure.py` runs `memoize()` before and after `catch()`,
+  and its walkthrough opens on what `@cache` does.
+  Grep the scope, across line breaks, for "is", a code span, and
+  "for a", and for "counterpart of", "equivalent of", and "version
+  of" before a code span.
+  The grep of both trees that day found this one equation and five
+  pairings ("the async counterpart of `closing()`"), each a keep: it
+  states the one behavior the pair shares.
+  R75 in `bruce_edit_db.md`.
 - 2026-12-12, chapter 47: "the same X" whose second term is two
   listings up.
   "The same schedule that governed three attempts now governs three

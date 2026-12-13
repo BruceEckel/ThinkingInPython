@@ -1850,10 +1850,61 @@ print(db1.attempts, db2.attempts)
 The call under `db2` gets the cache entry that the call under `db1` made,
 because both calls have the key `"Morty"`.
 
-Memoize a function when every call to it runs under one scenario.
-When the function runs under more than one scenario,
+When a function runs under more than one scenario,
 memoize the supplied function, as in `memoize(supply(db1)(save_user))`,
 so that each scenario has its own cache.
+
+`save_user()` succeeds in `memoizing.py` and `memoize_environment.py`.
+When `save_user()` fails,
+the result of a later call with the same argument depends on the order of `catch()` and `memoize()`:
+
+```python
+# memoize_failure.py
+from flaky import Crashed, Database, save_user
+from stateless import catch, memoize, run, supply
+
+env = supply(Database(failures=9))
+memo_first = env(catch(Crashed)(memoize(save_user)))
+print(run(memo_first("Morty")))  # [1]
+#: attempt 1
+#: database crashed
+print(run(memo_first("Morty")))  # [2]
+#: None
+memo_last = memoize(catch(Crashed)(env(save_user)))
+print(run(memo_last("Morty")))  # [3]
+#: attempt 2
+#: database crashed
+print(run(memo_last("Morty")))  # [4]
+#: database crashed
+```
+
+`@cache` stores a result when the function returns one.
+If a call raises an exception,
+a later call with that argument runs the function again.
+A memoized function, called with a new argument,
+creates the object that records the result,
+and `memoize()` caches that object before its Effect runs.
+The object records a result when its Effect returns one.
+
+`memo_first` applies `memoize()` before `catch()`,
+so the object wraps `save_user()`'s Effect.
+At `[1]`, `save_user()` stops at `yield from store(db, user)`,
+where `store()` yields a `Crashed`.
+`catch()` returns the `Crashed` as the result of the run and leaves `save_user()` suspended there.
+The call at `[2]` gets that object back from the cache.
+Its Effect has yet to return a result, so the object resumes `save_user()`.
+Resumed after its failure, `store()`'s Effect returns `None`,
+which `save_user()` returns as its own result.
+`run()` produces that `None`, a value outside `memo_first`'s result type,
+`str | Crashed`.
+
+`memo_last` applies `memoize()` last.
+`env` supplies the `Database` first, so this scenario has its own cache.
+`catch()` comes next,
+so at `[3]` the object's Effect returns the `Crashed` as its result.
+The object records the `Crashed` and replays it at `[4]` and on every later call with `"Morty"`.
+
+Memoize a function after you supply its dependencies and catch its failures.
 
 ## Running Effects in Parallel
 
@@ -1981,8 +2032,10 @@ rewriting the type that function declares:
 | `fork` | Replaces the channel with `Need[Executor]` and drops any declared error; the result becomes `Task[R]` |
 | `@throws(*E)` | Adds each `E` to the error channel |
 
-Three rows carry a caveat.
+Four rows carry a caveat.
 `fork` needs a fully supplied function, so supply first, then fork.
+`memoize` caches by argument and records a result when the Effect returns one,
+so supply and catch first, then memoize.
 `@throws` also accepts an ordinary function that raises exceptions,
 turning it into one that returns an Effect,
 so it is both an entry point and a transformation.

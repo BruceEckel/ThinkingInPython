@@ -602,7 +602,15 @@ each pass hands the next one less to do.
    walkthrough account for (`research()` declares three failures,
    `screened()` converted `NotInteresting`, and no sentence said
    what became of `NoArticle`; the listing now converts both, and
-   each failure has a sentence, R75). A trailing
+   each failure has a sentence, R75). An equation with a tool the
+   reader knows ("`memoize()` is `@cache` for a function that returns
+   an Effect") is a list too, of that tool's behaviors: write down
+   what the tool does on a hit, on a new argument, on an unhashable
+   one, and when the function raises an exception, and probe the
+   library for each one the section leaves out (`@cache` runs the
+   function again after an exception; `memoize()` caches its object
+   before the Effect runs, so a later call got `None`, and chapter 47
+   gained `memoize_failure.py`, R75). A trailing
    appositive with a role noun ("starts the event loop, a driver
    like ...") gets a sentence with its own subject (C67). A modifier that narrows a
    true claim tells the reader the other cases differ ("raise a

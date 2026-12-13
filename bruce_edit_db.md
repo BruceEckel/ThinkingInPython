@@ -4803,7 +4803,7 @@ with its consequence: "It is not an iterator, so `next()` on a
 coroutine object raises a `TypeError`, and each `asyncio` task
 starts and resumes one coroutine with `send(None)`." After every
 list, table, and signature union in the scope, count the members the
-next sentences speak of. Three forms so far:
+next sentences speak of. Four forms so far:
 - A sentence lists the members two things have in common ("A
   coroutine object has `send()`, `throw()`, and `close()`, as a
   generator does") and the chapter has taught one more member of the
@@ -4815,12 +4815,17 @@ next sentences speak of. Three forms so far:
   sorts the union's members (worth another attempt or not), and the
   listing and its walkthrough account for some of them (`research()`
   declares three failures, and `retry_screened.py` converted one).
+- An equation with a tool the reader knows ("`memoize()` is
+  `@cache` for a function that returns an Effect") is a list of that
+  tool's behaviors, unwritten. The section accounts for some
+  (hashable arguments, `maxsize`), and the reader assumes the rest
+  (a call that raises an exception runs again).
 
 **Keep when.** The list is complete for what the chapter has taught,
 or the sentence says "among others" and the difference plays no part
 in what follows.
 
-**Sightings.** 3, three chapters. Promoted by Bruce 2026-12-12 (his
+**Sightings.** 4, three chapters. Promoted by Bruce 2026-12-12 (his
 "do the suggestions", on the suggestion that named the three
 chapters); was C75.
 - `45_Effects--Generators` 2026-11-13, Bruce: "but no next()?":
@@ -4874,6 +4879,55 @@ chapters); was C75.
     listing's argument sorts its members (worth another attempt or
     not), count the members the listing and its walkthrough account
     for.
+- `47_Effects--Stateless_in_Practice` 2026-12-13, the same chapter,
+  was Claude-written: the list is unwritten, the behaviors of a tool
+  the section equates with its own. Claude's find, from a read of
+  `memoize()`'s source, reported as a suggestion and applied at
+  Bruce's "do the suggestions".
+  - "`memoize()` is [`@cache`] for a function that returns an
+    Effect" opens the section's `memoize()` half. The section
+    accounted for hashable arguments, `maxsize`, and the cache key,
+    and each of its two listings made a first run that succeeds. A
+    reader who knows `@cache` knows one more behavior: a call that
+    raises an exception stays out of the cache, and a later call
+    runs the function again. The equation told that reader
+    `memoize()` does the same.
+  - The probes (`tools/data/stateless_probes/memoize_after_failure.py`
+    and a scratch read of the generator's state, Stateless 0.6.1):
+    `memoize()` caches its recording object before the Effect runs,
+    and the object records a result when the Effect returns one.
+    After a failed first run under `catch()`, `save_user()` is
+    `GEN_SUSPENDED` at its `yield from store(db, user)`, a later
+    call resumes it, and `run()` produces `None` where `ty` infers
+    `str | Crashed`. With `catch()` applied before `memoize()`, the
+    object records the `Crashed` and replays it.
+  - -> a lead-in, `memoize_failure.py` with four tagged runs, four
+    paragraphs, and a rule: "Memoize a function after you supply its
+    dependencies and catch its failures." The mechanism paragraph
+    opens on the left-out member: "`@cache` stores a result when the
+    function returns one. If a call raises an exception, a later
+    call with that argument runs the function again." The Toolkit's
+    caveats gained "`memoize` caches by argument and records a
+    result when the Effect returns one, so supply and catch first,
+    then memoize" ("Three rows carry a caveat" is "Four").
+  - The advice the section held, "Memoize a function when every call
+    to it runs under one scenario", went: `save_user()` can fail
+    under one scenario too.
+  - The test for a pass: an equation with a known tool ("X is Y for
+    Z") is a list of Y's behaviors. Write the list (a hit, a new
+    argument, an unhashable one, an exception) and probe X for each
+    member the section leaves out.
+  - Siblings, grepped in both trees: this equation alone has the
+    form "is `Y` for a". Five pairings ("the async counterpart of
+    `closing()`", "the asynchronous counterpart of
+    `StopIteration`", "`throw()` is the counterpart of `success()`",
+    "the runtime equivalent of `send(None)`", "the equivalent of
+    `__exit__()` returning `True`") were read and kept: each states
+    the one behavior the pair shares.
+  - Chapter 46 says `memoize()` "hands back that same result on a
+    second `run()`", and Solutions 46 says a `memoize()` Effect
+    "hands a second `run()` its cached result". Both hold after a
+    first run that returns, and both are left for `/edit-done 46`.
 
 **Home.** `ambiguity` (Accrued shapes) | `super-prose` pass 6 and the
 reader's-read list | this file. No tool lists the shape: `tip

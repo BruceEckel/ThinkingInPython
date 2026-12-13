@@ -1,12 +1,13 @@
 # Stateless probes
 
-Five scratch programs that test what chapter 47 and Solutions 47 say about combining Stateless functions.
+Six scratch programs that test what chapter 47 and Solutions 47 say about combining Stateless functions.
 No listing in the book runs these combinations,
 so no gate notices when a Stateless release changes them.
 The `tool-upgrade` skill reruns them after a Stateless bump.
-They came from the 2026-12-12 combinator audit,
+Five came from the 2026-12-12 combinator audit,
 which tested 28 such claims and found them all true on Stateless 0.6.1 and `ty` 1.4.0;
-these are the five closest to the `retry()` bug that chapter 47 now teaches around.
+they are the five closest to the `retry()` bug that chapter 47 now teaches around.
+The sixth, `memoize_after_failure.py`, came the next day from a read of `memoize()`'s source.
 
 They import chapter 47's listings (`flaky.py`, `research.py`, `newswire.py`) and `utils/record.py`,
 so run them after `tip sync` has refreshed `build/examples/`.
@@ -19,7 +20,7 @@ From the repo root, in Git Bash:
 
 ```bash
 export PYTHONPATH="C:/git/ThinkingInPython/build/examples/47_Effects--Stateless_in_Practice;C:/git/ThinkingInPython/build/examples/utils"
-for f in tools/data/stateless_probes/*.py; do echo "== $f"; uv run python "$f" 2>&1 | tail -8; done
+for f in tools/data/stateless_probes/*.py; do echo "== $f"; uv run python "$f" 2>&1 | tail -10; done
 uv run ty check --output-format concise \
   --extra-search-path build/examples/47_Effects--Stateless_in_Practice \
   --extra-search-path build/examples/utils tools/data/stateless_probes
@@ -42,6 +43,22 @@ That error is deliberate.
 It prints `attempt 1` and `escaped: Crashed database crashed`:
 the failure reaches `run()` unchanged, with no `RetryError` around it.
 `ty` reveals `... Need[Database] | Need[Time] | Async | Crashed, Any, tuple[str, ...]]`.
+
+`memoize_after_failure.py` checks the same section, and dates from 2026-12-13.
+Chapter 47's `memoize_failure.py` listing applies `memoize()` before `catch()` and after it.
+The probe runs three orders that no listing runs.
+With no `catch()`, it prints `attempt 1`, `first run raised: Crashed`, and `second run: None`.
+`retry(three)(memoize(save_user))` under `Database(failures=2)` prints `attempt 1` and `retry over memoize: None`:
+the second attempt gets the cached object, and `retry()` counts its `None` as a success.
+`catch(RetryError)(memoize(retry(three)(save_user)))` under `Database(failures=9)` prints three attempts and `memoize over retry: RetryError None`.
+`ty` reveals `uncaught` as `(user: str) -> Generator[Crashed, Any, str]`,
+so each `None` is a value outside the result type `str`.
+It reveals `memoize(catch(Crashed)(save_user))` as `... Generator[Need[Database] | Unknown, Any, str | Crashed]`,
+and that function under `supply()` as `Unknown`.
+`memoize()`'s signature has one type variable for Abilities and one for errors,
+and `ty` writes `Unknown` for a variable that matches no member of the yield type.
+Chapter 47's `memo_last` supplies and catches first,
+and `ty` keeps its result type, `str | Crashed`.
 
 `fork_catch.py` checks "6. `fork()` drops the error channel".
 It prints `Boom escaped run(): 1` for both `catch(Boom)(go)` and `catch_all(go)`,
@@ -74,4 +91,8 @@ chapter 47's "What Retry Cannot Judge" describes a bug that no longer exists.
 and `tip verify` rewrites that marker without failing,
 so the prose around it contradicts its own listing until you rewrite the section.
 Solutions 47, exercise 7, makes the same claim.
+If `memoize_after_failure.py` stops printing `None`,
+chapter 47's walkthrough of `memoize_failure.py` describes behavior that is gone,
+and that listing's `None` marker changes with it.
+The `memoize` caveat under the Toolkit's tables makes the same claim.
 Update the expected results above in the same commit.
