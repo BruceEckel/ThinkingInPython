@@ -1249,9 +1249,16 @@ import pizza_builder as pb
 import pizza_direct as pd
 
 def test_builder_and_keywords_agree() -> None:
-    built = (pb.PizzaBuilder()
-             .size(16).topping("basil").build())
-    direct = pd.Pizza(size=16, toppings=("basil",))
+    built = (pb.PizzaBuilder().size(16).no_cheese()
+             .topping("basil").build())
+    direct = pd.Pizza(
+        size=16, cheese=False, toppings=("basil",))
+    assert (built.size, built.cheese, built.toppings) == (
+        direct.size, direct.cheese, direct.toppings)
+
+def test_builder_and_fields_share_defaults() -> None:
+    built = pb.PizzaBuilder().build()
+    direct = pd.Pizza()
     assert (built.size, built.cheese, built.toppings) == (
         direct.size, direct.cheese, direct.toppings)
 

@@ -515,9 +515,9 @@ def test_literal_and_variable() -> None:
     assert evaluate(Var("x"), {"x": 3}) == 3
 
 def test_one_tree_many_environments() -> None:
-    area = Var("w") * Var("h")
-    assert evaluate(area, {"w": 2, "h": 3}) == 6
-    assert evaluate(area, {"w": 10, "h": 10}) == 100
+    perimeter = 2 * (Var("w") + Var("h"))
+    assert evaluate(perimeter, {"w": 2, "h": 3}) == 10
+    assert evaluate(perimeter, {"w": 10, "h": 10}) == 40
 
 def test_unbound_variable_raises_key_error() -> None:
     with pytest.raises(KeyError, match="y"):
@@ -690,7 +690,7 @@ The test file confirms that:
 # test_simplify.py
 from typing import Final
 import pytest
-from expr import Expr, Mul, Num, Var
+from expr import Add, Expr, Mul, Num, Var
 from simplify import simplify
 
 X: Final[Var] = Var("x")
@@ -716,6 +716,7 @@ def test_constant_folding() -> None:
 
 def test_rules_compose() -> None:
     assert simplify((X + 0) * (1 * X)) == Mul(X, X)
+    assert simplify(X * 1 + (0 + X)) == Add(X, X)
 
 def test_already_simple_is_unchanged() -> None:
     expr = 2 * X + 1

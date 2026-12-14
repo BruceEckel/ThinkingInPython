@@ -254,8 +254,10 @@ trap.step(Mouse.ESCAPES)
 Each `StateMachine(TrapState.WAITING)` call prints `Broadcasting cheese smell` before any input arrives,
 because the constructor runs the initial state.
 
-The tests check two facts: the nine moves bring the trap back to `Waiting`,
-as the trace shows, and every state answers every move with a state:
+The tests check two facts.
+The first eight moves leave the trap `Holding` and the ninth brings it back to `Waiting`,
+as the trace shows.
+Every state answers every move with a state:
 
 ```python
 # test_trap_states.py
@@ -264,9 +266,11 @@ from mouse_moves import MOVES
 from state_machine import StateMachine, run_all
 from trap_states import TrapState
 
-def test_nine_moves_return_to_waiting() -> None:
+def test_eight_moves_catch_and_the_ninth_resets() -> None:
     trap = StateMachine(TrapState.WAITING)
-    run_all(trap, MOVES)
+    run_all(trap, MOVES[:-1])
+    assert trap.current_state is TrapState.HOLDING
+    trap.step(MOVES[-1])
     assert trap.current_state is TrapState.WAITING
 
 def test_every_state_answers_every_move() -> None:

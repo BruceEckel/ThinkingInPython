@@ -526,6 +526,8 @@ def test_undo_and_redo() -> None:
     assert history.undo() == 1
     assert history.undo() == 0
     assert history.redo() == 1
+    assert history.redo() == 2
+    assert history.undo() == 1  # Redo pushed onto the past
 
 def test_apply_edits_the_present() -> None:
     history = History("a")

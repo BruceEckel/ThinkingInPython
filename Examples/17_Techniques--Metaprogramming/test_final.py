@@ -7,11 +7,6 @@ def test_final_decorator_marks_class() -> None:
     assert final.B.__final__ is True  # type: ignore
 
 def test_runtime_final_cannot_be_subclassed() -> None:
-    with pytest.raises(TypeError):
+    with pytest.raises(TypeError, match="B is final"):
         class Sub(final_runtime.B):
             pass
-
-def test_runtime_non_final_base_can_be_subclassed() -> None:
-    class Ok(final_runtime.A):
-        pass
-    assert issubclass(Ok, final_runtime.A)

@@ -351,7 +351,8 @@ so Python raises the exception at the `@` line rather than at some later call.
 Because that check guarantees `times >= 1`,
 `wrapper()`'s loop always runs at least once.
 The loop therefore always leaves a value of type `R` in `result` to return.
-The tests parametrize over `times` and cover the rejection:
+The tests parametrize over `times`,
+check that the wrapper returns the last call's result, and cover the rejection:
 
 ```python
 # test_repeat.py
@@ -363,10 +364,12 @@ def test_repeat_call_count(times: int) -> None:
     calls: list[str] = []
 
     @repeat(times=times)
-    def record() -> None:
+    def record() -> int:
         calls.append("call")
+        return len(calls)
 
-    record()
+    # The wrapper returns the last call's result
+    assert record() == times
     assert len(calls) == times
 
 @pytest.mark.parametrize("times", [0, -1])
@@ -776,10 +779,12 @@ def test_repeat_call_count(times: int) -> None:
     calls: list[str] = []
 
     @repeat(times=times)
-    def record() -> None:
+    def record() -> int:
         calls.append("call")
+        return len(calls)
 
-    record()
+    # The wrapper returns the last call's result
+    assert record() == times
     assert len(calls) == times
 
 @pytest.mark.parametrize("times", [0, -1])

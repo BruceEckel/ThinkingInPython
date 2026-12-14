@@ -1,7 +1,7 @@
 # test_simplify.py
 from typing import Final
 import pytest
-from expr import Expr, Mul, Num, Var
+from expr import Add, Expr, Mul, Num, Var
 from simplify import simplify
 
 X: Final[Var] = Var("x")
@@ -27,6 +27,7 @@ def test_constant_folding() -> None:
 
 def test_rules_compose() -> None:
     assert simplify((X + 0) * (1 * X)) == Mul(X, X)
+    assert simplify(X * 1 + (0 + X)) == Add(X, X)
 
 def test_already_simple_is_unchanged() -> None:
     expr = 2 * X + 1

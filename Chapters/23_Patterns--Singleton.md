@@ -655,13 +655,15 @@ def test_borg_shares_state_but_not_identity() -> None:
 
 def test_leaves_an_attribute_behind() -> None:
     setattr(Singleton("first"), "extra", "leftover")
+    other = Singleton("second")
+    assert other.__dict__["extra"] == "leftover"
 
 def test_fixture_clears_shared_state() -> None:
     y = Singleton("second")
     assert not hasattr(y, "extra")  # Reset ran
 ```
 
-`test_leaves_an_attribute_behind` writes an attribute into the shared dict,
+`test_leaves_an_attribute_behind` writes an attribute into the shared dict and reads it back through a second instance,
 and `test_fixture_clears_shared_state` confirms that the next test finds it gone.
 
 ### Singleton by Class Decorator

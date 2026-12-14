@@ -21,11 +21,7 @@ def test_handler_receives_only_its_event_type() -> None:
     bus.publish(Withdraw(1))
     assert seen == ["withdraw"]
 
-def test_unhandled_event_raises_no_exception() -> None:
-    bus = EventBus()
-    bus.publish(Closed("done"))
-
 def test_unhandled_event_leaves_no_stray_entry() -> None:
     bus = EventBus()
-    bus.publish(Closed("done"))
+    bus.publish(Closed("done"))  # Returns normally
     assert Closed not in bus._handlers

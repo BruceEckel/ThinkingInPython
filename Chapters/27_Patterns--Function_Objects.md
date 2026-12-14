@@ -701,8 +701,7 @@ The test file confirms that:
 
 - Publishing calls every handler registered for a type.
 - A handler receives only its event type.
-- Publishing an event with no handler returns normally.
-- Publishing an unhandled event leaves `_handlers` as it was.
+- Publishing an event with no handler returns normally and leaves `_handlers` as it was.
 
 ```python
 # test_event_bus.py
@@ -728,13 +727,9 @@ def test_handler_receives_only_its_event_type() -> None:
     bus.publish(Withdraw(1))
     assert seen == ["withdraw"]
 
-def test_unhandled_event_raises_no_exception() -> None:
-    bus = EventBus()
-    bus.publish(Closed("done"))
-
 def test_unhandled_event_leaves_no_stray_entry() -> None:
     bus = EventBus()
-    bus.publish(Closed("done"))
+    bus.publish(Closed("done"))  # Returns normally
     assert Closed not in bus._handlers
 ```
 

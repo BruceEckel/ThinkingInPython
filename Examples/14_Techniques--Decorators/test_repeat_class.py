@@ -7,10 +7,12 @@ def test_repeat_call_count(times: int) -> None:
     calls: list[str] = []
 
     @repeat(times=times)
-    def record() -> None:
+    def record() -> int:
         calls.append("call")
+        return len(calls)
 
-    record()
+    # The wrapper returns the last call's result
+    assert record() == times
     assert len(calls) == times
 
 @pytest.mark.parametrize("times", [0, -1])

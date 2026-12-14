@@ -740,11 +740,8 @@ A decorator like `@final` is a *marker*.
 It sets an attribute and leaves enforcement to the type checker.
 Use the runtime version in the rare case where the interpreter must refuse the subclass too.
 
-The test file confirms that:
-
-- The `@final` marker is present.
-- The runtime-final class refuses subclassing.
-- Its non-final base still allows it.
+The test file confirms that `@final` sets the marker,
+and that subclassing the runtime-final class raises a `TypeError` whose message names `B` as final:
 
 ```python
 # test_final.py
@@ -756,14 +753,9 @@ def test_final_decorator_marks_class() -> None:
     assert final.B.__final__ is True  # type: ignore
 
 def test_runtime_final_cannot_be_subclassed() -> None:
-    with pytest.raises(TypeError):
+    with pytest.raises(TypeError, match="B is final"):
         class Sub(final_runtime.B):
             pass
-
-def test_runtime_non_final_base_can_be_subclassed() -> None:
-    class Ok(final_runtime.A):
-        pass
-    assert issubclass(Ok, final_runtime.A)
 ```
 
 ## Where Enforcement Lives

@@ -1048,6 +1048,7 @@ from solver import solve
 
 def test_search_walks_the_robot_to_the_end() -> None:
     game = GameBuilder(MAZE)
+    assert not game.robot.finished
     game.run(solve(game))
     # Finished on the "!"
     assert isinstance(game.robot.room.occupant, EndGame)
