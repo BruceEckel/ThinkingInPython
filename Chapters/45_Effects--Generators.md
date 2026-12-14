@@ -2434,6 +2434,38 @@ so a caller that awaits that function suspends at its own `await` and must be `a
 [The Driver You Already Use](#the-driver-you-already-use) states the result:
 every awaiting caller is `async` in turn.
 
+A driver does for a generator what a native handler does for a function that requests an Effect.
+The handler receives the request and a [continuation](44_Effects--Effect_Management.md#continuations),
+the rest of the computation from the request forward.
+The driver receives the request and holds the suspended generator,
+which is the driver's continuation.
+Each can discard the continuation or resume it with an answer.
+
+A native continuation differs from a suspended generator in how many times it resumes and in how much it holds.
+A native handler can resume a continuation several times,
+whereas a driver can resume a generator once each time the generator suspends,
+because Python cannot copy a generator.
+A native continuation holds more than a suspended generator does.
+In a native Effect system,
+the rest of the computation includes the rest of the requesting function,
+the rest of its caller, and so on up to the handler.
+A function that calls a requesting function makes an ordinary call.
+A request pauses both functions.
+Under the second restriction,
+a suspended generator holds the rest of one generator body.
+Under `yield from`, each generator from the outermost to the innermost holds the rest of its own body,
+and together those generators hold as much as one native continuation holds.
+
+The table compares the two:
+
+| Question | Suspended generator | Native continuation |
+|---|---|---|
+| Who receives a request? | The driver, the code that called `next()` or `send()` | The handler installed for the Effect |
+| What does it hold? | The rest of one generator body | The rest of every function from the request up to the handler |
+| How does a helper make a request? | The helper is a generator, and its caller delegates with `yield from` | The helper is an ordinary function, called with an ordinary call |
+| How many times does it resume? | Once each time the generator suspends | Once or several times |
+| How is it discarded? | The driver calls `close()` or drops the last reference | The handler returns without resuming it |
+
 An Effect system uses a generator rather than a full coroutine because of PEP 255's restriction.
 A generator hands each request to the code that resumed it.
 That code is the driver you write.
