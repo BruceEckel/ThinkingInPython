@@ -5660,8 +5660,10 @@ Claude chose the places, so it is not counted toward promotion:
   finds one sibling, in `42_Functional--Error_Handling`: "A production
   version takes the exception types to catch as an argument and lets
   the rest propagate." Exercise 4 there builds that version, and the
-  sentence carries no pointer to it. Reported to Bruce and left as
-  written.
+  sentence carried no pointer to it. Reported to Bruce, who approved
+  the repair the same day: "(see exercise 4)" on the sentence. The
+  chapter's one mention of the exercise had come 200 lines later, in
+  The returns Library.
 
 **Promotion.** Proposed: three chapters.
 

@@ -631,7 +631,8 @@ If you misspell a name inside the wrapped function,
 `@safe` returns the resulting `NameError` as an ordinary `Err`,
 which looks the same as bad input.
 The version in `safe.py` is deliberately small.
-A production version takes the exception types to catch as an argument and lets the rest propagate.
+A production version takes the exception types to catch as an argument and lets the rest propagate
+(see exercise 4).
 Letting the rest propagate keeps the distinction that [Which Failures Get a Result](#which-failures-get-a-result)
 draws: a failure the caller can handle versus a bug the caller cannot.
 
