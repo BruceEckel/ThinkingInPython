@@ -595,3 +595,13 @@ and it becomes part of every future pass.
   Grep the scope for `is the (name|term|word) for`.
   Keep "is called" where nobody in particular did the naming.
   C107 in `bruce_edit_db.md`.
+- **"Python" as the actor where the construct acts for itself.**
+  "A generator is an iterator, and Python supplies both `__iter__()`
+  and `__next__()`" (chapter 22, 2026-12-17) became "A generator is an
+  iterator that supplies both `__iter__()` and `__next__()`".
+  The generator has the methods, so the sentence keeps one subject,
+  and the next sentence's "Its `__next__()`" has one candidate.
+  Name Python for what the construct does not do itself ("Python
+  raises `StopIteration` on the generator's behalf").
+  Grep the scope for `and Python`.
+  R55 in `bruce_edit_db.md`.

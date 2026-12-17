@@ -803,7 +803,13 @@ each pass hands the next one less to do.
    Bruce: "passive awkward"): give the naming to those who named it,
    with the term last ("Language designers call this design
    *algebraic effects*:", C107). `tip passive` cannot see a copula,
-   so grep the scope for `is the (name|term|word) for`.
+   so grep the scope for `is the (name|term|word) for`. "Python" is
+   the actor only for what the construct does not do itself ("A
+   generator is an iterator, and Python supplies both `__iter__()`
+   and `__next__()`" -> "A generator is an iterator that supplies
+   both", R55). The clause also put "Python" between the generator
+   and the next sentence's "Its". Grep the scope for `and Python`,
+   and read the sentence after each for a pronoun.
 8. `bruce-edit-apply`: the Rules section of `bruce_edit_db.md`.
 9. `elements-of-style:writing-clearly-and-concisely`: Strunk's rules,
    mostly needless words and emphatic words at the end.

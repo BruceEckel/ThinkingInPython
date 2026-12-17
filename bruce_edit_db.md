@@ -3206,6 +3206,16 @@ against the type checker).
   "the finally block runs"': "so Python runs the `finally` block on
   its way out of the `try` statement" -> "so the `finally` block runs
   on the way out of the `try` statement"
+- `22_Patterns--Iterators` 2026-12-17, was Claude-written, Bruce's
+  wording, the same over-correction: "A generator is an iterator, and
+  Python supplies both `__iter__()` and `__next__()`." -> "A generator
+  is an iterator that supplies both `__iter__()` and `__next__()`."
+  The generator has the methods, so it is the actor. The clause also
+  set "Python" between "generator" and the next sentence's "Its
+  `__next__()`", which means the generator's. The repair earlier that
+  day (R66) named the two methods and left the actor alone. A grep of
+  both trees for "and Python" before a verb lists 16 other lines, none
+  in chapter 22. They were read as a list and not in context.
 
 **Home.** activate (Accrued patterns) | this file.
 
@@ -9139,7 +9149,8 @@ on iterators). The sentence says what the term does and not what it is
 the section and asks whether they are one thing. Give the relation a
 sentence of its own with the chapter's noun in it ("A generator is an
 iterator"), and tie it to what the chapter requires of that noun
-("Python supplies both methods"). When the reverse is false, say so
+("that supplies both `__iter__()` and `__next__()`"). When the reverse
+is false, say so
 above the first example that shows it ("An iterator need not be a
 generator", above a class with a written-out `__next__()`).
 

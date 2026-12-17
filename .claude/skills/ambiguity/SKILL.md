@@ -646,7 +646,7 @@ Shapes Bruce flags that the catalog above did not name, dated, with the sentence
   Give each thing its term where the word enters, and say what kind
   of thing the new one is: "you write a function containing `yield`.
   This is a *generator function*. Calling it returns a *generator*. A
-  generator is an iterator, and Python supplies both `__iter__()` and
+  generator is an iterator that supplies both `__iter__()` and
   `__next__()`."
   Keep each term's one meaning in every chapter and Solutions file,
   exercises included (Bruce, the same day: "use one meaning across the

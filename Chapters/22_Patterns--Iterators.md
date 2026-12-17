@@ -84,8 +84,7 @@ You rarely write an iterator's `__iter__()` and `__next__()` yourself.
 Instead, you write a function containing `yield`.
 This is a *generator function*.
 Calling it returns a *generator*.
-A generator is an iterator,
-and Python supplies both `__iter__()` and `__next__()`.
+A generator is an iterator that supplies both `__iter__()` and `__next__()`.
 Its `__next__()` returns each yielded value in turn,
 then raises `StopIteration` when the function's body ends.
 The generator pauses after each value and resumes where it stopped,
