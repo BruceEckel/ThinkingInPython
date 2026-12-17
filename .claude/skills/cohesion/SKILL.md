@@ -426,6 +426,20 @@ and it becomes part of every future pass.
   and read each one that compares a design with the thing it came from.
   An item the reader can see in a listing
   ("`sets.py` leaves out a few operators") is a keep.
+  The denial can also be "without" and a participle:
+  "The generators in this chapter produce values without receiving any,
+  so `Iterator[T]` annotates them"
+  (Bruce, 2026-12-16, chapter 22: "confusing").
+  The chapter had not said that a generator can receive a value,
+  and the "so" rested on it.
+  State what the reader needs first, with no denial,
+  then give the ability a sentence of its own:
+  "Each generator function in this chapter declares `-> Iterator[T]`,
+  where `T` is the type of the yielded values. A generator can do more
+  than yield values. It can receive a value through its `send()`
+  method, and return a result when it finishes."
+  Grep the scope for `without [a-z]+ing`,
+  and keep an act the reader knows ("returns `SHAPES[kind]` without calling it").
   C86 in `bruce_edit_db.md`.
 - **The two sides of a contrast, joined.**
   "a suspended generator keeps its execution frame alive, and a later

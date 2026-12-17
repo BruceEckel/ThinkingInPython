@@ -34,6 +34,11 @@ The order is the order the skills' own boundary notes give:
 each pass hands the next one less to do.
 
 1. `literal`: a figure or a vague description becomes the mechanism.
+   After you replace a figure, ask whether the page has stated the
+   fact the figure stood for ("travel one way" -> "produce values
+   without receiving any", in a chapter that had not said a generator
+   can receive a value). If it has not, state that fact in a sentence
+   of its own (C86, pass 4).
    A walkthrough sentence that names an argument a call carries says
    what the call does with it ("the `next()` call takes a default of
    `""`" -> "`next()` returns that default when `chars` has no more
@@ -317,8 +322,17 @@ each pass hands the next one less to do.
    coroutine can hand control to any other coroutine. PEP 255's
    generator keeps the coroutine's suspended frame and restricts the
    transfer: each `yield` hands control back to the caller", C86).
+   "Without" and a participle denies an ability the same way ("The
+   generators in this chapter produce values without receiving any,
+   so `Iterator[T]` annotates them", Bruce: "confusing", in a chapter
+   that had not said a generator can receive a value): state what the
+   reader needs first, with no denial, then give the ability its
+   sentence ("Each generator function in this chapter declares
+   `-> Iterator[T]` ... A generator can do more than yield values. It
+   can receive a value through its `send()` method", C86 sighting 2).
    Grep the scope for `left out`, `leaves? out`, `drops`, `omits`,
-   and `kept`. A sentence that opens on the far term and ends on the
+   `kept`, and `without [a-z]+ing`, and keep an act the reader
+   knows. A sentence that opens on the far term and ends on the
    near one turns around ("The Effects of [Effect Management] are
    what that description declares", Bruce: "awkward" -> "That
    description declares the Effects that [Effect Management]

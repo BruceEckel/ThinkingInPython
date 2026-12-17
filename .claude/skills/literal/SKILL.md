@@ -515,3 +515,13 @@ and it becomes part of every future pass.
   exception", since the chapter calls a caught exception a value and
   "ordinary" excluded nothing a reader could name.
   C77 (sighting 2) and R10 in `bruce_edit_db.md`.
+- **A figure replaced by a fact the page has not stated.**
+  "The generators in this chapter travel one way" became "produce
+  values without receiving any" in the clarity pass of 2026-09-06, and
+  Bruce flagged the result (2026-12-16, chapter 22: "confusing").
+  The new words were literal. The fact behind them, that a generator
+  can receive a value, was nowhere in the chapter.
+  After you replace a figure, find the sentence on the page that
+  states what the figure stood for. If there is none, write it, and
+  let the old sentence say what the reader needs at that point.
+  C86 (sighting 2) in `bruce_edit_db.md`.

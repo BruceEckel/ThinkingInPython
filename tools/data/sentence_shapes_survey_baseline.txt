@@ -358,6 +358,7 @@ Chapters/22_Patterns--Iterators.md	[ADD] CODE also forwards CODE and CODE into t
 Chapters/22_Patterns--Iterators.md	[ADD] Field-by-field comparison is also the wrong question to ask about an iterator. | after: Such a wrapper, unlike a built-in iterator or a generator, cannot go in a set or serve as a dict key.
 Chapters/22_Patterns--Iterators.md	[ADD] That section also shows what two threads get when they call CODE on the same unguarded iterator: duplicate items from a class iterator, and a CODE from a generator. | after: Concurrency covers CODE, the thread-safe version.
 Chapters/22_Patterns--Iterators.md	[CAN] A generator can delegate part of its work to another iterator using CODE.
+Chapters/22_Patterns--Iterators.md	[CAN] A generator can do more than yield values.
 Chapters/22_Patterns--Iterators.md	[CAN] A generator can wrap an iterator and check each item, in fewer lines:
 Chapters/22_Patterns--Iterators.md	[CAN] One CODE object can drive loop after loop.
 Chapters/22_Patterns--Iterators.md	[CAN] They share one buffer with no lock, so two threads advancing them at the same time can raise a CODE.

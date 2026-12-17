@@ -7798,11 +7798,18 @@ hands control back to the caller of `next()` or `send()`"). The
 design is the subject, in the present, where the old sentence had the
 document that proposed it and the past ("PEP 255 kept ... and left
 out" -> "PEP 255's generator keeps ... and restricts").
+A second form, from the second sighting: the members at hand are the
+cut-down thing, their kind is the source, and "without" and a
+participle denies them an ability of the kind ("The generators in this
+chapter produce values without receiving any"). State what the reader
+needs about the members first, with no denial, then give the ability a
+sentence of its own.
 
 **Keep when.** The passage has stated the source's capability within
 a few sentences, or the omitted thing is an item the reader can see
 in a listing or in the sentence ("`sets.py` leaves out a few
-operators", "the short form leaves out `run-one`").
+operators", "the short form leaves out `run-one`"), or an act the
+reader knows ("returns `SHAPES[kind]` without calling it").
 
 **Sightings.** 1, `45_Effects--Generators` 2026-11-15 (`8c183f7f`),
 was Claude-written, Bruce's question quoted above, on «and left out»:
@@ -7828,7 +7835,53 @@ was Claude-written, Bruce's question quoted above, on «and left out»:
   lacks of a source the passage has not described, so there is no
   tool and no sweep.
 
-**Home.** cohesion (Accrued patterns) | super-prose (pass 4) | this
+2, `22_Patterns--Iterators` 2026-12-16, the second chapter, was
+Claude-written, Bruce on the first sentence: "confusing":
+- "The generators in this chapter produce values without receiving
+  any, so `Iterator[T]` annotates them. That annotation is the short
+  form of a three-part type that also describes what a generator
+  receives and what it returns. [Generators] covers the full form,
+  which an Effect system needs." -> "Each generator function in this
+  chapter declares `-> Iterator[T]`, where `T` is the type of the
+  yielded values. A generator can do more than yield values. It can
+  receive a value through its `send()` method, and return a result
+  when it finishes. [Generators] covers both, and the longer
+  annotation they need."
+- The chapter had not said that a generator can receive a value. The
+  sentence that implies it came second, after the "so" that rests on
+  it. Chapters 8, 15, and 16 mention the ability, each in a pointer to
+  chapter 45.
+- "Receiving" also reads as taking an argument, and then the sentence
+  is false: `fibonacci(n: int)`, ten lines down, receives `n`.
+  "Through its `send()` method" leaves one reading.
+- "Which an Effect system needs" went too. The book defines the term
+  in chapter 44, and the pointer is complete without it.
+- The first draft of the repair read "A generator can also receive a
+  value", an "also" after a change of subject (R49). `[ADD]` in the
+  survey listed it, and "can do more than yield values" says what the
+  ability adds to.
+- Probe, `ty` 1.4.0: the 12 generator functions in the chapter's
+  listings all declare `Iterator[...]`. Under that annotation `ty`
+  reports `missing-attribute` for `send(3)` and
+  `invalid-explicit-return` for `return 5`, so both abilities need the
+  longer annotation.
+- Why the passes missed it: the sentence began as a figure, "The
+  generators in this chapter travel one way" (2026-07-27), and the
+  clarity pass of 2026-09-06 (`8e7851e8`) wrote out what the figure
+  stood for. That fact was the one the chapter lacked. No pass asked,
+  of a figure it replaced, whether the page states the fact behind
+  it. The `positive` pass keeps a negative that carries the claim.
+- Scale: 107 other lines in both trees hold `without [a-z]+ing`, with
+  the exercise copies in Solutions left out of the count. Read as a
+  list, each denies an act the reader knows or the page describes.
+  One sentence makes the same claim with a limiter, chapter 15's
+  "`trace()` produces values alone, the shape that [Iterators]
+  annotates `Iterator[T]`", left for Bruce.
+
+**Promotion.** Proposed: two chapters.
+
+**Home.** cohesion (Accrued patterns) | literal (Accrued patterns, the
+check on a replaced figure) | super-prose (passes 1 and 4) | this
 file.
 
 ### C87. A feature does not "reach" a version: the version adopts it, or a PEP adds it

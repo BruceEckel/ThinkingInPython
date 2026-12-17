@@ -88,11 +88,13 @@ with its local variables intact.
 [Generators](45_Effects--Generators.md#half-a-coroutine-by-design)
 explains where that pause came from and why each `yield` hands control back to the loop that called `next()`.
 
-The generators in this chapter produce values without receiving any,
-so `Iterator[T]` annotates them.
-That annotation is the short form of a three-part type that also describes what a generator receives and what it returns.
-[Generators](45_Effects--Generators.md#annotating-a-generator)
-covers the full form, which an Effect system needs.
+Each generator function in this chapter declares `-> Iterator[T]`,
+where `T` is the type of the yielded values.
+A generator can do more than yield values.
+It can receive a value through its `send()` method,
+and return a result when it finishes.
+[Generators](45_Effects--Generators.md#annotating-a-generator) covers both,
+and the longer annotation they need.
 
 `fibonacci()` is a generator function.
 `Countdown` is a class that becomes iterable because its `__iter__()` is a generator:
