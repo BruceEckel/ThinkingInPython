@@ -1657,7 +1657,7 @@ a different design, a detail, or an equivalent alternative.
 uses `catch_all()` to move the entire error channel into the return type.
 Widen `research()`'s failures,
 then read the `ty` diagnostic on `outcome()`'s return line before fixing the annotation.
-Afterward, delete the annotation and look at what `reveal_type()` reports for the function.
+Afterward, delete the annotation and look at what `reveal_type()` reports for a call to the function.
 
 <details>
 <summary>The shape</summary>
@@ -1699,7 +1699,7 @@ before you widen the annotation,
 `ty` reports `invalid-explicit-return` on `outcome()`'s `return` line;
 after you add `TooLong`, it passes and a too-long article returns a `TooLong`.
 With the return annotation deleted,
-`ty` passes and `reveal_type(outcome)` shows the return type as `Unknown`.
+`ty` passes and `reveal_type(missing)` shows the type of that `outcome()` call as `Unknown`.
 
 <details>
 <summary>Solution</summary>
@@ -1756,12 +1756,22 @@ Adding `| TooLong` to the annotation fixes it.
 The `print()` at `[1]` exercises the new branch.
 
 Removing `outcome()`'s return annotation makes the error disappear.
-`ty` infers no return type from the body.
-`reveal_type(outcome)` reports `-> Unknown`,
+By default, `ty` 1.4.0 infers no return type from the body.
+`reveal_type(missing)` reports `Unknown`,
 and `Unknown` is compatible with every type,
-so the type checker accepts every value the function returns.
-Pyright does infer the union from the body,
-so under Pyright the function changes its type every time `research()`'s error set changes.
+so the type checker accepts every use of the result.
+
+A setting in `pyproject.toml` turns on the inference:
+
+```toml
+[tool.ty.analysis]
+return-type-inference = "always"
+```
+
+With that setting, `ty` reveals `missing` as the union of the four errors and `str`.
+Pyright infers the same union with no setting.
+An inferred return type changes every time `research()`'s error set changes,
+and the type checker accepts `outcome()` after each change.
 
 `ty` stops checking the correspondence between the annotation and the Effect.
 In the annotation, a human writes down which failures this program expects,
@@ -1770,11 +1780,12 @@ Once you delete the annotation,
 the type checker has one description instead of two,
 so it can no longer report a disagreement.
 
-`outcome()`'s callers lose their check when you delete the annotation.
-Under `ty` the result is `Unknown`,
-so a caller that treats it as a `str` type-checks.
-Under Pyright, each unannotated caller's inferred type gains the new member,
-up to the first caller with an annotation.
+Without inference, `outcome()`'s callers also lose their check when you delete the annotation.
+The result is `Unknown`, so a caller that returns it as a `str` type-checks.
+With inference, the type checker rejects that caller.
+Each unannotated caller's inferred type gains the new member,
+up to the first caller with an annotation,
+and the checker reports the new failure there instead of at `outcome()`.
 
 A type checker verifies claims.
 An inferred type is not a claim.
