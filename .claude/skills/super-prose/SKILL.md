@@ -810,7 +810,7 @@ each pass hands the next one less to do.
    both", R55). The clause also put "Python" between the generator
    and the next sentence's "Its". Grep the scope for `and Python`,
    and read the sentence after each for a pronoun. "Python supplies
-   X" with no step shown is a magic wand (Bruce's phrase, C121): say
+   X" with no step shown is a magic wand (Bruce's phrase, R78): say
    which construct has it, which one performs it, or which step
    produces it ("The language calls both on your behalf" -> "A `for`
    loop calls both"), and cut the sentence when the next one gives

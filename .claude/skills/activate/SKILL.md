@@ -629,4 +629,4 @@ and it becomes part of every future pass.
   automatically"), a verb that is the step ("Python calls
   `__set_name__()`"), and a library that has the named tool ("The
   standard library provides ... `contextlib.suppress`").
-  C121 in `bruce_edit_db.md`.
+  R78 in `bruce_edit_db.md`.
