@@ -241,3 +241,55 @@ def test_raise_the_column_points_at_the_verb() -> None:
 def test_raise_the_in_a_fenced_block_is_skipped() -> None:
     text = "```python\n# This raises the `TypeError`.\n```\n"
     assert codes(text) == []
+
+
+# ── GENERATOR-FN: "generator" means the iterator ──────────────────────────────
+
+GENERATOR_FN = [
+    "`walk()` is a generator, so traversing a composite is lazy.",
+    "`shape_name()` is a [*generator*](22_Patterns--Iterators.md#generators).",
+    "because `proxy()` is still a generator,",
+    "1.  Write `tally()`, a generator that yields a prompt string,",
+    "Write a recursive generator `all_subclasses()` that yields each one.",
+    "Every `@contextmanager` generator in this book carries `Generator`.",
+    "Otherwise write a generator with `@contextmanager`,",
+    "Exercise 8 writes the vending machine as one generator,",
+    "Written as a generator,",
+    "shows that mechanism written out as a generator:",
+    "a recursive generator can combine results on the way back up a tree.",
+    "Decorating a generator with `banner` shows when the context opens.",
+]
+
+GENERATOR_FN_CLEAN = [
+    "`walk()` is a generator function, so traversing a composite is lazy.",
+    "`shape_name()` is a [generator function](22_Patterns--Iterators.md#generators).",
+    "`fibonacci(8)` is a generator.",
+    "Calling `rows()` returns a generator.",
+    "`next()` starts the generator `rows()` returned.",
+    "Programmers often call the function a generator,",
+    "Write a driver for a generator that receives values.",
+    "Write a test that passes the result on as a generator.",
+    "Otherwise write a generator function with `@contextmanager`,",
+    "a recursive generator function can combine results.",
+    "A generator manager handles one setup and one teardown.",
+    "After the third `send()`, the generator finishes.",
+    "`random.seed(0)` seeds the random number generator.",
+    "The requests now come from `ask()`, one generator below `interview()`,",
+]
+
+@pytest.mark.parametrize("text", GENERATOR_FN)
+def test_generator_for_the_function_is_reported(text: str) -> None:
+    assert codes(text) == ["GENERATOR-FN"]
+
+@pytest.mark.parametrize("text", GENERATOR_FN_CLEAN)
+def test_generator_for_the_iterator_is_clean(text: str) -> None:
+    assert "GENERATOR-FN" not in codes(text)
+
+def test_generator_fn_column_points_at_the_word() -> None:
+    [(_, col, code, _)] = lint_text("- `walk()` is a generator, so it is lazy.")
+    assert code == "GENERATOR-FN"
+    assert col == len("- `walk()` is a ") + 1
+
+def test_generator_fn_in_a_fenced_block_is_skipped() -> None:
+    text = "```python\n# Written as a generator\n```\n"
+    assert codes(text) == []

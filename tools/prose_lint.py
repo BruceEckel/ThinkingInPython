@@ -11,6 +11,7 @@ Checks the prose in `Chapters/*.md` for:
   SET-FIX        "fix" meaning "set" or "determine", which reads as "repair"
   BARE-RAISE     "raises" with no object ("raises instead", "returns or raises")
   RAISE-THE      "raises the `X`" with an exception class: write "raises `X`"
+  GENERATOR-FN   "generator" for the function: write "generator function"
 
 QUOTE-PUNCT applies to quoted prose, where the book puts the mark inside the
 quote ("easier to ask forgiveness than permission,"). A quoted *literal* is the
@@ -68,6 +69,21 @@ correct. A word between "the" and the span ("raises the same `KeyError`
 a missing key raises") makes the object a particular instance. A span
 that is not a bare class name ("raises the `Failed("card declined")`
 instance", "the `raise` statement") names something else.
+
+GENERATOR-FN holds one meaning of "generator" across the book: the
+iterator that a generator function returns (Bruce, 2026-12-16, after
+chapter 22 called both by one name). Python's glossary accepts the word
+for the function too, so the function sense comes back with any sentence
+written from habit. Six shapes are a hit: a function name with empty
+parentheses that "is a generator" or is renamed as one ("`tally()`, a
+generator that yields"), "a generator `walk()`", a "`@contextmanager`
+generator", "write a generator" and "written as a generator", a
+"recursive generator", and "decorate a generator". A call with arguments
+is the iterator ("`fibonacci(8)` is a generator") and is clean, and so is
+each compound that has its own meaning: generator function, expression,
+object, manager, body. The shapes under-report by design. A sentence that
+says a generator takes an argument, or that a helper must be a generator,
+needs a reader.
 
 Code is skipped through the shared classifier in `tools.prose`: fenced code,
 indented code, tables, blockquotes, HTML, and rules are ignored, and inline code
@@ -156,6 +172,33 @@ _CLASS_NAME = re.compile(r"[A-Z][A-Za-z0-9_]*")
 _RAISE_THE_MESSAGE = ('write the class alone after "raises": '
                       '"raises `TypeError`", not "raises the `TypeError`" '
                       "(rule R46)")
+# "generator" in the function sense (GENERATOR-FN). Words after it that
+# make another term of it: "generator function", "generator body".
+_GENERATOR = (r"(?:(?:recursive|async|asynchronous|single|second|new|short"
+              r"|simple)\s+)*(?P<word>generators?)\b"
+              r"(?!\s+(?:functions?|expressions?|objects?|managers?|body"
+              r"|bodies)\b)")
+_A_GENERATOR = r"an?\s+\[?\*?" + _GENERATOR
+_GENERATOR_FN = tuple(re.compile(pattern, re.IGNORECASE) for pattern in (
+    # `walk()` is a generator; `tally()`, a generator that yields ...
+    r"`\w+\(\)`(?:,|\s+(?:is|are|becomes?)(?:\s+(?:still|also|itself))?)\s+"
+    + _A_GENERATOR,
+    # a recursive generator `all_subclasses()`, not "the generator `rows()`
+    # returned", where the span is the subject of a relative clause
+    r"\b(?P<word>generators?)\s+`\w+\(\)`"
+    r"(?!\s+(?:returns?|returned|creates?|created|builds?|built|makes?|made)\b)",
+    r"`@(?:async)?contextmanager`\s+" + _GENERATOR,
+    # write a generator; writes the machine as one generator. "One" is an
+    # article here alone: "`ask()`, one generator below" counts generators
+    r"\bwrit(?:es?|ing|ten)\s+"
+    r"(?:(?:(?!\b(?:that|which|so|and|when|if|to)\b)[^.;:]){0,60}?\bas\s+)?"
+    r"(?:an?|one)\s+" + _GENERATOR,
+    r"\brecursive\s+" + _GENERATOR,
+    r"\bdecorat(?:es?|ing)\s+(?:an?|the|your)\s+" + _GENERATOR,
+))
+_GENERATOR_FN_MESSAGE = ('"generator" means the iterator in this book; the '
+                         'function that contains `yield` is a "generator '
+                         'function"')
 _WORD = re.compile(r"[A-Za-z][A-Za-z'’-]*")
 _CLAUSE_START = re.compile(r"[.,;:?!]")
 _SPAN_FILL = "\x00"
@@ -230,6 +273,19 @@ def raise_the(body: str, spans: list[tuple[int, int]]) -> Iterator[int]:
                 if _CLASS_NAME.fullmatch(body[start + 1:end - 1]):
                     yield m.start()
                 break
+
+
+def generator_functions(
+    body: str, spans: list[tuple[int, int]]
+) -> Iterator[int]:
+    """Column offsets of each "generator" that names the function.
+
+    Two patterns can match one word ("write a recursive generator"), so
+    the offsets are collected before they are reported.
+    """
+    found = {m.start("word")
+             for pattern in _GENERATOR_FN for m in pattern.finditer(body)}
+    yield from sorted(pos for pos in found if not _in_span(pos, spans))
 
 
 Issue = tuple[int, int, str, str]  # line, column, code, message
@@ -402,6 +458,10 @@ def lint_text(text: str) -> list[Issue]:
         for col in raise_the(body, spans):
             findings.append((lineno, offset + col + 1, "RAISE-THE",
                              _RAISE_THE_MESSAGE))
+
+        for col in generator_functions(body, spans):
+            findings.append((lineno, offset + col + 1, "GENERATOR-FN",
+                             _GENERATOR_FN_MESSAGE))
 
     findings.sort()
     return findings

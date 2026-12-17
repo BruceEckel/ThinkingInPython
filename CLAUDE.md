@@ -305,6 +305,9 @@ block, for ruff's `I001`).
 (`BARE-RAISE`, since 2026-10-21): the verb takes an object, "raises a
 `TypeError`", never "raises instead" or "raises in `__post_init__()`".
 A fronted object ("the exception it raises") passes.
+It also fails "generator" for the function (`GENERATOR-FN`, since
+2026-12-16): in this book a generator is the iterator, and the function
+that contains `yield` is a "generator function".
 Prose-only edits still need `heading_links.py` (cross-references),
 `banned_phrases.py`, and `check_self_reference.py` (claims the book makes
 about its own chapters); all three are in `tip verify`.

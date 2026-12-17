@@ -1315,7 +1315,9 @@ alongside codespell and catches small mechanical slips a spell checker ignores:
 more than one space between words, a space before `.`/`,`/`;`/`!`/`?`, more than
 one blank line in a row, a period or comma left outside a closing quote,
 trailing whitespace (a two-space hard break is allowed), "fix" meaning "set"
-(`SET-FIX`), and a "raises" with no object (`BARE-RAISE`). It shares the
+(`SET-FIX`), a "raises" with no object (`BARE-RAISE`), "raises the" before an
+exception class (`RAISE-THE`), and "generator" for the function that contains
+`yield` (`GENERATOR-FN`, since 2026-12-16). It shares the
 `tools/prose.py` classifier with `reflow_prose.py`, so fenced and indented code,
 tables, blockquotes, and HTML are skipped, and inline code spans and footnotes
 are ignored inside a prose line; headings and list-item text are checked but
