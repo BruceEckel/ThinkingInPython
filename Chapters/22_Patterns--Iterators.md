@@ -81,7 +81,8 @@ Write `__iter__()` in new code.
 ## Generators {#generators}
 
 You rarely write an iterator's `__iter__()` and `__next__()` yourself.
-Instead, you write a *generator function*, a function that contains `yield`.
+Instead, you write a function containing `yield`.
+This is a *generator function*.
 Calling it returns a *generator*.
 A generator is an iterator, and Python supplies both methods.
 Its `__next__()` returns each yielded value in turn,

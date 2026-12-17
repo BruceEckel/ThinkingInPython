@@ -339,7 +339,15 @@ each pass hands the next one less to do.
    defines"): the term the sentence before left in the reader's hands
    comes first. A chapter link takes a verb there too, since a noun
    joined by "of" to a title that holds the same word reads as
-   another phrase, the effects of managing effects. The two sides of
+   another phrase, the effects of managing effects. A sentence that
+   tells the reader to do something in a term the book has not
+   defined, with the definition trailing it, turns around too
+   ("Instead, you write a *generator function*, a function that
+   contains `yield`" -> "Instead, you write a function containing
+   `yield`. This is a *generator function*", C120): describe the
+   thing in words the reader has, then name it in a short sentence.
+   Grep the scope for an italic term followed by ", a", ", an",
+   ", the", or ", one". The two sides of
    a contrast are joined with "whereas"
    or "while" and get subjects of one kind ("a suspended generator
    keeps its execution frame alive, whereas an ordinary function

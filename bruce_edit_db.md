@@ -9224,6 +9224,34 @@ follows it:
 **Home.** super-prose (the reader's read, its last part, and pass 6) |
 ambiguity (Accrued shapes) | this file.
 
+### C120. Describe the thing in known words, then name it
+
+**Test.** A sentence tells the reader to do something, its object is
+an italic term the book has not defined, and the definition trails the
+term as an appositive ("you write a *generator function*, a function
+that contains `yield`"). Put the definition in the term's place, and
+name the thing in a short sentence after it.
+
+**Keep when.** The sentence's subject is something the reader can see
+in a listing, and the term classifies it ("`amaze.txt` is a *perfect
+maze*, one with no loop").
+
+**Sightings.** 1, `22_Patterns--Iterators` 2026-12-17, Bruce's
+wording, on a sentence Claude wrote the day before (`40a61a5b`):
+- "Instead, you write a *generator function*, a function that contains
+  `yield`." -> "Instead, you write a function containing `yield`. This
+  is a *generator function*."
+- Why the passes missed it: the appositive is short and correct, and
+  `straighten` keeps a short appositive. The fault is the order.
+- C107 also puts a term last, for the frame "X is the name for".
+- Scale: a grep of both trees for an italic term followed by ", a",
+  ", an", ", the", or ", one" finds six other sites, in chapters 05,
+  09, 19 (two), 38, and 44. None tells the reader to do something.
+  They are left as written.
+
+**Home.** cohesion (old before new; Accrued patterns) | super-prose
+(pass 4) | this file.
+
 ## Retired
 
 Rejected by Bruce, or promoted and later withdrawn. Never propose these

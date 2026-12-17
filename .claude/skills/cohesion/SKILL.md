@@ -646,3 +646,15 @@ and it becomes part of every future pass.
   No sentence in either chapter calls anything a thesis, and the
   Part's term was one sentence away ("untracked Effects").
   R76 in `bruce_edit_db.md` for the listing, and R77 for the label.
+- **A new term ahead of the words that define it.**
+  "Instead, you write a *generator function*, a function that contains
+  `yield`" (chapter 22, 2026-12-17) became "Instead, you write a
+  function containing `yield`. This is a *generator function*."
+  The reader met the term while being told what to write, and had to
+  hold it until the appositive said what it was.
+  The repair states the thing in words the reader already has, then
+  gives the name a sentence of its own, at the end, where the next
+  sentence ("Calling it returns a *generator*") picks it up.
+  The term stays in italics: it is a term and not code, and
+  `index_terms.toml` finds the definition by the italics.
+  C120 in `bruce_edit_db.md`.
