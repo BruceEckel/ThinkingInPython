@@ -32,7 +32,7 @@ This gives a generator three *channels*:
 This chapter covers:
 
 - The full three-channel annotation
-- The *driver* (the loop that runs such a conversation)
+- The *driver* (the code that runs such a conversation)
 - `yield from`, which composes generators that run under any driver
 - `throw()` and `close()`,
   which raise an exception at a suspended generator's `yield`
@@ -381,11 +381,39 @@ shows, a function looks up a module-level name when its body runs.
 The annotation is `Generator[str]` rather than `Iterator[str]`,
 because `inspect.getgeneratorstate()` takes a `Generator` and the type checker rejects an `Iterator` argument.
 
-### Why a Generator and Not a Coroutine
+### A Test Is a Driver
 
 Every answer `interview()` receives comes from its driver.
 Swapping `drive()`'s dictionary for a database, or for `input()`,
-changes `drive()` and leaves `interview()` as it is.
+changes `drive()` and leaves `interview()` as it is (see exercise 2).
+A test can also be the driver:
+
+```python
+# test_interview.py
+import pytest
+from interview_generator import Answer, interview
+
+def test_interview() -> None:
+    conversation = interview()
+    assert next(conversation) == "name"
+    assert conversation.send(Answer("Ann")) == "town"
+    assert conversation.send(Answer("Oz")) == "friend"
+    with pytest.raises(StopIteration) as caught:
+        conversation.send(Answer("Bob"))
+    assert caught.value.value == "Ann of Oz, friend Bob"
+```
+
+The test calls `next()` and `send()` itself, as `drive()` does.
+Every answer is in the test,
+so `interview()` runs without a database or a keyboard.
+If `interview()` asks its questions in a different order,
+the test fails at the first question that moved.
+
+The generator returns after the third answer,
+so `send(Answer("Bob"))` raises a `StopIteration`.
+`caught.value` is that exception, whose own `value` is the `Result`.
+
+### Why a Generator and Not a Coroutine
 
 For managing Effects,
 a generator is more useful than a coroutine because you write the driver.
@@ -2491,6 +2519,8 @@ Try each exercise before opening its [solution](../Solutions/45_Effects--Generat
     Give your driver fewer answers than questions and say what it returns.
     `StopIteration` now means two different things in the same loop.
     Keep them apart.
+    Then write a third driver that gets each answer from `input()`,
+    and say why that driver can hold its whole loop in one `try`.
 3.  Predict the output of `yield_from_send.py` after adding a third `yield from collect("gamma")` to `both()`,
     adding its sum to the total, and extending the loop to `[1, 2, 3, 4, 5, 6]`.
     Write down the sequence of printed lines before running it.

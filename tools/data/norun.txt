@@ -27,6 +27,10 @@
 # the keyboard with input(). The chapter shows the run as a text block.
 44_Effects--Effect_Management/greet_console.py
 
+# The third driver in chapter 45's exercise 2: it reads each reply from
+# the keyboard with input(). The solution shows the run as a text block.
+45_Effects--Generators/exercise_2_input.py
+
 # Everything under the next header is started by `tip by-hand`
 # (tools/by_hand.py), all at once, for a human to try and close. The
 # header is a comment, so `tip run` still skips these like any other

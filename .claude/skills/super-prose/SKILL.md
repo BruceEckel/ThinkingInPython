@@ -404,7 +404,13 @@ each pass hands the next one less to do.
    of describing it" -> `greet_console.py`). First grep the
    chapter's Exercises and its Solutions file for that code: a
    listing that answers an exercise takes the exercise's place, and
-   which exercise replaces it is Bruce's call. A claim about an
+   which exercise replaces it is Bruce's call. When the described
+   version repeats a listing on the page with one line changed, it
+   goes to the exercise where that line is the lesson, and the page
+   gets a version that adds a fact (chapter 45's `test_interview.py`
+   on the page, its `input()` driver in exercise 2, C31 sighting 7).
+   An exercise that gains a part gains it in its hint and its "Done
+   when" too. A claim about an
    input the listing never passes is the same fault at exercise size
    ("`retry()` tries again after an `Unavailable`, until the schedule
    runs out" under chapter 47's `retry_screened.py`, which runs the
@@ -1130,6 +1136,9 @@ test each item against the whole chapter, later listings included:
 - Every sentence that uses a term the chapter defines, read with the
   definition in the term's place. ("every value the source can yield",
   of a source that is any iterator, when only a generator yields.)
+  A listing added to the chapter goes through this list too. Chapter
+  45 defined a driver as "the loop that runs such a conversation"
+  until a test with no loop became one (C119 sighting 2).
 - Every claim with "every", "no", "nothing", or "any", and every
   reason after "because". Which listing breaks it? ("Nothing in this
   chapter looks like that", above the listing that defines the four
@@ -1138,9 +1147,12 @@ test each item against the whole chapter, later listings included:
   separate them? ("Laziness has two surprising consequences", in a
   section that says "Laziness and single use are separate
   properties".)
-- Every heading, read as a sentence, against the section under it.
+- Every heading, read as a sentence, against the section under it, and
+  then against the first paragraph alone.
   ("The Protocol Answers Nothing", over "The protocol answers only
-  after a pull", now "... Nothing in Advance".)
+  after a pull", now "... Nothing in Advance". Chapter 45's "Why a
+  Generator and Not a Coroutine" opened on a paragraph with no
+  coroutine in it, now in the new section before it.)
 
 A repair goes back through the lists before the commit. Two of that
 day's repairs had failed one: pass 6's "generator function that ...

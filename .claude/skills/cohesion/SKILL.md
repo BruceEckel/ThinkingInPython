@@ -591,6 +591,20 @@ and it becomes part of every future pass.
   import, so it copies the function, and its hint tells the reader to
   copy it too.
   C31 in `bruce_edit_db.md`, sighting 6.
+- **Of two described versions, the page gets the one that adds a fact.**
+  "Swapping `drive()`'s dictionary for a database, or for `input()`,
+  changes `drive()` and leaves `interview()` as it is" stood in chapter
+  45 with neither driver in a listing (2026-12-17, found while making
+  listings for Bruce's talk on generators; he approved both places).
+  The page got a test that calls `next()` and `send()` itself, because
+  the chapter had no test and no sentence said a test can be the
+  driver.
+  The `input()` driver repeats `drive()` with one line changed, so it
+  became the third part of exercise 2, where that line is the lesson,
+  with "(see exercise 2)" on the sentence.
+  When an exercise gains a part, its hint and its "Done when" gain it
+  too. No gate compares them with the statement.
+  C31 in `bruce_edit_db.md`, sighting 7.
 - **A list whose order matters says "in order".**
   "A Koka function type has three parts: the parameter types, the
   Effect row, and the result type. The row sits between the other

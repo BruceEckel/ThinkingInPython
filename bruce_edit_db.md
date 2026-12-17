@@ -5633,6 +5633,36 @@ suggestions", and not counted toward promotion:
   import, so `exercise_15.py` copies `screened()`, and its hint tells
   the reader to copy the function and why.
 
+7, `45_Effects--Generators` 2026-12-17, both forms at once. Bruce's
+outline for a talk on generators listed "examples using the same
+generator and different drivers: a dictionary, input(), a test", and
+the book had the first. He asked for listings of the other two, "and
+consider where they might fit in the book", and approved both places.
+Claude chose the places, so it is not counted toward promotion:
+- "Swapping `drive()`'s dictionary for a database, or for `input()`,
+  changes `drive()` and leaves `interview()` as it is." was
+  Claude-written. The chapter had a listing of neither driver, and it
+  had no test. -> a new section, "A Test Is a Driver", whose
+  `test_interview.py` calls `next()` and `send()` itself, and an
+  `input()` driver as the third part of exercise 2, with "(see
+  exercise 2)" on the sentence.
+- Which version goes on the page: the one that adds a fact. The test
+  does, since it takes `drive()`'s place. The `input()` driver repeats
+  `drive()` with one line changed, so it went to the exercise where
+  that line is the lesson. Exercise 2 is about a `StopIteration` that
+  can come from the answers or from the conversation, and `input()`
+  raises an `EOFError`.
+- An exercise that gains a part gains it in its hint and its "Done
+  when" too. The trial run had changed the statement and the solution
+  alone, and every gate passed.
+- Scale: a grep of both trees for "swap", and of the chapters for
+  "production version", read as a list with eight read in context,
+  finds one sibling, in `42_Functional--Error_Handling`: "A production
+  version takes the exception types to catch as an argument and lets
+  the rest propagate." Exercise 4 there builds that version, and the
+  sentence carries no pointer to it. Reported to Bruce and left as
+  written.
+
 **Promotion.** Proposed: three chapters.
 
 **Home.** this file; the deep-review skill (teaching) if promoted;
@@ -9283,6 +9313,23 @@ follows it:
 - Scale: a grep for "every", "no", "nothing", or "each" with "in this
   chapter" or "in the chapter" finds nine lines outside chapter 22.
   None was tested.
+
+2, `45_Effects--Generators` 2026-12-17, two finds of Claude's while it
+added "A Test Is a Driver" (C31 sighting 7), not counted toward
+promotion:
+- The heading list. "### Why a Generator and Not a Coroutine" opened on
+  "Every answer `interview()` receives comes from its driver", a
+  paragraph with no coroutine in it. The paragraph moved up into the
+  new section, and the old one opens on its claim ("For managing
+  Effects, a generator is more useful than a coroutine because you
+  write the driver"). Read a heading against the first paragraph under
+  it, and not only against the section as a whole.
+- The term list. The chapter's opening defined the *driver* as "the
+  loop that runs such a conversation", and The Restriction Behind the
+  Driver defines it as "the code that calls `next()` and `send()`". The
+  new test has no loop. -> "the code that runs such a conversation". A
+  listing added to a chapter goes through the term list, as a repair
+  does.
 
 **Home.** super-prose (the reader's read, its last part, and pass 6) |
 ambiguity (Accrued shapes) | this file.

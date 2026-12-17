@@ -672,4 +672,7 @@ Shapes Bruce flags that the catalog above did not name, dated, with the sentence
   type checker makes on the declared `Iterator[T]`.
   After a term gets its definition, put the definition in the term's
   place at each use and test the verb.
+  Test a new listing against the definition too (chapter 45,
+  2026-12-17: "the *driver* (the loop that runs such a conversation)"
+  -> "the code", when a test with no loop became a driver).
   C119 in `bruce_edit_db.md`.

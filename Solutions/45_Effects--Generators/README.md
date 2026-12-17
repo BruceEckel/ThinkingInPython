@@ -116,6 +116,8 @@ a different design, a detail, or an equivalent alternative.
 > Give your driver fewer answers than questions and say what it returns.
 > `StopIteration` now means two different things in the same loop.
 > Keep them apart.
+> Then write a third driver that gets each answer from `input()`,
+> and say why that driver can hold its whole loop in one `try`.
 
 <details>
 <summary>Where to look</summary>
@@ -126,6 +128,9 @@ Write the new driver as a loop that fetches the next answer,
 then calls `send()`.
 Both the answer iterator and the generator signal the end with `StopIteration`,
 so choose carefully which call sits inside the `try`.
+To see how `input()` signals the end,
+run the third driver and press Ctrl-D at a question
+(Ctrl-Z, then Enter, on Windows).
 
 <details>
 <summary>The shape</summary>
@@ -158,6 +163,24 @@ def drive_in_order(
     ...
 ```
 
+```python
+# The shape of exercise_2_input.py
+from collections.abc import Generator
+from typing import NewType
+
+Question = NewType("Question", str)
+Answer = NewType("Answer", str)
+Result = NewType("Result", str)
+
+def interview() -> Generator[Question, Answer, Result]:
+    ...
+
+def drive_input(
+    conversation: Generator[Question, Answer, Result]
+) -> Result:
+    ...
+```
+
 <details>
 <summary>Done when</summary>
 
@@ -165,6 +188,8 @@ def drive_in_order(
 and each driver returns `Alice of Wonderland, friend Rabbit` from the chapter's three answers.
 Given one answer for three questions,
 your iterator driver passes the answers' `StopIteration` on to the caller instead of returning `None`.
+Your third driver returns the same `Result` when you type the three answers.
+You can say which exception ends that driver when the replies run out.
 
 <details>
 <summary>Solution</summary>
@@ -307,6 +332,55 @@ far from the driver that returned it.
 
 Keeping the two meanings apart is a one-line discipline:
 put inside the `try` only the call whose `StopIteration` you mean to interpret.
+
+**Answer from the keyboard.**
+`drive_input()` fetches each reply inside the `try`, as `drive_naive()` does:
+
+```python
+# exercise_2_input.py
+from collections.abc import Generator
+from typing import NewType
+
+Question = NewType("Question", str)
+Answer = NewType("Answer", str)
+Result = NewType("Result", str)
+
+def interview() -> Generator[Question, Answer, Result]:
+    name: Answer = yield Question("name")
+    town: Answer = yield Question("town")
+    friend: Answer = yield Question("friend")
+    return Result(f"{name} of {town}, friend {friend}")
+
+def drive_input(
+    conversation: Generator[Question, Answer, Result]
+) -> Result:
+    try:
+        request = next(conversation)
+        while True:
+            reply = Answer(input(f"{request}? "))
+            request = conversation.send(reply)
+    except StopIteration as stop:
+        return stop.value
+
+print(drive_input(interview()))
+```
+
+The program waits for you to type each reply:
+
+```text
+name? Alice
+town? Wonderland
+friend? Rabbit
+Alice of Wonderland, friend Rabbit
+```
+
+`next(answers)` raises a `StopIteration` when the answers run out,
+as `send()` does when the conversation finishes.
+When the typed replies run out, `input()` raises an `EOFError`.
+A `StopIteration` in `drive_input()` therefore always means that the conversation finished,
+and one `try` can hold the whole loop.
+The `EOFError` leaves `drive_input()` and reaches the caller,
+as the answers' `StopIteration` does in `drive_in_order()`.
 
 Before you move on, name what separates your attempt from this one:
 a different design, a detail, or an equivalent alternative.
