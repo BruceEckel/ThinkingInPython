@@ -33,7 +33,7 @@ Chapters/20_Patterns--Rethinking_Objects.md	[prep] Many .. arose: Many of the de
 Chapters/21_Patterns--Design_Patterns.md	[appos] Kay .. was: "^[Alan Kay, squeak-dev mailing list, 10 October 1998, "prototypes vs classes was: Re: Sun's HotSpot".
 Chapters/21_Patterns--Design_Patterns.md	[dobj,prep] mapping .. is: A dictionary mapping one program's shape names to its shape classes is a specific design, stage two.
 Chapters/21_Patterns--Design_Patterns.md	[prep] change .. force: Read the heavy edges first, because a change to the class at the head of a heavy edge can force an edit in the part at its tail.
-Chapters/22_Patterns--Iterators.md	[relcl] way .. is: The only way to find out whether the body accepts its arguments is to pull a value and let the body run.
+Chapters/22_Patterns--Iterators.md	[relcl] way .. is: The only way to find out whether a generator's body accepts its arguments is to pull a value and let the body run.
 Chapters/22_Patterns--Iterators.md	[relcl] way .. is: The only way to find out whether the source has run out is to pull and receive CODE.
 Chapters/24_Patterns--Template_Method.md	[appos,npadvmod] CODE .. redesign: Repair CODE both ways: first reorder the two lines in CODE, then redesign CODE instead, so clients construct the object and then call CODE.
 Chapters/25_Patterns--Surrogate.md	[advcl,appos,prep] calls .. stay: The two calls to CODE print different verses, though CODE and CODE stay the same between them.

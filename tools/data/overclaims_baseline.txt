@@ -343,12 +343,12 @@ Chapters/22_Patterns--Iterators.md	[BOUND] Generators uses all three channels
 Chapters/22_Patterns--Iterators.md	[BOUND] It drives any type with those four methods, because CODE is a protocol rather than a base class
 Chapters/22_Patterns--Iterators.md	[BOUND] Supporting the four methods takes more than a small lookahead buffer
 Chapters/22_Patterns--Iterators.md	[BOUND] The one rule that applies here is CODE, a comprehension check
-Chapters/22_Patterns--Iterators.md	[BOUND] The only way to find out whether the body accepts its arguments is to pull a value and let the body run
+Chapters/22_Patterns--Iterators.md	[BOUND] The only way to find out whether a generator's body accepts its arguments is to pull a value and let the body run
 Chapters/22_Patterns--Iterators.md	[BOUND] The only way to find out whether the source has run out is to pull and receive CODE
-Chapters/22_Patterns--Iterators.md	[BOUND] The two calls differ in the argument alone, so the CODE comes from the spent generator
+Chapters/22_Patterns--Iterators.md	[BOUND] The two calls differ in the argument alone, so the CODE comes from the exhausted generator
 Chapters/22_Patterns--Iterators.md	[BOUND] This legacy path is the one case where a CODE loop accepts an object that fails an CODE annotation
 Chapters/22_Patterns--Iterators.md	[BOUND] Those four methods dissolved into two
-Chapters/22_Patterns--Iterators.md	[BOUND] To pass CODE, a reiterable class adds those two methods
+Chapters/22_Patterns--Iterators.md	[BOUND] To satisfy CODE, a reiterable class adds those two methods
 Chapters/22_Patterns--Iterators.md	[BOUND] Two methods make up the protocol
 Chapters/22_Patterns--Iterators.md	[BOUND] Two wrappers over one source would compare equal as soon as their counts agree, though each has delivered different items
 Chapters/22_Patterns--Iterators.md	[BOUND] Use CODE when two branches advance together, not when one finishes before the other starts

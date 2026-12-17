@@ -247,11 +247,11 @@ a different design, a detail, or an equivalent alternative.
 </details>
 </details>
 
-## 4. Two fixes for a spent generator
+## 4. Two fixes for an exhausted generator
 
-> `generator_lifecycle.py` returns an empty list on its second pass.
+> `generator_lifecycle.py` prints an empty list on its second pass.
 > Fix the caller two ways: collect into a list once and reuse it,
-> then instead convert `squares()` into a `Countdown`-style iterable class whose `__iter__()` builds a fresh generator.
+> then instead convert `squares()` into a `Countdown`-style iterable class whose `__iter__()` returns a new iterator for every pass.
 > Which fix would you choose for a stream of a million items, and why?
 
 <details>
@@ -863,7 +863,7 @@ a different design, a detail, or an equivalent alternative.
 > `flatten()` recurses on anything that is not an `int`.
 > Call it on `[1, "ab", 2]` and explain the `RecursionError` you get,
 > given that a one-character string is still a `Sequence`.
-> Then fix `flatten()` so a `str` yields as one item,
+> Then fix `flatten()` so it yields a `str` as one item,
 > and say what the same fix looks like in `flatten_loop()`.
 
 <details>
@@ -1002,7 +1002,8 @@ a different design, a detail, or an equivalent alternative.
 
 [A Type-Checking Iterator](../../Chapters/22_Patterns--Iterators.md#a-type-checking-iterator)
 shows `typed()` and `TypedIterator`.
-In a generator, `typed_skipping()` yields each item that matches and moves past the others.
+As a generator function,
+`typed_skipping()` yields each item that matches and moves past the others.
 In a class, `__next__()` must return a value or raise `StopIteration`,
 so it needs a loop that keeps pulling until an item matches.
 

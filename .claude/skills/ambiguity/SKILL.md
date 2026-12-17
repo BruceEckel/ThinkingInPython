@@ -653,3 +653,18 @@ Shapes Bruce flags that the catalog above did not name, dated, with the sentence
   For each italic term in the scope, grep the chapter for the word and
   write beside each use the thing it stands for.
   C67 (sighting 8), C70 (sighting 7), and C118 in `bruce_edit_db.md`.
+- 2026-12-16, chapter 22, later that day: a defined term in a sentence
+  its definition does not fit.
+  "The two forms agree for a generator function that yields values and
+  returns `None`" (Claude's, from the edit that defined the term).
+  Calling a generator function returns a generator, and it is the
+  generator that returns `None` when it finishes.
+  "The two forms agree when the inner generator yields values and
+  returns `None`, as it does in `flatten()`."
+  The same read (Bruce: "check the rest of the chapter for
+  consistency") found "every value the source can yield", of a source
+  that is any iterator, and "which no generator has", of a check the
+  type checker makes on the declared `Iterator[T]`.
+  After a term gets its definition, put the definition in the term's
+  place at each use and test the verb.
+  C119 in `bruce_edit_db.md`.

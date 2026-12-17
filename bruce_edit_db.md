@@ -5101,7 +5101,7 @@ and it evaluates to the coroutine's return value."
 **Keep when.** The likeness is partial and the difference would need
 a paragraph, or the taught section is in a later chapter.
 
-**Sightings.** 3, two chapters. Promoted by Bruce 2026-12-12 (his
+**Sightings.** 4, three chapters. Promoted by Bruce 2026-12-12 (his
 "do the suggestions"); was C79, whose other four sightings are R76.
 The second sighting is Claude's reading, reported to Bruce the same
 day.
@@ -5158,6 +5158,15 @@ day.
     "Two fixes for a spent generator". Solutions 46 says "a spent
     Effect" twice, and chapter 46 has an editing pass open. Chapter
     15's "a spent manager" is a context manager.
+- `22_Patterns--Iterators` 2026-12-16, in the consistency check Bruce
+  asked for (the reading is Claude's), the sites the last sighting
+  left in that chapter:
+  - "so the `(3, 0)` comes from the spent generator" -> "the exhausted
+    generator", the Solutions title -> "Two fixes for an exhausted
+    generator", and the listing comment, reworded (C119).
+  - "A half-spent generator" became "a half-spent iterator" and keeps
+    its word, for a state between new and exhausted.
+  - Left: "a spent Effect", twice in Solutions 46.
 
 **Home.** `cohesion` (Accrued patterns) | `super-prose` pass 4 | this
 file. No tool lists the shape: for each sentence that describes a
@@ -6822,6 +6831,8 @@ because it is talking about iterators but calling them generators":
   context". The section now says so, links the glossary, and keeps the
   word for the iterator to the end of the chapter: five sentences,
   exercise 1, and one Solutions sentence took "generator function".
+  The definition did not fit one of the five, and the next commit
+  rewrote it (C119).
 - Why the passes missed it: each sentence is true in one sense of the
   word, and a reader who knows Python picks the sense without
   noticing. No pass asks what a repeated noun stands for at each use.
@@ -8245,6 +8256,22 @@ different name so it isn't confused with the previous one":
   name ("`greet()`'s body matches `greeter.py`'s `greet()` line for
   line"). Left as it is, for Bruce's call.
 
+2, `22_Patterns--Iterators` 2026-12-16, in the consistency check Bruce
+asked for (the reading is Claude's), where an exercise names the
+function and no file:
+- `squares()` -> `checked_squares()` in `eager_validation.py` and the
+  two sentences about it. `generator_lifecycle.py`, the section's
+  running example, defines a generator function `squares()`, and this
+  one is the plain function set against `lazy_squares()`. Exercise 4
+  says "convert `squares()` into a `Countdown`-style iterable class",
+  so the name had two candidates.
+- Scale: a scan of `Examples/` finds 43 function names that two listings of one
+  chapter define with different bodies, in 21 chapters, with test
+  files and `main()` left out. None was read for this entry, and the
+  Keep covers the next step of a running example.
+
+**Promotion.** Proposed: two chapters.
+
 **Home.** this file; the listing-design skill if promoted; the
 reader's read in super-prose lists the question.
 
@@ -9082,6 +9109,75 @@ has the before and after.
 
 **Home.** ambiguity (Accrued shapes) | super-prose (pass 6) | this
 file.
+
+### C119. A chapter's claims are read against its own definitions, listings, and later sentences
+
+**Test.** A sentence is true as it reads alone, and another place in
+the same chapter disproves it. Three lists find the pairs:
+- Each term the chapter defines, with every sentence that uses it. Put
+  the definition in the term's place and test the verb.
+- Each claim with "every", "no", "nothing", or "any", and each reason
+  after "because". Look through the chapter's listings, the later ones
+  included, for the one that breaks it.
+- Each lead-in that gives two behaviors one cause. Look for the
+  sentence that separates the causes.
+
+A repair goes through the same lists before the commit.
+
+**Keep when.** The second place limits the first on purpose and says
+so: the opening's "an iterator works anywhere code expects an
+iterable", which the section on a second pass then limits.
+
+**Sightings.** 1, `22_Patterns--Iterators` 2026-12-16, Bruce, after the
+repair to its definitions (C67 sighting 8): "check the rest of the
+chapter for consistency". The place that disproved each sentence
+follows it:
+- "Laziness has two surprising consequences, and both are silent:" ->
+  "A generator has two surprising behaviors, and both are silent:".
+  The same section says "Laziness and single use are separate
+  properties", and the second surprise comes from single use.
+- "Nothing in this chapter looks like that." -> "Nothing in the
+  chapter so far looks like that." The next listing,
+  `gof_iterator.py`, defines the four methods.
+- "Either wrapper works with every function that takes an iterator,
+  because every such function calls `iter()` and `next()`" -> "Either
+  wrapper works wherever an iterator does, because both have
+  `__iter__()` and `__next__()`." `doubled()` takes an iterator and
+  calls `next()` alone. The first repair, "every function that takes
+  an iterable", met `twice_iterable()`, which returns `(6, 0)` for
+  either wrapper.
+- "The two forms agree for a generator function that yields values and
+  returns `None`, as `flatten()` does." -> "The two forms agree when
+  the inner generator yields values and returns `None`, as it does in
+  `flatten()`." Calling a generator function returns a generator.
+  Claude wrote the before in the commit that defined the term
+  (`40a61a5b`), by setting "generator function" where "generator" had
+  stood.
+- "both types require `__len__()` and `__contains__()`, which no
+  generator has. The type checker therefore flags the generator" ->
+  "which `Iterator[T]` lacks. The type checker therefore flags an
+  iterator". The checker reads the declared type, and the diagnostic
+  quoted in the same paragraph says "found `Iterator[int]`".
+- "every value the source can yield" -> "can produce", of
+  `next(source, DONE)`, whose source is any iterator. Exercise 9's "so
+  a `str` yields as one item" -> "so it yields a `str` as one item".
+- "Handed a `str`, `typed()` raises a `TypeError`:" -> "When `typed()`
+  reaches a `str`, it raises a `TypeError`:". The section The Body
+  Waits for the First `next()` says the call runs none of the body.
+- The comment "# A second pass, from a spent generator" -> "# A second
+  pass, though the generator is exhausted". An exhausted generator
+  answers every `next()` with `StopIteration`, and the values come
+  from `seen`.
+- Why the passes missed it: they read one `##` section at a time and
+  test a sentence against a rule, so nothing sets two sections side by
+  side. The reader's read knows what the book has said so far, and a
+  later place disproved four of the eight.
+- Scale: a grep for "every", "no", "nothing", or "each" with "in this
+  chapter" or "in the chapter" finds nine lines outside chapter 22.
+  None was tested.
+
+**Home.** super-prose (the reader's read, its last part, and pass 6) |
+ambiguity (Accrued shapes) | this file.
 
 ## Retired
 

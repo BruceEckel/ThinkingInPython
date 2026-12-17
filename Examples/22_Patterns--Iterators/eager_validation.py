@@ -14,7 +14,7 @@ print("no error yet")
 expect(ValueError, next, gen)
 #: [ValueError] n must not be negative: -1
 
-def squares(n: int) -> Iterator[int]:
+def checked_squares(n: int) -> Iterator[int]:
     if n < 0:
         raise ValueError(f"n must not be negative: {n}")
     def produce() -> Iterator[int]:
@@ -23,5 +23,5 @@ def squares(n: int) -> Iterator[int]:
     return produce()
 
 # The check runs now, not at first next():
-expect(ValueError, squares, -1)
+expect(ValueError, checked_squares, -1)
 #: [ValueError] n must not be negative: -1

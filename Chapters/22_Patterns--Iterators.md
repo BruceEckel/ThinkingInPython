@@ -207,8 +207,9 @@ def test_total_over_any_iterable() -> None:
 ```
 
 An iterator need not be a generator.
-`Fibonacci` produces the same sequence as `fibonacci()`,
-with a written-out `__next__()` in place of `yield`:
+`Fibonacci` defines `__next__()` in place of `yield`,
+and inherits `__iter__()` from `collections.abc.Iterator`.
+It produces the same sequence as `fibonacci()`:
 
 ```python
 # fibonacci_iterator.py
@@ -273,7 +274,7 @@ while a list must hold every value first.
 
 ## What Laziness Hides
 
-Laziness has two surprising consequences, and both are silent:
+A generator has two surprising behaviors, and both are silent:
 
 ```python
 # generator_lifecycle.py
@@ -307,7 +308,7 @@ A check meant to reject a bad argument raises its exception at the first `next()
 far from the call that passed the bad argument.
 
 `lazy_squares()` shows the delay.
-`squares()` removes the delay by being a plain function.
+`checked_squares()` removes the delay by being a plain function.
 
 ```python
 # eager_validation.py
@@ -326,7 +327,7 @@ print("no error yet")
 expect(ValueError, next, gen)
 #: [ValueError] n must not be negative: -1
 
-def squares(n: int) -> Iterator[int]:
+def checked_squares(n: int) -> Iterator[int]:
     if n < 0:
         raise ValueError(f"n must not be negative: {n}")
     def produce() -> Iterator[int]:
@@ -335,14 +336,14 @@ def squares(n: int) -> Iterator[int]:
     return produce()
 
 # The check runs now, not at first next():
-expect(ValueError, squares, -1)
+expect(ValueError, checked_squares, -1)
 #: [ValueError] n must not be negative: -1
 ```
 
 `lazy_squares()` contains a `yield`,
 so the call `lazy_squares(-1)` returns a generator.
 The check at the top of its body waits for the first `next()`.
-`squares()` has no `yield`, so calling it runs the check immediately.
+`checked_squares()` has no `yield`, so calling it runs the check immediately.
 Only `produce()` waits.
 
 ### An Exhausted Generator Is Silently Empty
@@ -354,17 +355,17 @@ No exception reports the bug.
 
 When you must walk data twice, collect it into a list once,
 or hand out an iterable like `Countdown` in `iterators.py`,
-whose `__iter__()` builds a fresh generator for every pass.
+whose `__iter__()` returns a new iterator for every pass.
 
 Laziness and single use are separate properties.
-`Countdown` is as lazy as the generator its `__iter__()` builds,
-yet it supports repeated passes, because each pass gets a fresh iterator.
+`Countdown` is as lazy as the generator its `__iter__()` returns,
+yet it supports repeated passes, because each pass gets a new generator.
 `range()` works the same way.
 One `range` object can drive loop after loop.
 The iterator runs out, not the iterable that made it.
 
-The type checker accepts any generator for an `Iterable[T]` parameter,
-because the annotation describes a list and a half-spent generator equally well.
+The type checker accepts any iterator for an `Iterable[T]` parameter,
+because the annotation describes a list and a half-spent iterator equally well.
 A function that walks its argument twice therefore type-checks and then returns a wrong answer on the second pass:
 
 ```python
@@ -391,13 +392,13 @@ print(twice_iterable([0, 1, 2]))
 ```
 
 The two calls differ in the argument alone,
-so the `(3, 0)` comes from the spent generator.
+so the `(3, 0)` comes from the exhausted generator.
 
 When a function iterates over its argument more than once,
 say so in the signature with `Collection[T]` or `Sequence[T]`.
 Beyond `__iter__()`, both types require `__len__()` and `__contains__()`,
-which no generator has.
-The type checker therefore flags the generator at the call,
+which `Iterator[T]` lacks.
+The type checker therefore flags an iterator at the call,
 before the function runs and returns a wrong answer.
 On `twice_collection(gen(3))` it reports an `invalid-argument-type`:
 expected `Collection[int]`, found `Iterator[int]`.
@@ -407,7 +408,7 @@ The listing leaves that call out, because every chapter listing must type-check.
 `Collection[T]` also rejects `Countdown`, which supports any number of passes.
 `Countdown` defines `__iter__()`,
 while a `Collection` also requires `__len__()` and `__contains__()`.
-To pass `Collection[T]`, a reiterable class adds those two methods.
+To satisfy `Collection[T]`, a reiterable class adds those two methods.
 `collections.abc` has no protocol for "iterable more than once,"
 so `Collection[T]` is the closest annotation.
 
@@ -526,10 +527,10 @@ print(list(flatten_loop(data)) == list(flatten(data)))
 That rule reports a `for` loop whose body is a lone `yield` of the loop variable,
 and tells you to write `yield from`.
 
-The two forms agree for a generator function that yields values and returns `None`,
-as `flatten()` does.
+The two forms agree when the inner generator yields values and returns `None`,
+as it does in `flatten()`.
 The `yield from` expression, however, has a value.
-`result = yield from inner()` binds the value `inner()` returned when it stopped.
+`result = yield from inner()` binds the inner generator's return value.
 The hand-written loop drops that value.
 `yield from` also forwards `send()` and `throw()` into the inner generator.
 The hand-written loop forwards neither.
@@ -589,7 +590,7 @@ print(list(takewhile(lambda s: s < 50,
 
 Each stage runs when `list()` pulls a value.
 `islice()` and `takewhile()` decide when to stop,
-so the infinite `count(1)` produces a value each time the stage above it asks for one.
+so the infinite `count(1)` produces a value each time the next stage asks for one.
 
 `islice()` is also how you slice an iterator.
 A generator defines no `__getitem__()`,
@@ -701,10 +702,9 @@ class TypedIterator[T](Iterator[T]):
         return item
 ```
 
-`collections.abc.Iterator` supplies `__iter__()` to its subclasses,
-so `TypedIterator` defines `__next__()` and inherits `__iter__()`.
+Like `Fibonacci`, `TypedIterator` defines `__next__()` and inherits `__iter__()` from `collections.abc.Iterator`.
 
-The `dataclass` decoration carries `eq=False`.
+The `@dataclass` decoration carries `eq=False`.
 A mutable data class that generates `__eq__()` sets `__hash__` to `None`.
 Such a wrapper, unlike a built-in iterator or a generator,
 cannot go in a set or serve as a dict key.
@@ -733,7 +733,7 @@ def typed[T](
 ```
 
 Both wrappers deliver `int` items unchanged.
-Handed a `str`, `typed()` raises a `TypeError`:
+When `typed()` reaches a `str`, it raises a `TypeError`:
 
 ```python
 # typed_demo.py
@@ -760,9 +760,8 @@ A generator keeps such a count in a local,
 which a caller reaches through `gi_frame.f_locals`,
 an introspection path rather than an interface.
 
-Either wrapper works with every function that takes an iterator,
-because every such function calls `iter()` and `next()`,
-and both wrappers support those calls.
+Either wrapper works wherever an iterator does,
+because both have `__iter__()` and `__next__()`.
 The two wrappers' inputs differ, though.
 `typed()` takes an `Iterable[object]`, so a list is fine.
 `TypedIterator` calls `next()` on what it stores,
@@ -806,7 +805,7 @@ def test_typed_iterator_passes_and_rejects() -> None:
 with separate methods to start a traversal, advance it,
 test whether it has finished, and read the current item.
 It names them `First()`, `Next()`, `IsDone()`, and `CurrentItem()`.
-Nothing in this chapter looks like that.
+Nothing in the chapter so far looks like that.
 Those four methods [dissolved](21_Patterns--Design_Patterns.md#when-a-pattern-dissolves)
 into two: `__iter__()` and `__next__()`.
 The language calls both on your behalf.
@@ -819,7 +818,7 @@ to keep the name distinct from Python's `next()`.
 Over a list the four are unremarkable: `first()` resets an index,
 `is_done()` compares it to `len()`,
 and `current_item()` reads at the index and leaves the index where it is.
-Over a generator, writing all four means keeping everything the traversal has seen:
+Over a stream, writing all four means keeping everything the traversal has seen:
 
 ```python
 # gof_iterator.py
@@ -869,7 +868,7 @@ stream = OverStream(x * 2 for x in [1, 2, 3])
 print(traverse(stream))
 #: [2, 4, 6]
 stream.first()
-# A second pass, from a spent generator
+# A second pass, though the generator is exhausted
 print(traverse(stream))
 #: [2, 4, 6]
 print(stream.seen)
@@ -911,7 +910,7 @@ which the `for` loop absorbs on your behalf.
 You can catch that exception yourself,
 or hand `next()` a default to return at the end.
 Either way, the call that tests for the end consumes an item,
-where the GoF *Iterator*'s `is_done()` leaves every item in place:
+where a GoF iterator's `is_done()` leaves every item in place:
 
 ```python
 # asking_consumes.py
@@ -934,10 +933,10 @@ Every protocol operation that looks ahead also advances the iterator.
 That is why a peekable iterator must buffer,
 and why `tee()` buffers the whole stream in `tee.py` when one branch drains first.
 
-`DONE` is a [sentinel](05_Foundations--Functions.md#sentinel-values),
-because the default must differ from every value the source can yield.
-With `None` as the default,
-an exhausted source and a source that yields `None` produce the same return value.
+A default that marks the end must differ from every value the source can produce,
+so use a [sentinel](05_Foundations--Functions.md#sentinel-values).
+With `None` in place of `DONE`,
+`next()` returns `None` for an exhausted source and for a source whose next value is `None`.
 The built-in `iter()` uses a sentinel the same way in its two-argument form.
 `iter(callable, DONE)` calls `callable` until `callable` returns `DONE`.
 
@@ -983,7 +982,7 @@ Let a `for` loop call `next()`.
 
 Both surprises in [What Laziness Hides](#what-laziness-hides)
 come from the same rule.
-The only way to find out whether the body accepts its arguments is to pull a value and let the body run.
+The only way to find out whether a generator's body accepts its arguments is to pull a value and let the body run.
 The only way to find out whether the source has run out is to pull and receive `StopIteration`.
 `for` and `list()` catch that second answer and stop,
 so an exhausted source and an empty one produce identical output.
@@ -1001,9 +1000,9 @@ Try each exercise before opening its [solution](../Solutions/22_Patterns--Iterat
 2.  Rewrite `Countdown` to also support `len()`,
     then explain why a generator cannot.
 3.  Use `itertools.islice()` to take the first 10 values of `fibonacci(1_000_000)` without computing the rest.
-4.  `generator_lifecycle.py` returns an empty list on its second pass.
+4.  `generator_lifecycle.py` prints an empty list on its second pass.
     Fix the caller two ways: collect into a list once and reuse it,
-    then instead convert `squares()` into a `Countdown`-style iterable class whose `__iter__()` builds a fresh generator.
+    then instead convert `squares()` into a `Countdown`-style iterable class whose `__iter__()` returns a new iterator for every pass.
     Which fix would you choose for a stream of a million items, and why?
 5.  `tee.py` measures two extremes: one branch drained before the other starts,
     and both branches in lockstep.
@@ -1031,7 +1030,7 @@ Try each exercise before opening its [solution](../Solutions/22_Patterns--Iterat
 9.  `flatten()` recurses on anything that is not an `int`.
     Call it on `[1, "ab", 2]` and explain the `RecursionError` you get,
     given that a one-character string is still a `Sequence`.
-    Then fix `flatten()` so a `str` yields as one item,
+    Then fix `flatten()` so it yields a `str` as one item,
     and say what the same fix looks like in `flatten_loop()`.
 10. `typed()` raises a `TypeError` on the first item of the wrong type,
     which ends the stream.

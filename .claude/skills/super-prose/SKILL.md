@@ -667,7 +667,12 @@ each pass hands the next one less to do.
    contains `yield`. Calling it returns a *generator*. A generator is
    an iterator" (C67 sighting 8, C118). For each italic term in the
    scope, list what the word stands for at each later use, and give a
-   second thing its own term to the end of the chapter. A claim true
+   second thing its own term to the end of the chapter. Then put the
+   definition in the term's place at each use and test the verb. "The
+   two forms agree for a generator function that yields values and
+   returns `None`" took the new term and became false, since calling a
+   generator function returns a generator -> "when the inner generator
+   yields values and returns `None`" (C119). A claim true
    of the whole kind takes the kind's noun, and each example is tested
    against the subject ("A generator can be infinite", of
    `itertools.count()`, which is not one -> "An iterator can be
@@ -1041,7 +1046,9 @@ check that the page answers it before the paragraph ends:
   ("dependency injection".)
 - Two listings that define one name: can the reader tell them apart?
   (`greet()` in `greeter.py` and in `untyped_greet.py`, now
-  `plain_greet()`.)
+  `plain_greet()`.) Does an exercise name one of them with no file?
+  (`squares()` in two listings of chapter 22, one of them now
+  `checked_squares()`, C96.)
 - The paragraphs under a listing: is each name's story in one place,
   in the listing's order? (The Simplest Effect.)
 - A section's first listing: does it show the concept at work, or the
@@ -1074,6 +1081,30 @@ Two limits on what a pass may take as settled:
   through the passes and then through this read, before the next one
   starts. The 2026-11-15 pass read 1,900 lines at once and changed 75
   sentences, most of them shapes a survey tool lists.
+
+After the last section, read the chapter once against itself. A pass
+that goes one section at a time never sets two sections side by side.
+Chapter 22 had eight sentences that another place in the chapter
+disproved, each true as it read alone (Bruce, 2026-12-16: "check the
+rest of the chapter for consistency", C119). Make three lists, and
+test each item against the whole chapter, later listings included:
+
+- Every sentence that uses a term the chapter defines, read with the
+  definition in the term's place. ("every value the source can yield",
+  of a source that is any iterator, when only a generator yields.)
+- Every claim with "every", "no", "nothing", or "any", and every
+  reason after "because". Which listing breaks it? ("Nothing in this
+  chapter looks like that", above the listing that defines the four
+  methods.)
+- Every cause given for two behaviors at once. Does another sentence
+  separate them? ("Laziness has two surprising consequences", in a
+  section that says "Laziness and single use are separate
+  properties".)
+
+A repair goes back through the lists before the commit. Two of that
+day's repairs had failed one: pass 6's "generator function that ...
+returns `None`", and "works with every function that takes an
+iterable", which `twice_iterable()` breaks.
 
 ## After the edits
 

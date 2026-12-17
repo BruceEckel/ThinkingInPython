@@ -45,7 +45,7 @@ stream = OverStream(x * 2 for x in [1, 2, 3])
 print(traverse(stream))
 #: [2, 4, 6]
 stream.first()
-# A second pass, from a spent generator
+# A second pass, though the generator is exhausted
 print(traverse(stream))
 #: [2, 4, 6]
 print(stream.seen)
