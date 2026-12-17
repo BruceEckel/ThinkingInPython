@@ -9113,7 +9113,7 @@ file.
 ### C119. A chapter's claims are read against its own definitions, listings, and later sentences
 
 **Test.** A sentence is true as it reads alone, and another place in
-the same chapter disproves it. Three lists find the pairs:
+the same chapter disproves it. Four lists find the pairs:
 - Each term the chapter defines, with every sentence that uses it. Put
   the definition in the term's place and test the verb.
 - Each claim with "every", "no", "nothing", or "any", and each reason
@@ -9121,6 +9121,7 @@ the same chapter disproves it. Three lists find the pairs:
   included, for the one that breaks it.
 - Each lead-in that gives two behaviors one cause. Look for the
   sentence that separates the causes.
+- Each heading, read as a sentence, against the section under it.
 
 A repair goes through the same lists before the commit.
 
@@ -9168,6 +9169,11 @@ follows it:
   pass, though the generator is exhausted". An exhausted generator
   answers every `next()` with `StopIteration`, and the values come
   from `seen`.
+- Two headings, which Claude reported and Bruce had renamed ("rename
+  both headings"): "What Laziness Hides" -> "What a Generator Hides",
+  over a section whose second surprise comes from single use, and "The
+  Protocol Answers Nothing" -> "The Protocol Answers Nothing in
+  Advance", over "The protocol answers only after a pull".
 - Why the passes missed it: they read one `##` section at a time and
   test a sentence against a rule, so nothing sets two sections side by
   side. The reader's read knows what the book has said so far, and a

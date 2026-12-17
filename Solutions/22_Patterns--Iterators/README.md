@@ -178,7 +178,7 @@ a different design, a detail, or an equivalent alternative.
 <details>
 <summary>Where to look</summary>
 
-[What Laziness Hides](../../Chapters/22_Patterns--Iterators.md#what-laziness-hides)
+[What a Generator Hides](../../Chapters/22_Patterns--Iterators.md#what-a-generator-hides)
 explains that a generator's body waits for the first `next()`.
 Wrap the generator in `itertools.islice()` with a stop of 10.
 `islice()` stops pulling once it has the number you request,

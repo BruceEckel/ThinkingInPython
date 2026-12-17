@@ -4960,7 +4960,7 @@ code = true
 [[entry]]
 term = "from an exhausted iterator"
 kind = "concept"
-match = ["re:(?m)^A\\s+Generator\\s+Expression\\s+Runs\\s+Once\\s*$", "re:(?m)^An\\s+Exhausted\\s+Generator\\s+Is\\s+Silently\\s+Empty\\s*$", "re:(?m)^The\\s+Protocol\\s+Answers\\s+Nothing\\s*$", "re:(?m)^An\\s+Effect\\s+Runs\\s+Once\\s*$"]
+match = ["re:(?m)^A\\s+Generator\\s+Expression\\s+Runs\\s+Once\\s*$", "re:(?m)^An\\s+Exhausted\\s+Generator\\s+Is\\s+Silently\\s+Empty\\s*$", "re:(?m)^The\\s+Protocol\\s+Answers\\s+Nothing\\s+in\\s+Advance\\s*$", "re:(?m)^An\\s+Effect\\s+Runs\\s+Once\\s*$"]
 under = "StopIteration"
 
 [[entry]]

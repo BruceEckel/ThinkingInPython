@@ -272,7 +272,7 @@ produces values on demand with no end.
 You take as many as you need with [`itertools.islice()`](#reusable-algorithms),
 while a list must hold every value first.
 
-## What Laziness Hides
+## What a Generator Hides
 
 A generator has two surprising behaviors, and both are silent:
 
@@ -978,9 +978,9 @@ That is why `doubled_ok()` uses `for`.
 The fix is rarely a `try`.
 Let a `for` loop call `next()`.
 
-## The Protocol Answers Nothing
+## The Protocol Answers Nothing in Advance
 
-Both surprises in [What Laziness Hides](#what-laziness-hides)
+Both surprises in [What a Generator Hides](#what-a-generator-hides)
 come from the same rule.
 The only way to find out whether a generator's body accepts its arguments is to pull a value and let the body run.
 The only way to find out whether the source has run out is to pull and receive `StopIteration`.

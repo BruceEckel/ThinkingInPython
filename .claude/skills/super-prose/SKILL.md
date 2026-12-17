@@ -978,7 +978,12 @@ heading of two clauses joined by ", and" is cut to its claim
 ("## Effects Propagate, and the Type Checker Verifies It", Bruce:
 'awkward and "it" unclear' -> "## Effects Propagate", R12). A
 renamed heading takes every link to its anchor with it: grep both
-trees for the old slug.
+trees for the old slug. It takes its index patterns too.
+`tools/data/index_terms.toml` can spell a heading out
+(`The\\s+Protocol\\s+Answers\\s+Nothing`), which a search for the
+heading's text misses, and `tip index-report` prints nothing when one
+pattern of an entry stops matching. Search that file for one word of
+the old heading (2026-12-16).
 Every claim a rewrite touches is checked against the listing it
 describes before the new sentence is written.
 A sentence a pass adds beside a listing is held to R47 like any
@@ -1086,7 +1091,7 @@ After the last section, read the chapter once against itself. A pass
 that goes one section at a time never sets two sections side by side.
 Chapter 22 had eight sentences that another place in the chapter
 disproved, each true as it read alone (Bruce, 2026-12-16: "check the
-rest of the chapter for consistency", C119). Make three lists, and
+rest of the chapter for consistency", C119). Make four lists, and
 test each item against the whole chapter, later listings included:
 
 - Every sentence that uses a term the chapter defines, read with the
@@ -1100,6 +1105,9 @@ test each item against the whole chapter, later listings included:
   separate them? ("Laziness has two surprising consequences", in a
   section that says "Laziness and single use are separate
   properties".)
+- Every heading, read as a sentence, against the section under it.
+  ("The Protocol Answers Nothing", over "The protocol answers only
+  after a pull", now "... Nothing in Advance".)
 
 A repair goes back through the lists before the commit. Two of that
 day's repairs had failed one: pass 6's "generator function that ...
