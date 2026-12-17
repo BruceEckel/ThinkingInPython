@@ -658,7 +658,20 @@ each pass hands the next one less to do.
    true of the names and may be false of the things ("`success()`
    and `Success` differ only in case", Bruce: "one is callable and
    the other is a type"): make "the names" the subject or cut the
-   sentence (C93). The other shapes: a count with two units, a
+   sentence (C93). A term set in italics names one thing and says
+   what kind of thing it is. Chapter 22's section on generators
+   opened "A *generator* writes them" and then used the word for the
+   function, for the iterator the function returns, and for any
+   iterator (Bruce: "it is talking about iterators but calling them
+   generators") -> "you write a *generator function*, a function that
+   contains `yield`. Calling it returns a *generator*. A generator is
+   an iterator" (C67 sighting 8, C118). For each italic term in the
+   scope, list what the word stands for at each later use, and give a
+   second thing its own term to the end of the chapter. A claim true
+   of the whole kind takes the kind's noun, and each example is tested
+   against the subject ("A generator can be infinite", of
+   `itertools.count()`, which is not one -> "An iterator can be
+   infinite", C70 sighting 7). The other shapes: a count with two units, a
    word with two senses, a modifier with two heads, an open scope, a
    definite noun the listing has several of, a missing comparand,
    and a verb that reads with or without an object set before "and"

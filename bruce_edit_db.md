@@ -6794,9 +6794,48 @@ over "What Retry Cannot Judge":
   function, and the error is what ends an attempt. The other half of
   the sentence had the chapter's term, "the result".
 
-**Home.** antecedents (Accrued patterns) | super-prose (pass 5) |
-`[HEAD]` in `tools/sentence_shapes.py` since 2026-11-15, for sighting
-4's shape where the file rarely uses the head noun alone | this file.
+8, `22_Patterns--Iterators` 2026-12-16, the reverse case, one noun for
+three things, Bruce: "the terminology in this section is confusing
+because it is talking about iterators but calling them generators":
+- "You rarely write `__iter__()` and `__next__()` yourself. A
+  *generator* writes them. A function with a `yield` statement returns
+  an iterator that produces each yielded value in turn." -> "You
+  rarely write an iterator's `__iter__()` and `__next__()` yourself.
+  Instead, you write a *generator function*, a function that contains
+  `yield`. Calling it returns a *generator*. A generator is an
+  iterator, and Python supplies both methods. Its `__next__()` returns
+  each yielded value in turn, then raises `StopIteration` when the
+  function's body ends."
+- "`Countdown` is a class that becomes iterable because its
+  `__iter__()` is a generator:" -> "`fibonacci()` is a generator
+  function, and so is the `__iter__()` that makes `Countdown`
+  iterable:"
+- "Generator" stood for the function (the `Countdown` sentence), for
+  the iterator the function returns ("The generator pauses after each
+  value"), and for iterators in general ("A generator can be
+  infinite", C70 sighting 7). No sentence said how a generator and an
+  iterator are related (C118).
+- The repair Claude made to the section earlier that day (C86 sighting
+  2) put "generator function" above any sentence that said what one
+  is.
+- Python's glossary gives the word the first two senses, "depending on
+  context". The section now says so, links the glossary, and keeps the
+  word for the iterator to the end of the chapter: five sentences,
+  exercise 1, and one Solutions sentence took "generator function".
+- Why the passes missed it: each sentence is true in one sense of the
+  word, and a reader who knows Python picks the sense without
+  noticing. No pass asks what a repeated noun stands for at each use.
+- Scale: at least 17 sentences elsewhere call the function a generator
+  (chapters 11, 15, 26, 31, 34, 45, and 46, and three Solutions
+  files). Each is about one function, in the glossary's sense, and
+  they stay.
+
+**Promotion.** Proposed: four chapters.
+
+**Home.** antecedents (Accrued patterns) | super-prose (passes 5 and
+6) | ambiguity (Accrued shapes) | `[HEAD]` in
+`tools/sentence_shapes.py` since 2026-11-15, for sighting 4's shape
+where the file rarely uses the head noun alone | this file.
 
 ### C68. A part the design lacks does not "disappear": say what holds its job
 
@@ -7098,7 +7137,18 @@ opening: "should this be Effect rather than dependency?":
   a passive, and a rule in another paragraph, so the by-hand list of
   each rule verb's objects stays in the pass.
 
-**Promotion.** Proposed: two chapters.
+7, `22_Patterns--Iterators` 2026-12-16, a member noun on a claim about
+the class, in the section Bruce flagged (C67 sighting 8):
+- "A generator can be infinite. A `while True` loop that yields
+  forever, or `itertools.count()`, produces values on demand with no
+  end." -> "An iterator can be infinite. A generator whose `while
+  True` loop yields forever, or the iterator that `itertools.count()`
+  returns, produces values on demand with no end."
+- Probe: `isinstance(itertools.count(), Generator)` is `False`, so the
+  second example was not one of the things the subject names. When a
+  claim has examples, test each one against the subject.
+
+**Promotion.** Proposed: three chapters.
 
 **Home.** ambiguity (Accrued shapes) | super-prose (pass 6) | this
 file.
@@ -9004,6 +9054,34 @@ Bruce has not ruled on it):
 **Home.** antecedents (Accrued patterns) | super-prose (pass 5) |
 this file. No tool lists the shape: for each term of art in the
 scope, grep the book for the sentence that defines it.
+
+### C118. A term for one kind of a thing the chapter has defined says "an X is a Y" where it enters (additive)
+
+**Test.** A sentence sets a term in italics, and the term is one kind
+of a thing the chapter has already defined (a generator, in a chapter
+on iterators). The sentence says what the term does and not what it is
+("A *generator* writes them"), so the reader carries two nouns through
+the section and asks whether they are one thing. Give the relation a
+sentence of its own with the chapter's noun in it ("A generator is an
+iterator"), and tie it to what the chapter requires of that noun
+("Python supplies both methods"). When the reverse is false, say so
+above the first example that shows it ("An iterator need not be a
+generator", above a class with a written-out `__next__()`).
+
+**Keep when.** The term's name holds the kind ("a *data class*"), or
+the sentence defines a thing by its function and the chapter has no
+wider noun for it ("A *lock* grants exclusive access to a shared
+resource").
+
+**Sightings.** 1, `22_Patterns--Iterators` 2026-12-16, Bruce: "it is
+talking about iterators but calling them generators". C67 sighting 8
+has the before and after.
+- Scale: 32 sentences in `Chapters/` introduce an italic term as the
+  subject of an action verb. Read as a list, with seven read in
+  context, none leaves the reader with two nouns for one thing.
+
+**Home.** ambiguity (Accrued shapes) | super-prose (pass 6) | this
+file.
 
 ## Retired
 

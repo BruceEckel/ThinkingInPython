@@ -98,6 +98,7 @@ the repair names the repeated function.
 A word the code uses as a name and the prose uses as an ordinary word:
 "run" (Stateless's `run()` and executing), "state" (the *State* pattern and a generator's state),
 "call" (a call expression and the act of calling), "yield" (the keyword and the handing over),
+"generator" (the function that contains `yield` and the iterator it returns),
 "driver", "handler", "return", "pass", "answer".
 Test: does the passage use the word in both senses within a few sentences?
 Fix: keep the word for the sense the code gives it and choose another for the other sense ("executes", "a resumption", "the machine's position").
@@ -631,3 +632,24 @@ Shapes Bruce flags that the catalog above did not name, dated, with the sentence
   listing, count the listings between that hold an X.
   R63 in `bruce_edit_db.md`; C115 there has why `tip positional`
   printed nothing.
+- 2026-12-16, chapter 22: one noun for a function, the object it
+  returns, and the kind that object belongs to.
+  "You rarely write `__iter__()` and `__next__()` yourself. A
+  *generator* writes them" opened a section that then said "The
+  generator pauses", "its `__iter__()` is a generator", and "A
+  generator can be infinite", the last of `itertools.count()`
+  (Bruce: "it is talking about iterators but calling them
+  generators").
+  Python's glossary allows the first two senses, so a reader who
+  knows Python picks one without noticing, and a claim check passes
+  each sentence.
+  Give each thing its term where the word enters, and say what kind
+  of thing the new one is: "you write a *generator function*, a
+  function that contains `yield`. Calling it returns a *generator*. A
+  generator is an iterator, and Python supplies both methods."
+  Keep the terms to the end of the chapter, exercises included, and
+  write the wider noun for a claim true of the whole kind ("An
+  iterator can be infinite").
+  For each italic term in the scope, grep the chapter for the word and
+  write beside each use the thing it stands for.
+  C67 (sighting 8), C70 (sighting 7), and C118 in `bruce_edit_db.md`.

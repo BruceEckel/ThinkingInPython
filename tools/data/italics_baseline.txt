@@ -38,6 +38,7 @@ Chapters/21_Patterns--Design_Patterns.md	[EMPHASIS] *Once and once only* :: *Onc
 Chapters/21_Patterns--Design_Patterns.md	[REPEAT] *Law of Demeter* :: *Law of Demeter*
 Chapters/21_Patterns--Design_Patterns.md	[REPEAT] *Reflexivity* :: *Reflexivity*
 Chapters/21_Patterns--Design_Patterns.md	[REPEAT] *Subtraction* :: Apply *Subtraction* to a design of your own
+Chapters/22_Patterns--Iterators.md	[EARLIER] *generator* :: Calling it returns a *generator*
 Chapters/22_Patterns--Iterators.md	[EARLIER] *iterable* :: An *iterable* has CODE, which returns an *iterator*
 Chapters/25_Patterns--Surrogate.md	[EARLIER] *Protection proxy* :: *Protection proxy*
 Chapters/26_Patterns--Factory.md	[REPEAT] *Factory* :: Thus, *Factory* might be the most common design pattern

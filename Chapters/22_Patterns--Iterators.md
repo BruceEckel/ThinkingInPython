@@ -80,15 +80,24 @@ Write `__iter__()` in new code.
 
 ## Generators {#generators}
 
-You rarely write `__iter__()` and `__next__()` yourself.
-A *generator* writes them.
-A function with a `yield` statement returns an iterator that produces each yielded value in turn.
+You rarely write an iterator's `__iter__()` and `__next__()` yourself.
+Instead, you write a *generator function*, a function that contains `yield`.
+Calling it returns a *generator*.
+A generator is an iterator, and Python supplies both methods.
+Its `__next__()` returns each yielded value in turn,
+then raises `StopIteration` when the function's body ends.
 The generator pauses after each value and resumes where it stopped,
 with its local variables intact.
 [Generators](45_Effects--Generators.md#half-a-coroutine-by-design)
 explains where that pause came from and why each `yield` hands control back to the loop that called `next()`.
 
-Each generator function in this chapter declares `-> Iterator[T]`,
+Programmers often call the function a generator,
+and Python's [glossary](https://docs.python.org/3/glossary.html#term-generator)
+accepts both uses.
+In this chapter, the word "generator" means the iterator.
+
+Because a generator is an iterator,
+each generator function in this chapter declares `-> Iterator[T]`,
 where `T` is the type of the yielded values.
 A generator can do more than yield values.
 It can receive a value through its `send()` method,
@@ -96,8 +105,8 @@ and return a result when it finishes.
 [Generators](45_Effects--Generators.md#annotating-a-generator) covers both,
 and the longer annotation they need.
 
-`fibonacci()` is a generator function.
-`Countdown` is a class that becomes iterable because its `__iter__()` is a generator:
+`fibonacci()` is a generator function,
+and so is the `__iter__()` that makes `Countdown` iterable:
 
 ```python
 # iterators.py
@@ -155,7 +164,7 @@ The third frame shows a limit of the protocol.
 To learn that the items have run out, a caller asks for one more.
 
 `fibonacci(8)` returns an iterator, which one pass exhausts.
-`Countdown(5)` is an iterable whose `__iter__()` builds a fresh generator for every pass,
+`Countdown(5)` is an iterable whose `__iter__()` returns a new iterator for every pass,
 so you can iterate over it repeatedly.
 
 The test file confirms that:
@@ -197,6 +206,7 @@ def test_total_over_any_iterable() -> None:
     assert total(Countdown(5)) == 15
 ```
 
+An iterator need not be a generator.
 `Fibonacci` produces the same sequence as `fibonacci()`,
 with a written-out `__next__()` in place of `yield`:
 
@@ -230,8 +240,9 @@ The local variables `a` and `b` of `fibonacci()` are the fields `_a` and `_b`,
 and its `range(n)` counter is `remaining`.
 `__next__()` tests that counter and advances the pair on every call,
 because the fields are the one place the position can live between calls.
-The generator keeps the loop.
-`yield a` suspends it with `a`, `b`, and the position in the `for` loop intact,
+`fibonacci()` keeps the loop.
+`yield a` suspends the generator with `a`, `b`,
+and the position in the `for` loop intact,
 and `next()` resumes it after the `yield`.
 
 The `@dataclass` decoration on `Fibonacci` carries `eq=False`,
@@ -250,11 +261,12 @@ In [Performance](18_Techniques--Performance.md#lazy-evaluation-with-generators),
 The generator pipeline's peak stays under one percent of the list version's peak.
 
 A [generator expression](16_Techniques--Comprehensions.md#generator-expressions)
-such as `(i * i for i in range(n))` is the one-line form of a generator,
-and it is lazy in the same way.
+such as `(i * i for i in range(n))` creates a generator without a function definition,
+and that generator is lazy in the same way.
 
-A generator can be infinite.
-A `while True` loop that yields forever, or `itertools.count()`,
+An iterator can be infinite.
+A generator whose `while True` loop yields forever,
+or the iterator that `itertools.count()` returns,
 produces values on demand with no end.
 You take as many as you need with [`itertools.islice()`](#reusable-algorithms),
 while a list must hold every value first.
@@ -290,7 +302,7 @@ The `print()` at the top runs once,
 when the first `next()` call requests a value.
 Each later `next()` resumes the body just after the `yield` instead of restarting it.
 
-Any validation at the top of a generator also waits for the first `next()`.
+Any validation at the top of a generator function also waits for the first `next()`.
 A check meant to reject a bad argument raises its exception at the first `next()`,
 far from the call that passed the bad argument.
 
@@ -328,7 +340,7 @@ expect(ValueError, squares, -1)
 ```
 
 `lazy_squares()` contains a `yield`,
-so the call `lazy_squares(-1)` returns a generator object.
+so the call `lazy_squares(-1)` returns a generator.
 The check at the top of its body waits for the first `next()`.
 `squares()` has no `yield`, so calling it runs the check immediately.
 Only `produce()` waits.
@@ -470,7 +482,7 @@ duplicate items from a class iterator, and a `ValueError` from a generator.
 
 A generator can delegate part of its work to another iterator using `yield from`.
 `yield from` yields every value that iterator produces, in turn,
-as if the outer generator had written the loop:
+as if you had written the loop:
 
 ```python
 # yield_from.py
@@ -514,7 +526,7 @@ print(list(flatten_loop(data)) == list(flatten(data)))
 That rule reports a `for` loop whose body is a lone `yield` of the loop variable,
 and tells you to write `yield from`.
 
-The two forms agree for a generator that yields values and returns `None`,
+The two forms agree for a generator function that yields values and returns `None`,
 as `flatten()` does.
 The `yield from` expression, however, has a value.
 `result = yield from inner()` binds the value `inner()` returned when it stopped.
@@ -741,7 +753,8 @@ expect(TypeError, list, typed([1, "two"], int))
 ```
 
 Use the class when the wrapper needs its own state or extra methods,
-such as `accepted` in `typed_iterator.py`, and use the generator otherwise.
+such as `accepted` in `typed_iterator.py`,
+and use the generator function otherwise.
 `typed_demo.py` reads `accepted` mid-stream.
 A generator keeps such a count in a local,
 which a caller reaches through `gi_frame.f_locals`,
@@ -928,7 +941,7 @@ an exhausted source and a source that yields `None` produce the same return valu
 The built-in `iter()` uses a sentinel the same way in its two-argument form.
 `iter(callable, DONE)` calls `callable` until `callable` returns `DONE`.
 
-Two generators double the items of a stream,
+Two generator functions double the items of a stream,
 one calling a bare `next()` and one letting a `for` loop call it:
 
 ```python
@@ -983,7 +996,7 @@ Each tool in this chapter that answers in advance holds a buffer to give that an
 
 Try each exercise before opening its [solution](../Solutions/22_Patterns--Iterators/).
 
-1.  Write a generator `evens(n)` that yields the first `n` even numbers,
+1.  Write a generator function `evens(n)` that yields the first `n` even numbers,
     and confirm `total()` from `iterators.py` sums them without modification.
 2.  Rewrite `Countdown` to also support `len()`,
     then explain why a generator cannot.

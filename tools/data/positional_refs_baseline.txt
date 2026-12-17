@@ -69,7 +69,7 @@ Chapters/19_Techniques--Concurrency.md	the outer `except ExceptionGroup`	The rem
 Chapters/19_Techniques--Concurrency.md	three rounds	`range(3)` stops the listing after three rounds so it can report `resolved: False`.	async_livelock.py
 Chapters/20_Patterns--Rethinking_Objects.md	The final `def`	The final `def` is the function that runs.	overload_example.py
 Chapters/22_Patterns--Iterators.md	The last block	The last block advances `first2` and `second2` together, one `zip()` step at a time, so `tee()` buffers at most the gap between them.	tee.py
-Chapters/22_Patterns--Iterators.md	every pass	`Countdown(5)` is an iterable whose `__iter__()` builds a fresh generator for every pass, so you can iterate over it repeatedly.	iterators_demo.py
+Chapters/22_Patterns--Iterators.md	every pass	`Countdown(5)` is an iterable whose `__iter__()` returns a new iterator for every pass, so you can iterate over it repeatedly.	iterators_demo.py
 Chapters/22_Patterns--Iterators.md	second pass	A `Countdown` produces the same values on a second pass.	iterators_demo.py
 Chapters/22_Patterns--Iterators.md	second pass	Both branches see all five squares, so `tee()` delivers the second pass the generator cannot.	tee.py
 Chapters/22_Patterns--Iterators.md	the first `next()`	The check at the top of its body waits for the first `next()`.	eager_validation.py

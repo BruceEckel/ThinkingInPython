@@ -2,7 +2,7 @@
 
 ## 1. `evens(n)`, summed by the unmodified `total()`
 
-> Write a generator `evens(n)` that yields the first `n` even numbers,
+> Write a generator function `evens(n)` that yields the first `n` even numbers,
 > and confirm `total()` from `iterators.py` sums them without modification.
 
 <details>
@@ -77,7 +77,7 @@ a different design, a detail, or an equivalent alternative.
 <summary>Where to look</summary>
 
 [Generators](../../Chapters/22_Patterns--Iterators.md#generators)
-shows `Countdown` as a class whose `__iter__()` is a generator.
+shows `Countdown` as a class whose `__iter__()` is a generator function.
 Add a `__len__()` that computes the answer from the `start` field.
 For the explanation, consider what a generator keeps between calls to `next()`,
 and what `len()` would have to do to learn a count.

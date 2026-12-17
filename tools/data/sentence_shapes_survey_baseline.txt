@@ -365,11 +365,13 @@ Chapters/22_Patterns--Iterators.md	[CAN] They share one buffer with no lock, so 
 Chapters/22_Patterns--Iterators.md	[CAUS] let body run: The only way to find out whether the body accepts its arguments is to pull a value and let the body run.
 Chapters/22_Patterns--Iterators.md	[CAUS] make iterator buffer: Python dropped CODE and CODE rather than make every iterator buffer its stream.
 Chapters/22_Patterns--Iterators.md	[CAUS] makes CODE calls: Inside CODE, CODE makes the same CODE and CODE calls as the written-out CODE loop, so CODE stays the same for every new source.
+Chapters/22_Patterns--Iterators.md	[CAUS] makes CODE iterable: CODE is a generator function, and so is the CODE that makes CODE iterable:
 Chapters/22_Patterns--Iterators.md	[CAUS] require collection re: CODE and CODE require a collection you can re-read and inspect in place, so implementing them over a stream means recreating one, item by item.
 Chapters/22_Patterns--Iterators.md	[SAME+NEW] problem: It offers to rewrite CODE as CODE, the same problem with fewer characters.
 Chapters/22_Patterns--Iterators.md	[SAME+NEW] result: On finite data whose values stop matching for good, as the rising squares do, skipping and stopping give the same result.
 Chapters/22_Patterns--Iterators.md	[SAME+NEW] values: A CODE produces the same values on a second pass.
 Chapters/22_Patterns--Iterators.md	[SAME] A CODE produces the same values on a second pass.
+Chapters/22_Patterns--Iterators.md	[VERB+OBJ] return: generator / value: Calling it returns a *generator*. | rule: Its CODE returns each yielded value in turn, then raises CODE when the function's body ends.
 Chapters/23_Patterns--Singleton.md	[ADD] The reachable class is also useful when a test needs a fresh CODE, built outside the cache. | after: Rethinking Objects shows the same limit for data: a read-only property over an underscore-named field still hands the caller a mutable reference.
 Chapters/23_Patterns--Singleton.md	[CAN] A caller can write CODE and get a second instance.
 Chapters/23_Patterns--Singleton.md	[CAN] A class decorator can wrap a class so that every call to the class returns one cached instance:

@@ -891,6 +891,11 @@ kind = "concept"
 match = ["re:(?<=\\*)generator expressions?(?=\\*)", "re:(?m)^(?![-*+] |\\d+[.)] )(?=[^\\n]{0,90}$)[^\\n.]*?\\bGenerator Expressions?\\b[^\\n.]*$", "re:generator expression (?:evaluates|keeps|defers|is not re-iterable|that produces)", "re:Creating a generator expression", "re:clause of a generator expression", "re:comprehension or generator expression"]
 
 [[entry]]
+term = "generator function"
+kind = "concept"
+match = ["re:(?<=\\*)generator functions?(?=\\*)"]
+
+[[entry]]
 term = "Global Interpreter Lock"
 kind = "concept"
 match = ["Global Interpreter Lock", "Global Interpreter Locks"]
