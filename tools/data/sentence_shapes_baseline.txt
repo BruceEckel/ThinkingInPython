@@ -13,7 +13,6 @@ Chapters/04_Foundations--Control_Flow.md	[AND+REL] There the CODE matches, the i
 Chapters/11_Techniques--Testing.md	[PRT] Choose CODE when passing the parameter down changes more code than the test is worth.
 Chapters/12_Techniques--Data_Classes_as_Types.md	[IMP] Every method that changes it must re-validate, and a method can leave the object in an illegal state between steps:
 Chapters/13_Techniques--Pattern_Matching.md	[PRT] This book's CODE configuration turns N806 off for CODE, since the capture is the mistake the listing exists to show.
-Chapters/15_Techniques--Context_Managers.md	[PRT] Code written for those versions leaves the decorator off and puts a CODE inside the generator around its body, which works on every version.
 Chapters/15_Techniques--Context_Managers.md	[PRT] The *Object Pool* pattern creates a set number of these objects up front and lends them out.
 Chapters/16_Techniques--Comprehensions.md	[PRT] Read a nested comprehension from the outside in, not left to right.
 Chapters/17_Techniques--Metaprogramming.md	[COLON+AND] The rest of CODE is presentation: how it formats what CODE reports, and which members it shows.
@@ -30,7 +29,7 @@ Chapters/44_Effects--Effect_Management.md	[COLON+AND] With tracking, you know wh
 Chapters/44_Effects--Effect_Management.md	[PRT] You pass every parameter down at every call.
 Chapters/45_Effects--Generators.md	[PAIR] A generator that sits between CODE and CODE can do both: answer the requests it knows and relay the rest.
 Chapters/45_Effects--Generators.md	[PRT] A generator yields a request out, and the driver sends the answer back in.
-Chapters/45_Effects--Generators.md	[PRT] Because each CODE hands a result back to its caller, a recursive generator can combine results on the way back up a tree.
+Chapters/45_Effects--Generators.md	[PRT] Because each CODE hands a result back to its caller, a recursive generator function can combine results on the way back up a tree.
 Chapters/45_Effects--Generators.md	[PRT] Each CODE passes the CODE up and the CODE down unchanged, so the trace repeats the three request lines of CODE before the new one.
 Chapters/46_Effects--Stateless.md	[COLON+AND] The easiest things to forget about a function are its Effects: how it changes its environment, what it needs from its environment, and how it can fail.
 Chapters/46_Effects--Stateless.md	[IMP] Explain what each one catches, and why the checker catches assigning a dropped request but not discarding one.

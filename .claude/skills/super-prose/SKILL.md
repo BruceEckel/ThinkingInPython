@@ -667,7 +667,12 @@ each pass hands the next one less to do.
    contains `yield`. Calling it returns a *generator*. A generator is
    an iterator" (C67 sighting 8, C118). For each italic term in the
    scope, list what the word stands for at each later use, and give a
-   second thing its own term to the end of the chapter. Then put the
+   second thing its own term. The term keeps that one meaning in every
+   chapter and Solutions file, whatever Python's glossary allows
+   (Bruce, the same day: "use one meaning across the book"), so grep
+   both trees for the old sense. `GENERATOR-FN` in `prose_lint.py`
+   holds the rule for "generator" in the shapes a pattern can find.
+   Then put the
    definition in the term's place at each use and test the verb. "The
    two forms agree for a generator function that yields values and
    returns `None`" took the new term and became false, since calling a
@@ -948,7 +953,7 @@ restructured anyway, with every link to its anchor updated.
 One addition is in scope: a section with no subsections whose listing
 leaves the running example to take up a question of its own gets a
 subsection heading that names the question (C71, "### Why a
-Trampoline" in chapter 45's "One Generator per State"). Report each
+Trampoline" in chapter 45's "One Generator Function per State"). Report each
 heading added, since it changes the chapter's table of contents.
 A second addition (Bruce, 2026-11-19, chapter 44: "this block of
 paragraphs seems like it should be a subsection about handlers"):
@@ -983,7 +988,10 @@ trees for the old slug. It takes its index patterns too.
 (`The\\s+Protocol\\s+Answers\\s+Nothing`), which a search for the
 heading's text misses, and `tip index-report` prints nothing when one
 pattern of an entry stops matching. Search that file for one word of
-the old heading (2026-12-16).
+the old heading (2026-12-16). A pattern can match a phrase in a body
+sentence too ("write a generator with `@contextmanager`"). After a pass
+over several chapters, run `tip index` at HEAD and in the working tree,
+and compare the two copies of `build/index/index.md` by entry.
 Every claim a rewrite touches is checked against the listing it
 describes before the new sentence is written.
 A sentence a pass adds beside a listing is held to R47 like any

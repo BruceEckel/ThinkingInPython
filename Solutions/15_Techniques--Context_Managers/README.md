@@ -324,7 +324,7 @@ a different design, a detail, or an equivalent alternative.
 <summary>Where to look</summary>
 
 [Context Manager as Decorator](../../Chapters/15_Techniques--Context_Managers.md#context-manager-as-decorator)
-shows a `@contextmanager` generator used as a decorator through `ContextDecorator`.
+shows a `@contextmanager` function used as a decorator through `ContextDecorator`.
 Stacked decorators apply from the one nearest the `def` outward,
 so work out which manager wraps which.
 Each call of the function then enters the managers in the order of the wrapping.
@@ -659,7 +659,7 @@ a different design, a detail, or an equivalent alternative.
 <summary>Where to look</summary>
 
 [A Basic Context Manager](../../Chapters/15_Techniques--Context_Managers.md#a-basic-context-manager)
-shows that a `@contextmanager` generator needs `try`/`finally` around its `yield` to clean up after an exception.
+shows that a `@contextmanager` function needs `try`/`finally` around its `yield` to clean up after an exception.
 The `with` statement throws the block's exception into the generator at the `yield`.
 Decide whether the `finally` body runs before or after the `except` clause outside the `with`.
 
@@ -680,7 +680,7 @@ def careful(name: str) -> Generator[str]:
 <summary>Done when</summary>
 
 you wrote your prediction before running,
-and your edited generator prints `enter A`, `exit A`,
+and your edited function prints `enter A`, `exit A`,
 `caught: boom` in that order,
 so `exit A` now appears and comes before `caught: boom`.
 

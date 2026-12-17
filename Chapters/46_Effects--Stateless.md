@@ -1102,7 +1102,7 @@ Two `supply()` calls have an order of their own.
 A handler answers the Abilities `supply()` gives it and re-yields the rest to the next handler out.
 A second `supply()` wrapped around the first answers the requests the inner one re-yields.
 `answering_proxy.py` in [Generators](45_Effects--Generators.md#a-generator-in-the-middle)
-shows that mechanism written out as a generator:
+shows that mechanism written out as a generator function:
 `proxy()` answers the questions in its table and yields the rest up to `drive()`.
 
 A dependency injection container often lets you register a fallback for a type that no other registration provides.

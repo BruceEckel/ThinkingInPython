@@ -3,7 +3,7 @@
 ## 1. `find(entry, name)`
 
 > Add `find(entry, name)` to `filesystem.py`:
-> a generator yielding the path of every entry whose name matches.
+> a generator function that yields the path of every entry whose name matches.
 > A directory can match, and matching should continue into it.
 
 <details>

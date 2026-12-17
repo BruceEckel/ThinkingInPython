@@ -194,7 +194,7 @@ the [*expression problem*](13_Techniques--Pattern_Matching.md#the-expression-pro
 works out the same split with shapes,
 including the `assert_never()` in each `case _`.
 
-`walk()` is a generator, so traversing a composite is lazy.
+`walk()` is a generator function, so traversing a composite is lazy.
 The [`yield from`](22_Patterns--Iterators.md#delegating-with-yield-from)
 flattens the recursion into a single stream of paths.
 A consumer of that stream receives path strings.
@@ -895,7 +895,7 @@ Here *Interpreter* keeps a decision available to whoever should make it.
 Try each exercise before opening its [solution](../Solutions/34_Patterns--Composite_and_Interpreter/).
 
 1.  Add `find(entry, name)` to `filesystem.py`:
-    a generator yielding the path of every entry whose name matches.
+    a generator function that yields the path of every entry whose name matches.
     A directory can match, and matching should continue into it.
 2.  Add a `Symlink` node to the `Node` union in `filesystem.py`,
     holding a name and a target path,

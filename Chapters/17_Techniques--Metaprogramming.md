@@ -424,8 +424,8 @@ dangerous on anything that reaches the program from outside, unchecked.
 
 ### Pickling Generated Classes
 
-Both generators, `type()` and `exec()`, have a second limitation,
-unrelated to injection.
+Both approaches, `type()` and `exec()`,
+have a limitation unrelated to injection.
 `exec()`'s private `namespace` has no `__name__` key,
 so the class body's lookup of `__name__` falls through to the built-ins,
 and the class gets `__module__` set to `"builtins"`.
@@ -440,7 +440,7 @@ the module where `make()` calls `type()`.
 But the class lives in the `makers` dict, not as an attribute of `events`.
 Pickle therefore looks for `events.LightOn` and does not find that either.
 `inspect.getsource()` raises an `OSError` instead of a `TypeError`.
-For both generators' classes, then,
+For a class built either way, then,
 `pickle` and `inspect.getsource()` raise exceptions.
 `inspect.signature()` and `inspect.getmembers_static()` still work,
 as `display_object(MyList)` shows.
@@ -777,7 +777,7 @@ builds the runtime half with `__init_subclass__()`.
 At runtime it is a code generator,
 synthesizing `__init__()` and its siblings at class-creation time.
 The type checker does not run the decorator.
-It recognizes the name and re-implements the generator's rules statically:
+It recognizes the name and re-implements the decorator's rules statically:
 the synthesized signature, the frozen write-ban, the field-ordering rule.
 The typing specification mandates those rules,
 so every conformant checker derives the same class.

@@ -24,8 +24,8 @@ That `with` block is all the borrower writes.
 
 ## A Basic Context Manager
 
-The simplest way to write a context manager is a [generator](22_Patterns--Iterators.md#generators)
-function with a single `yield`.
+The simplest way to write a context manager is a [generator function](22_Patterns--Iterators.md#generators)
+with a single `yield`.
 The `contextlib.contextmanager` decorator turns that function into a context manager.
 [Generators](45_Effects--Generators.md) covers the two-way form of `yield`.
 The `yield` here works the way it does in a `pytest` fixture that [`yield`s its value](11_Techniques--Testing.md#fixtures-replace-setup-and-teardown).
@@ -69,10 +69,11 @@ if __name__ == "__main__":
 When the block finishes,
 `trace()` resumes just after the `yield` and prints `exit A`.
 
-`trace()` produces values alone,
-the shape that [Iterators](22_Patterns--Iterators.md#generators)
-annotates `Iterator[T]`.
-Every `@contextmanager` generator in this book carries `Generator`.
+Calling a generator function returns a generator,
+and `Generator[str]` is the type of one that yields strings.
+A generator that only yields values also fits `Iterator[T]`,
+the annotation [Iterators](22_Patterns--Iterators.md#generators) uses.
+Every `@contextmanager` function in this book declares `Generator` instead.
 The decorator calls the generator's `throw()` method,
 a method of `Generator` and not of `Iterator`,
 and `ty` reports the `Iterator[str]` form as deprecated.
@@ -118,13 +119,13 @@ which resumes the generator by raising the block's exception at the `yield`.
 Without the `try`/`finally`, that exception leaves the generator at once,
 so the code after the `yield`, `exit A` included, never runs.
 On the exception path the generator skips the cleanup in silence.
-Wrap the `yield` in `try`/`finally` in every `@contextmanager` generator.
+Wrap the `yield` in `try`/`finally` in every `@contextmanager` function.
 
 ## The Protocol
 
 What does `with` call?
 It calls the same two methods on every manager,
-whether `@contextmanager` built it from a generator or a class defined it.
+whether `@contextmanager` built it from a generator function or a class defined it.
 A *context manager* is any object that implements two methods: `__enter__()`,
 which runs at the start of the block, and `__exit__()`, which runs at the end.
 `@contextmanager` builds such an object from a generator function.
@@ -705,7 +706,7 @@ Before Python 3.15, it wrapped only the call that creates the generator object,
 so the context entered and exited before the generator's body ran.
 The manager closed any resource it opened before the body could use it.
 On 3.15 the wrapper enters the context at the first `next()` and exits it when the generator finishes or its `close()` method runs.
-Decorating a generator with `banner` from `context_decorator.py` shows when the context opens and closes:
+Decorating a generator function with `banner` from `context_decorator.py` shows when the context opens and closes:
 
 ```python
 # decorated_generator.py
@@ -742,7 +743,7 @@ The context stays open while the generator pauses at each `yield`,
 so the loop's own `got` lines print inside the banner.
 
 Before 3.15, both banner lines printed before `created`.
-Code written for those versions leaves the decorator off and puts a `with` inside the generator around its body,
+Code written for those versions omits the decorator and wraps the generator function's body in a `with`,
 which works on every version.
 
 ## Combining Context Managers
@@ -945,7 +946,7 @@ The class's docstring calls it a "Non thread-safe context manager" for that reas
 `with` calls `__enter__()` and `__exit__()`.
 `async with` calls `__aenter__()` and `__aexit__()` and awaits what they return,
 so the setup and the cleanup can both await.
-`contextlib.asynccontextmanager` builds such a manager from an async generator,
+`contextlib.asynccontextmanager` builds such a manager from an async generator function,
 the same way `@contextmanager` builds the synchronous form:
 
 ```python
@@ -1229,7 +1230,7 @@ Four forms give you a context manager, once you decide you want one.
 Try them in this order.
 Use a `contextlib` manager when one fits, since `suppress`, `closing`,
 `nullcontext`, and `ExitStack` cover most of the managers people write themselves.
-Otherwise write a generator with `@contextmanager`,
+Otherwise write a generator function with `@contextmanager`,
 which is the shortest form that can express setup, teardown,
 and a `try`/`finally` between them.
 Write a class with `__enter__()` and `__exit__()` when the manager needs state beyond one setup and teardown,

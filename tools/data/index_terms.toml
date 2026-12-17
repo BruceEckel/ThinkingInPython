@@ -2995,7 +2995,7 @@ code = false
 [[entry]]
 term = "choosing it over a class"
 kind = "concept"
-match = ["re:write a generator with\\s+, which is the shortest form"]
+match = ["re:write a generator function with\\s+, which is the shortest form"]
 under = "@contextmanager"
 
 [[entry]]

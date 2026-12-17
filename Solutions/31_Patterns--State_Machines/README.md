@@ -597,7 +597,7 @@ a different design, a detail, or an equivalent alternative.
 ## 5. `mouse_move_generator()`
 
 > Write a `mouse_move_generator()`,
-> a [generator](../../Chapters/22_Patterns--Iterators.md#generators)
+> a [generator function](../../Chapters/22_Patterns--Iterators.md#generators)
 > that yields valid `Mouse` moves in sequence,
 > where each possible move depends on the previous one
 > (it is another state machine).

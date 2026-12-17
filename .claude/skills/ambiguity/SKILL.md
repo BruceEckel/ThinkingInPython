@@ -647,12 +647,16 @@ Shapes Bruce flags that the catalog above did not name, dated, with the sentence
   of thing the new one is: "you write a *generator function*, a
   function that contains `yield`. Calling it returns a *generator*. A
   generator is an iterator, and Python supplies both methods."
-  Keep the terms to the end of the chapter, exercises included, and
-  write the wider noun for a claim true of the whole kind ("An
-  iterator can be infinite").
-  For each italic term in the scope, grep the chapter for the word and
+  Keep each term's one meaning in every chapter and Solutions file,
+  exercises included (Bruce, the same day: "use one meaning across the
+  book"), and write the wider noun for a claim true of the whole kind
+  ("An iterator can be infinite").
+  For each italic term in the scope, grep both trees for the word and
   write beside each use the thing it stands for.
-  C67 (sighting 8), C70 (sighting 7), and C118 in `bruce_edit_db.md`.
+  A use in another sense takes that thing's own name ("a seeded
+  generator" -> "a seeded random number generator").
+  C67 (sightings 8 and 9), C70 (sighting 7), and C118 in
+  `bruce_edit_db.md`.
 - 2026-12-16, chapter 22, later that day: a defined term in a sentence
   its definition does not fit.
   "The two forms agree for a generator function that yields values and

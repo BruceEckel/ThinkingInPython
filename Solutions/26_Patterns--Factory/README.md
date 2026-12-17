@@ -1256,7 +1256,7 @@ a different design, a detail, or an equivalent alternative.
 > give it its own `draw()`, and add a `case "Oval"` to `factory()`.
 > Run the program and confirm that `shape_name()` never yields `"Oval"`,
 > then explain why.
-> Write a recursive generator `all_subclasses()` that yields a class's direct subclasses and,
+> Write a recursive generator function `all_subclasses()` that yields a class's direct subclasses and,
 > through each one's own `__subclasses__()`, every class below them.
 > Use it in `shape_name()` and confirm that `Oval` now appears.
 
@@ -1266,8 +1266,8 @@ a different design, a detail, or an equivalent alternative.
 [Simple *Factory Method*](../../Chapters/26_Patterns--Factory.md#simple-factory-method)
 notes that `__subclasses__()` covers only the first level of inheritance.
 Compare that with where `_Oval` sits in the hierarchy.
-Write `all_subclasses()` as a recursive generator: yield each direct subclass,
-then `yield from` a call on that subclass.
+Write `all_subclasses()` as a recursive generator function:
+yield each direct subclass, then `yield from` a call on that subclass.
 
 <details>
 <summary>The shape</summary>

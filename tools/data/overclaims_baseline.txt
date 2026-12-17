@@ -93,7 +93,7 @@ Chapters/10_Foundations--Cleanup.md	[BOUND] That list holds the only remaining r
 Chapters/10_Foundations--Cleanup.md	[BOUND] The callback receives CODE, not the CODE, so the finalizer refers to the CODE through its weak reference alone
 Chapters/10_Foundations--Cleanup.md	[BOUND] The only referrer is CODE, so CODE refers to itself
 Chapters/11_Techniques--Testing.md	[BOUND] A directory has at most one CODE, so all of that directory's shared fixtures go in the one file
-Chapters/11_Techniques--Testing.md	[BOUND] A fixture uses one part of generators, the CODE statement, which divides the fixture into the code before it and the code after it
+Chapters/11_Techniques--Testing.md	[BOUND] A fixture uses one part of that construct, the CODE statement, which divides the fixture into the code before it and the code after it
 Chapters/11_Techniques--Testing.md	[BOUND] CODE binds the one module object every importer shares, so CODE and CODE are the same object
 Chapters/11_Techniques--Testing.md	[BOUND] CODE checks two things at once
 Chapters/11_Techniques--Testing.md	[BOUND] CODE imports CODE alone
@@ -165,9 +165,8 @@ Chapters/15_Techniques--Context_Managers.md	[BOUND] CODE adds two things to CODE
 Chapters/15_Techniques--Context_Managers.md	[BOUND] CODE collects the three arguments into a tuple the method ignores
 Chapters/15_Techniques--Context_Managers.md	[BOUND] CODE covers the common case of one call
 Chapters/15_Techniques--Context_Managers.md	[BOUND] CODE prints the exception's CODE, which includes both its type and its arguments, where CODE gives the type alone
-Chapters/15_Techniques--Context_Managers.md	[BOUND] CODE produces values alone, the shape that Iterators annotates CODE
 Chapters/15_Techniques--Context_Managers.md	[BOUND] In all four forms, the borrower's side contains two lines
-Chapters/15_Techniques--Context_Managers.md	[BOUND] It calls the same two methods on every manager, whether CODE built it from a generator or a class defined it
+Chapters/15_Techniques--Context_Managers.md	[BOUND] It calls the same two methods on every manager, whether CODE built it from a generator function or a class defined it
 Chapters/15_Techniques--Context_Managers.md	[BOUND] Ordering, the three exception arguments, and suppression through a truthy return work the same way in the async form
 Chapters/15_Techniques--Context_Managers.md	[BOUND] Rewrite CODE to take its names from CODE, run it with no arguments and with three, and confirm that with three names the close order reverses the open order, and that with none the program prints CODE alone
 Chapters/15_Techniques--Context_Managers.md	[BOUND] Stack CODE and CODE from CODE on a single function and predict the order of the four bracketing lines before running it
@@ -738,7 +737,7 @@ Chapters/45_Effects--Generators.md	[BOUND] The exception then propagates up thro
 Chapters/45_Effects--Generators.md	[BOUND] The generator-driver pair resembles threads that pass items through a queue, as in Coordinating Threads with Queues, with three differences
 Chapters/45_Effects--Generators.md	[BOUND] The one assignment CODE replaces the CODE and the CODE
 Chapters/45_Effects--Generators.md	[BOUND] Without generators, you have three ways to write such a producer in a single thread
-Chapters/45_Effects--Generators.md	[BOUND] Written as a generator, the squasher delivers a single asterisk and the character after it with two statements in a row
+Chapters/45_Effects--Generators.md	[BOUND] Written as a generator function, the squasher delivers a single asterisk and the character after it with two statements in a row
 Chapters/46_Effects--Stateless.md	[BOUND] A caller now has two options
 Chapters/46_Effects--Stateless.md	[BOUND] A channel empties in one of three ways, two of which have a vocabulary of their own
 Chapters/46_Effects--Stateless.md	[BOUND] A dependency injection container often lets you register a fallback for a type that no other registration provides

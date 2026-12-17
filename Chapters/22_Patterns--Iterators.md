@@ -94,7 +94,7 @@ explains where that pause came from and why each `yield` hands control back to t
 Programmers often call the function a generator,
 and Python's [glossary](https://docs.python.org/3/glossary.html#term-generator)
 accepts both uses.
-In this chapter, the word "generator" means the iterator.
+In this book, the word "generator" means the iterator.
 
 Because a generator is an iterator,
 each generator function in this chapter declares `-> Iterator[T]`,

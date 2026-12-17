@@ -797,7 +797,7 @@ Try each exercise before opening its [solution](../Solutions/31_Patterns--State_
     such as a text file with one word per line.
 4.  Modify the previous exercise so that you can configure the state machine by editing a single transition table.
 5.  Write a `mouse_move_generator()`,
-    a [generator](22_Patterns--Iterators.md#generators)
+    a [generator function](22_Patterns--Iterators.md#generators)
     that yields valid `Mouse` moves in sequence,
     where each possible move depends on the previous one
     (it is another state machine).

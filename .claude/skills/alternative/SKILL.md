@@ -166,7 +166,7 @@ Search the chapter's listings for each `return ...`, `yield ...`,
 One found in none is invented code, and in apposition to a general
 claim it reads as a quotation from the listing above.
 Give it the design it belongs to as a condition
-("In a vending machine with one generator per state, the state that
+("In a vending machine with one generator function per state, the state that
 takes the money ends with `return selecting(amount)`"),
 and open the sentence that continues it with "In that design".
 The survey scans miss it: the span sits mid-sentence, and the

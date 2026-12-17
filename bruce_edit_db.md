@@ -6838,10 +6838,49 @@ because it is talking about iterators but calling them generators":
   noticing. No pass asks what a repeated noun stands for at each use.
 - Scale: at least 17 sentences elsewhere call the function a generator
   (chapters 11, 15, 26, 31, 34, 45, and 46, and three Solutions
-  files). Each is about one function, in the glossary's sense, and
-  they stay.
+  files). Claude left them, in the glossary's sense, and Bruce ruled
+  the other way the same day (sighting 9).
 
-**Promotion.** Proposed: four chapters.
+9, the book, 2026-12-16, Bruce, of the sentences sighting 8 left: "use
+one meaning across the book". A generator is the iterator in every
+chapter and Solutions file, and the function is a generator function.
+58 edits in 12 chapters and 7 Solutions files:
+- "`walk()` is a generator, so traversing a composite is lazy." ->
+  "`walk()` is a generator function, so ...". Most edits are this
+  swap.
+- "Write `tally()`, a generator that yields a prompt string, receives
+  an `int` for each prompt, and returns the total once it has three."
+  -> "Write a generator function `tally()`. Its generator yields a
+  prompt string, receives an `int` for each prompt, and returns the
+  total once it has three." The swap alone makes the sentence false
+  (C119): calling `tally()` returns a generator.
+- "a state machine with one generator per state" -> "one generator
+  function per state", in the heading too. A mousetrap that comes back
+  to `waiting()` has made two generators from one function.
+- The epigraph, "A generator is a *resumable function*" -> "a
+  *resumable function call*".
+- Six sentences used the word for a third thing, and each got that
+  thing's own name: "Both generators, `type()` and `exec()`," -> "Both
+  approaches, ...", "an input generator" -> "an object that generates
+  inputs", "a seeded generator" -> "a seeded random number generator".
+- Stays: each compound that is a term of its own (generator
+  expression, object, manager, body), and a call with arguments
+  ("`fibonacci(8)` is a generator"), which is the iterator.
+- Sighting 5 took "generator" as the chapter's name for a function with
+  a `yield`. That no longer holds.
+- Why Claude left them: each sentence is true in one of the glossary's
+  senses, and the report treated a definition as belonging to the
+  chapter that holds it. Chapter 22 links to chapter 45, so a reader
+  met the other sense one click later.
+- `GENERATOR-FN` in `tools/prose_lint.py` holds the rule. It finds 19
+  of the old lines. A sentence that says a generator takes an argument,
+  or that a helper must be a generator, needs a reader.
+- One edit broke an index pattern ("write a generator with
+  `@contextmanager`"), and the entry lost its only locator with every
+  gate green. A term-by-term comparison of `build/index/index.md`
+  before and after found it.
+
+**Promotion.** Proposed: four chapters, and a ruling for the book.
 
 **Home.** antecedents (Accrued patterns) | super-prose (passes 5 and
 6) | ambiguity (Accrued shapes) | `[HEAD]` in

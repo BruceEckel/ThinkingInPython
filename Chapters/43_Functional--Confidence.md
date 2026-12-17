@@ -349,7 +349,7 @@ and shrinks any failure to a minimal counterexample.
 
 Hypothesis replaces the hand-written loop with a declaration.
 You describe the inputs with a *strategy*,
-Hypothesis's name for an input generator, and state the law once,
+Hypothesis's name for an object that generates inputs, and state the law once,
 as a normal `test_` function.
 The framework supplies the cases.
 It draws on every character UTF-8 can encode,

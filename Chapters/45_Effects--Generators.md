@@ -1,6 +1,6 @@
 # Generators
 
-> A generator is a *resumable function*: it can pause partway, hand out a value,
+> A generator is a *resumable function call*: it can pause partway, hand out a value,
 > and continue with its state intact when its driver sends back a value.
 > An Effect system runs on that conversation.
 
@@ -13,9 +13,9 @@ which lets it stop in the middle of a loop, or of a conversation,
 and continue from that point.
 
 [Iterators](22_Patterns--Iterators.md#generators)
-presents generators as a way to produce values lazily:
-a function containing `yield`,
-driven by a `for` loop that takes one value at a time.
+presents generators as a way to produce values lazily.
+Calling a generator function, one that contains `yield`, returns a generator,
+and a `for` loop takes one value at a time from it.
 Producing values is half of what a generator does.
 
 `yield` is an expression,
@@ -36,7 +36,7 @@ This chapter covers:
 - `yield from`, which composes generators that run under any driver
 - `throw()` and `close()`,
   which raise an exception at a suspended generator's `yield`
-- Expanded drivers: a state machine with one generator per state,
+- Expanded drivers: a state machine with one generator function per state,
   a scheduler that runs many generators, and the event loop behind `await`
 - Why a Python generator is half a coroutine,
   and why the other half is the driver you write
@@ -47,7 +47,7 @@ and `throw()`.
 
 ## Annotating a Generator
 
-Earlier chapters annotate their generators using the short form `Iterator[int]` in [Iterators](22_Patterns--Iterators.md#generators),
+Earlier chapters annotate their generator functions using the short form `Iterator[int]` in [Iterators](22_Patterns--Iterators.md#generators),
 and `Generator[str]` in [Context Managers](15_Techniques--Context_Managers.md#a-basic-context-manager).
 The short form fits a generator that yields values, receives `None`,
 and returns `None`.
@@ -598,7 +598,7 @@ so the `Returned` appears as the last output line.
 because the loop receives both types.
 
 Because each `yield from` hands a result back to its caller,
-a recursive generator can combine results on the way back up a tree.
+a recursive generator function can combine results on the way back up a tree.
 Here, `visit()` walks a nested dictionary of plants,
 yields the path to each plant, and returns a count of each color:
 
@@ -857,7 +857,7 @@ which continues the conversation.
 A `yield from` target is an ordinary value.
 It can arrive as a parameter, sit in a list,
 or be built at the point of delegation.
-A generator can receive its targets as arguments,
+A generator function can take its targets as arguments,
 so the caller decides what the conversation holds:
 
 ```python
@@ -944,7 +944,7 @@ the same interface as the object it wraps, with a forwarding loop of its own.
 It is also the shape of [layering handlers](46_Effects--Stateless.md#layering-handlers)
 in Stateless, where a handler answers the requests `supply()` gives it and re-yields the rest to the handler outside it.
 
-The priming call to `next()` sits in a `try` because `proxy()` is a generator,
+The priming call to `next()` sits in a `try` because `proxy()` is a generator function,
 and a `StopIteration` that propagates out of a generator's body becomes a `RuntimeError`.
 `next(inner)` runs `inner`'s body up to its first `yield`.
 How much code runs before that point depends on the generator.
@@ -1474,7 +1474,7 @@ and a `yield` in an `except` clause looks like a risk to that rule.
 The `except Failed` clause in `step()` lets `GeneratorExit` pass,
 so `booking.close()` skips `[1]` and finishes each started step.
 
-## One Generator per State
+## One Generator Function per State
 
 [State Machines](31_Patterns--State_Machines.md)
 builds its mousetrap from an `Enum` of rows,
@@ -1489,7 +1489,7 @@ answer a request found in `known`, or yield any other request to the driver.
 A `match` on the received input chooses with one `case` per input.
 A generator that returns from a `case` moves to a new state.
 
-A generator offers a third design.
+Generators offer a third design.
 Each state is a generator function:
 
 - The entry action is the code before the first `yield`
@@ -1661,15 +1661,15 @@ A state's local variables are its data.
 [`VendingMachine`](31_Patterns--State_Machines.md#a-vending-machine)
 keeps `amount` on the machine object because every machine shares the enum members.
 A generator state keeps such a value in a local and passes it to the next state as an argument.
-In a vending machine with one generator per state,
+In a vending machine with one generator function per state,
 the state that takes the money ends with `return selecting(amount)`,
 and `selecting()` receives the amount as a parameter.
 In that design, parameters and locals hold the data that `VendingMachine` keeps in attributes.
 
-Exercise 8 writes the vending machine as one generator,
-with each state a position in a single generator body.
+Exercise 8 writes the vending machine as one generator function,
+with each state a position in its body.
 That design suits a machine that is mostly a sequence.
-One generator per state suits a machine like the trap,
+One generator function per state suits a machine like the trap,
 whose transitions form a graph.
 
 Chapter 31's `Enum` makes the states a closed set.
@@ -1889,7 +1889,8 @@ so an `await` in a function makes each of those callers `async` in turn.
 ### Asynchronous Generators
 
 An `async def` function can contain `yield`.
-The result is an *asynchronous generator*, which has two drivers at once:
+Calling such a function returns an *asynchronous generator*,
+which has two drivers at once:
 the `asyncio` event loop for its `await`s and an `async for` loop for its `yield`s.
 Each `await` passes a request up to the event loop,
 while each `yield` hands a value to the `async for` loop:
@@ -1989,7 +1990,7 @@ and that `__anext__()` raises `StopAsyncIteration` when the generator's body end
 
 An asynchronous generator has a yield channel and a send channel and no return channel,
 so `AsyncGenerator[YieldType, SendType]` takes two parameters where `Generator` takes three.
-Writing `return` with a value in an asynchronous generator is a `SyntaxError`,
+Writing `return` with a value in an asynchronous generator function is a `SyntaxError`,
 as is `yield from`.
 In place of `send()`, `throw()`, and `close()`,
 an asynchronous generator has `asend()`, `athrow()`, and `aclose()`.
@@ -2023,8 +2024,8 @@ If the producer calls the consumer,
 the producer keeps its loop and the consumer becomes the state machine.
 
 A generator keeps its position and its locals between calls.
-When the consumer calls a producer written as a generator,
-both keep their loops.
+When the producer is a generator, the consumer calls `next()` on it,
+and both keep their loops.
 
 ### Conway's Switch
 
@@ -2097,7 +2098,7 @@ a routine that passes control to another routine and later continues "at the poi
 Coroutines, he writes, are "subroutines all at the same level,
 each acting as if it were the master program when in fact there is no master program."
 
-Written as a generator,
+Written as a generator function,
 the squasher delivers a single asterisk and the character after it with two statements in a row:
 
 ```python
@@ -2413,12 +2414,12 @@ A generator has a second restriction.
 A `yield` suspends one execution frame,
 the frame of the generator whose body contains the `yield`.
 A function that the generator calls runs in a stack frame of its own and cannot suspend the generator's execution frame,
-so a helper that makes a request must be a generator too.
+so a helper that makes a request must be a generator function too.
 PEP 380 describes the consequence:
 "a piece of code containing a `yield` cannot be factored out and put into a separate function in the same way as other code."
 
 PEP 380's answer is `yield from`, adopted in Python 3.3 (2012).
-The helper is still a generator.
+The helper is still a generator function.
 The calling generator delegates to the helper.
 `yield from` relays each request out to the driver and each answer back in,
 and it evaluates to the helper's return value,
@@ -2462,7 +2463,7 @@ The table compares the two:
 |---|---|---|
 | Who receives a request? | The driver, the code that called `next()` or `send()` | The handler installed for the Effect |
 | What does it hold? | The rest of one generator body | The rest of every function from the request up to the handler |
-| How does a helper make a request? | The helper is a generator, and its caller delegates with `yield from` | The helper is an ordinary function, called with an ordinary call |
+| How does a helper make a request? | The helper is a generator function, and its caller delegates with `yield from` | The helper is an ordinary function, called with an ordinary call |
 | How many times does it resume? | Once each time the generator suspends | Once or several times |
 | How is it discarded? | The driver calls `close()` or drops the last reference | The handler returns without resuming it |
 
@@ -2478,10 +2479,11 @@ Stateless describes a function by the requests it makes and writes those request
 
 Try each exercise before opening its [solution](../Solutions/45_Effects--Generators/).
 
-1.  Write `tally()`, a generator that yields a prompt string,
-    receives an `int` for each prompt, and returns the total once it has three.
-    Give it the full three-parameter annotation,
-    then drive it with `next()` and `send()` and read the total off `StopIteration`.
+1.  Write a generator function `tally()`.
+    Its generator yields a prompt string, receives an `int` for each prompt,
+    and returns the total once it has three.
+    Give `tally()` the full three-parameter annotation,
+    then drive the generator with `next()` and `send()` and read the total off `StopIteration`.
 2.  `drive()` answers from a `dict`.
     Write a second driver that answers from an `Iterator[Answer]`, in order,
     and run `interview()` under both.
@@ -2516,10 +2518,10 @@ Try each exercise before opening its [solution](../Solutions/45_Effects--Generat
     State it in terms of the `SendType`.
 8.  [A Vending Machine](31_Patterns--State_Machines.md#a-vending-machine)
     keeps its current state in an attribute and looks up each transition in a table.
-    Write a simplified version as a single generator instead.
+    Write a simplified version as a single generator function instead.
     It collects money, takes two digits, then dispenses or refuses.
-    It yields its current state and receives each event with `send()`,
-    so the position in the generator's body carries the state.
+    The generator yields its current state and receives each event with `send()`,
+    so its position in the body carries the state.
     This generator's `yield` runs in the opposite direction from `interview()`'s `yield`.
     Here `yield` reports the state the machine reached instead of requesting something the machine needs.
     Say which of the two versions you would rather extend with another state,

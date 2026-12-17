@@ -682,7 +682,7 @@ Try each exercise before opening its [solution](../Solutions/32_Patterns--Multip
     taking it from nine entries to sixteen,
     and confirm both versions still agree with each other and with `EXPECTED`.
 4.  `all_pairs()` yields each pair of types once.
-    A tournament of random duels needs a second generator.
+    A tournament of random duels needs a second generator function.
     In `arena.py`, write `random_pairs(base, n, counts)`,
     which draws `n` random pairs from `base.__subclasses__()` and yields each as a `(player, opponent)` tuple.
     Give it an optional `counts: Counter[str] | None = None` parameter,

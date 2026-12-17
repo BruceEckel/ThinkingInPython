@@ -413,7 +413,7 @@ Each kind yields its own benefit:
   The caller handles them as ordinary return values instead of catching exceptions.
 - **Side causes** become replaceable inputs.
   A test substitutes a constant clock for the real one,
-  or a seeded generator for true randomness.
+  or a seeded random number generator for true randomness.
   The function under test becomes repeatable.
 - **Side effects** become replaceable outputs.
   A test swaps the real database or console for a stand-in that records the writes,
@@ -970,7 +970,7 @@ const Console = Layer.merge(ConsoleAsk, ConsoleTell)
 Effect.runPromise(greet.pipe(Effect.provide(Console)))
 ```
 
-Here `greet` reads as straight-line code because `Effect.gen` builds the description from a generator,
+Here `greet` reads as straight-line code because `Effect.gen` builds the description from a generator function,
 and each `yield*` hands a sub-description to the library and receives its result back.
 Koka's `main()` reads a line with `readline()`.
 Here, the `ConsoleAsk` layer must open Node's `readline` interface,

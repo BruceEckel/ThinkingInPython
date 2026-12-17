@@ -2,10 +2,11 @@
 
 ## 1. `tally()`, driven with `next()` and `send()`
 
-> Write `tally()`, a generator that yields a prompt string,
-> receives an `int` for each prompt, and returns the total once it has three.
-> Give it the full three-parameter annotation,
-> then drive it with `next()` and `send()` and read the total off `StopIteration`.
+> Write a generator function `tally()`.
+> Its generator yields a prompt string, receives an `int` for each prompt,
+> and returns the total once it has three.
+> Give `tally()` the full three-parameter annotation,
+> then drive the generator with `next()` and `send()` and read the total off `StopIteration`.
 
 <details>
 <summary>Where to look</summary>
@@ -267,7 +268,7 @@ print(repr(drive_naive(interview(),
 #: None
 ```
 
-**Reuse the generator unchanged.**
+**Reuse the generator function unchanged.**
 `interview()` stays as it was,
 because it yields a `Question` and receives an `Answer`, from either driver.
 The generator describes the conversation.
@@ -923,14 +924,14 @@ a different design, a detail, or an equivalent alternative.
 </details>
 </details>
 
-## 8. A vending machine as a single generator
+## 8. A vending machine as a single generator function
 
 > [A Vending Machine](../../Chapters/31_Patterns--State_Machines.md#a-vending-machine)
 > keeps its current state in an attribute and looks up each transition in a table.
-> Write a simplified version as a single generator instead.
+> Write a simplified version as a single generator function instead.
 > It collects money, takes two digits, then dispenses or refuses.
-> It yields its current state and receives each event with `send()`,
-> so the position in the generator's body carries the state.
+> The generator yields its current state and receives each event with `send()`,
+> so its position in the body carries the state.
 > This generator's `yield` runs in the opposite direction from `interview()`'s `yield`.
 > Here `yield` reports the state the machine reached instead of requesting something the machine needs.
 > Say which of the two versions you would rather extend with another state,
@@ -1076,7 +1077,7 @@ The `COLLECTING` it returns reports the state that event produced.
 A generator's type declares what each channel carries and leaves open whether a yielded value is a request or a report.
 
 For another state, take the table.
-The generator stays compact because the states form a line,
+The generator's body stays compact because the states form a line,
 so control flow can express the sequence.
 The two states here that break the line need extra control flow.
 An `if` chain reaches `UNAVAILABLE` and `NEED_MONEY`.

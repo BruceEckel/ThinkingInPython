@@ -18,7 +18,7 @@ so a solution keeps working when a chapter listing changes.
 shows a `Protocol` standing in for a base class.
 `need(Console)` hands back the object you pass to `supply()`.
 Add `read()` to the protocol,
-then write `ask_and_greet()` as a generator that gets the `Console` with `need()` and calls `read()` and `print()` on it.
+then write `ask_and_greet()` as a generator function that gets the `Console` with `need()` and calls `read()` and `print()` on it.
 In the test, pass `supply()` a scripted object that returns a canned answer,
 and in the demo, an object wrapping `input()`.
 
@@ -833,7 +833,7 @@ The program looks like it worked and produced most of its output.
 Both tools accept the file because the code follows every rule they check.
 Building a value and discarding it is legal Python,
 and `greet(name)`'s value is a generator like any other.
-[Generators](../../Chapters/45_Effects--Generators.md#exercises)'s exercise 4 drops a `yield from` in a generator with no Effect in it.
+[Generators](../../Chapters/45_Effects--Generators.md#exercises)'s exercise 4 drops a `yield from` in a generator function with no Effect in it.
 There `ty` reports an `invalid-assignment` on the annotated `profile: Result = interview()`.
 Once the exercise removes that annotation, `ty check` accepts the file,
 as it accepts the broken `audit_log.py`.

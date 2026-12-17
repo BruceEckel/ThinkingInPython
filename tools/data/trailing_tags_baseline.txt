@@ -21,7 +21,7 @@ Chapters/13_Techniques--Pattern_Matching.md	[R35] Rethinking Objects works throu
 Chapters/13_Techniques--Pattern_Matching.md	[R35] The tradeoff between the two notification versions has a name
 Chapters/14_Techniques--Decorators.md	[R32] With CODE, the same call raises a CODE at decoration
 Chapters/14_Techniques--Decorators.md	[R35] Changing the price of a topping means changing one number, in one place
-Chapters/15_Techniques--Context_Managers.md	[R32] CODE builds such a manager from an async generator, the same way CODE builds the synchronous form
+Chapters/15_Techniques--Context_Managers.md	[R32] CODE builds such a manager from an async generator function, the same way CODE builds the synchronous form
 Chapters/17_Techniques--Metaprogramming.md	[R32] For an instance, the tag says whether the value lives on the class or on the object, the same rule CODE demonstrates in Class Attributes
 Chapters/18_Techniques--Performance.md	[R32] CODE packs them into one contiguous block of C doubles, the same layout CODE uses in CODE
 Chapters/18_Techniques--Performance.md	[R32] Frozen blocks every attribute assignment, new fields included, so a frozen instance cannot gain attributes, the same restriction CODE gives you

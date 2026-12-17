@@ -556,7 +556,7 @@ a different design, a detail, or an equivalent alternative.
 ## 4. Counting how often each item type appears
 
 > `all_pairs()` yields each pair of types once.
-> A tournament of random duels needs a second generator.
+> A tournament of random duels needs a second generator function.
 > In `arena.py`, write `random_pairs(base, n, counts)`,
 > which draws `n` random pairs from `base.__subclasses__()` and yields each as a `(player, opponent)` tuple.
 > Give it an optional `counts: Counter[str] | None = None` parameter,
@@ -569,9 +569,9 @@ a different design, a detail, or an equivalent alternative.
 <details>
 <summary>Where to look</summary>
 
-Write `random_pairs()` as a generator,
+Write `random_pairs()` as a generator function,
 like the chapter's `all_pairs()` in `arena.py`,
-so its body runs only as you iterate over it.
+so its body runs only as you iterate over the generator it returns.
 When `counts` is `None`, create a fresh `Counter` so the body has a single path.
 Increment the count for each item inside the loop, before the `yield`,
 so the caller's own `Counter` fills as the loop consumes the pairs.

@@ -256,7 +256,7 @@ and it becomes part of every future pass.
   when you edit or move either sentence, the hit prints again for a read.
   `bruce_edit_db.md` R49 has the sightings.
 - **A listing that leaves the section's running example.**
-  Chapter 45's "One Generator per State" followed the mousetrap through two listings,
+  Chapter 45's "One Generator Function per State" followed the mousetrap through two listings,
   then showed `tick()` and `tock()` under "One shape looks like a transition and is a delegation:"
   (Bruce, 2026-11-12: "this subsection has been about mousetraps and so the rest of this is kind of an abrupt change").
   The lead-in named neither the mousetrap nor the question the listing answers.

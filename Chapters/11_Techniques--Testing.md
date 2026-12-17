@@ -380,9 +380,9 @@ including the tests that run after `test_withdraw_reduces_balance()` withdraws 4
 
 If a fixture needs cleanup,
 it can `yield` the value and run teardown code after the `yield`.
-A function containing `yield` is a [generator](22_Patterns--Iterators.md#generators),
+A function containing `yield` is a [generator function](22_Patterns--Iterators.md#generators),
 a construct a later chapter covers.
-A fixture uses one part of generators, the `yield` statement,
+A fixture uses one part of that construct, the `yield` statement,
 which divides the fixture into the code before it and the code after it:
 
 ```python
@@ -715,8 +715,8 @@ The patch therefore replaces `randint()` process-wide.
 `monkeypatch` restores the original when the test ends.
 Because of that restoration, a later test calls the real `randint()`.
 
-Seeding the generator with `random.seed(0)` makes the sequence repeatable,
-though you must record the values it produces rather than choose them.
+Calling `random.seed(0)` makes the sequence repeatable,
+though you must record its values rather than choose them.
 Better still, have the code accept a `random.Random` instance,
 so a test passes a seeded `random.Random(0)` instead of patching `randint()`:
 

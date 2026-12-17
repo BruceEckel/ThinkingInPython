@@ -661,7 +661,7 @@ so `total_price()` becomes `total_price_async()`.
 
 **Collect the results before summing.**
 The argument to `sum()` gains brackets,
-because a generator expression with an `await` inside it is an asynchronous generator,
+because a generator expression with an `await` inside it creates an asynchronous generator,
 and `sum()` requires a synchronous iterable.
 Without the brackets, `ty` reports `no-matching-overload`,
 and the `sum()` call raises a `TypeError`.

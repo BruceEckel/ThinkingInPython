@@ -166,9 +166,9 @@ to choose the concrete type.
 This `factory()` is the smallest version of that idea: one class, one method,
 and a `match` where the overrides go.
 
-`shape_name()` is a [*generator*](22_Patterns--Iterators.md#generators).
+`shape_name()` is a [generator function](22_Patterns--Iterators.md#generators).
 A factory takes information that tells it what to build.
-A generator object produces its next value from its own state,
+A generator produces its next value from its own state,
 because it holds the algorithm that decides what comes next.
 
 Normally the data passed to `factory()` comes from outside the system rather than from a random number generator.
@@ -1383,7 +1383,7 @@ Try each exercise before opening its [solution](../Solutions/26_Patterns--Factor
     give it its own `draw()`, and add a `case "Oval"` to `factory()`.
     Run the program and confirm that `shape_name()` never yields `"Oval"`,
     then explain why.
-    Write a recursive generator `all_subclasses()` that yields a class's direct subclasses and,
+    Write a recursive generator function `all_subclasses()` that yields a class's direct subclasses and,
     through each one's own `__subclasses__()`, every class below them.
     Use it in `shape_name()` and confirm that `Oval` now appears.
 10. Add a `Hexagon` to `protocol_registry.py` that satisfies `Shape` but carries no `@make.register`,
