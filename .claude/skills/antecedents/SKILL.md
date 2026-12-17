@@ -271,6 +271,13 @@ and it becomes part of every future pass.
   and sent values as `Generator<T, TReturn, TNext>`" (2026-11-15,
   chapter 45, whose list of the channels sits 2,300 lines up, in
   another order). R66 in `bruce_edit_db.md`.
+  The items can be a few sentences up and still need their names,
+  when the sentences between introduce other nouns: "A generator is
+  an iterator, and Python supplies both methods" (2026-12-17, chapter
+  22) came three sentences after `__iter__()` and `__next__()`, with
+  a function, a generator, and an iterator defined in between ->
+  "supplies both `__iter__()` and `__next__()`".
+  Grep the scope for `\b(both|either|neither|the two) [a-z]+s?\b`.
   "Each" as a bare subject is the same pointer (Bruce, 2026-11-13,
   chapter 45: "'each' vague"): "a producer computes a series of
   values, a consumer uses them one at a time, and each is simplest to

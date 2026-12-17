@@ -555,7 +555,10 @@ each pass hands the next one less to do.
    named far above names them, in the order of what the reader must
    match them against ("types the three channels as `Generator<T,
    TReturn, TNext>`" -> "types the yielded, returned, and sent
-   values as", R66). A count under a noun the passage never gave the
+   values as", R66). Three sentences is far enough when they define
+   other things ("Python supplies both methods" -> "supplies both
+   `__iter__()` and `__next__()`", after the definitions of generator
+   function and generator, R66). A count under a noun the passage never gave the
    items is the same pointer ("An Effect yields both kinds of
    value", Bruce: "weird", after a sentence that called neither the
    Abilities nor the failures a value -> "An Effect yields an Ability

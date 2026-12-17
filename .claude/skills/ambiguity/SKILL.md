@@ -644,9 +644,10 @@ Shapes Bruce flags that the catalog above did not name, dated, with the sentence
   knows Python picks one without noticing, and a claim check passes
   each sentence.
   Give each thing its term where the word enters, and say what kind
-  of thing the new one is: "you write a *generator function*, a
-  function that contains `yield`. Calling it returns a *generator*. A
-  generator is an iterator, and Python supplies both methods."
+  of thing the new one is: "you write a function containing `yield`.
+  This is a *generator function*. Calling it returns a *generator*. A
+  generator is an iterator, and Python supplies both `__iter__()` and
+  `__next__()`."
   Keep each term's one meaning in every chapter and Solutions file,
   exercises included (Bruce, the same day: "use one meaning across the
   book"), and write the wider noun for a claim true of the whole kind

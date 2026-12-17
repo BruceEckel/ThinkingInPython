@@ -4146,6 +4146,15 @@ second chapter (his "do the suggestions"); was C33. The first two are
   differ in". The paragraph above had said "All three approaches",
   one paragraph up. A bare "the three" as a subject takes its noun
   again in each paragraph that uses it.
+- `22_Patterns--Iterators` 2026-12-17, was Claude-written, Bruce's
+  wording: "A generator is an iterator, and Python supplies both
+  methods." -> "supplies both `__iter__()` and `__next__()`." The
+  paragraph's first sentence names the two methods, and the three
+  sentences between define a generator function and a generator. A
+  grep of both trees for "both", "either", "neither", or "the two"
+  before a noun such as "methods" or "calls" lists about 110 other
+  lines. Eight were read in context, and each has its items in the
+  listing or the sentences beside it.
 
 **Home.** antecedents (Accrued patterns, the unnamed-items bullet) |
 super-prose (pass 5) | this file; a cousin of R9 (name the concrete
