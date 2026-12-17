@@ -465,8 +465,12 @@ Moved from `CLAUDE.md`, which keeps the rule that you never start an upgrade you
   "return type inference for unannotated functions" does not show
   under this repo's config: `def g(): return "a"` still reveals
   `-> Unknown`, so chapter 08's and Solutions 47's sentences about
-  an unannotated return stand. Re-probe that one on each upgrade,
-  since a config default that turns it on would falsify them. Then
+  an unannotated return stand. (Corrected 2026-12-16: the probe
+  revealed the function, and `ty` prints `-> Unknown` for an
+  unannotated function even with inference on; only a call,
+  `reveal_type(g())`, shows the inferred type. The setting is
+  `return-type-inference`, default `"never"`. See "Probe: return type
+  inference" below.) Then
   `tip version-pins ARGS=--write` bumped the ten pins. Two traps. The
   agents shared the session scratchpad, and two wrote a helper named
   `both.sh` there and overwrote each other's; the next brief names a
@@ -485,6 +489,22 @@ Moved from `CLAUDE.md`, which keeps the rule that you never start an upgrade you
   until it restarts. Since that day `tip tools-check-full` notes a
   pandoc under Program Files on Windows and prints the per-user move,
   so another machine learns of it at its next check.
+  The 2026-12-16 run moved no checker (uv 0.13.8 to 0.13.17,
+  hypothesis 6.173.2 to 6.177.0, mypy 2.4.1 to 2.5.0, vale to 3.31.0;
+  `ty` stayed at 1.4.0, the newest release): `tip sweep`, `tip
+  unused-ignores`, and `tip check output-check` clean, 43 of 43 quoted
+  diagnostics a MATCH. Bruce asked for astral-sh/ty#5283 (yield type
+  inference) to be incorporated. It closed that day, six days after
+  1.4.0, so the fix was in no release. A closed issue is not a
+  released one: compare its closing date with `gh release list --repo
+  astral-sh/ty` before writing a sentence that depends on it. To learn
+  what the fix does, the session built `ty` at the merge commit in the
+  scratchpad, with `RUSTUP_HOME`, `CARGO_HOME`, and `CARGO_TARGET_DIR`
+  set there (`git fetch --depth 1` of the `ruff` commit, then `cargo
+  build -p ty`, about eight minutes), and ran it with `--python .venv`.
+  The probe section below has the result. winget's pandoc uninstall
+  failed with 1603 on this machine, which still has the per-machine
+  install.
   **Sweep `Solutions/` for quoted diagnostics too, not just `Chapters/`.**
   The 2026-09-02 exercise pass found ten stale `ty` quotes, every one of
   them in `Solutions/` and not one in `Chapters/`: wrong line numbers,
@@ -703,6 +723,52 @@ chapter 09 said it missed.
   `required_classvar.py` in `build/examples/09_*/`. The day a missing
   value is reported, rewrite the paragraph's "One mistake passes the
   checker" and drop the version string; otherwise bump it.
+
+## Probe: return type inference, and the yield type (ty#5283)
+
+Added 2026-12-16. `[tool.ty.analysis] return-type-inference` is
+`"never"` by default and `"always"` on request. Run each probe under
+both values (`-c "analysis.return-type-inference='always'"`), and
+reveal a call, never the function: `reveal_type(f)` prints
+`-> Unknown` either way. Two passages depend on this.
+
+- Solutions 47 exercise 11, pinned to 1.4.0: with `outcome()`'s return
+  annotation deleted, `reveal_type(missing)` reads `Unknown` by
+  default and the union of four errors and `str` under `"always"`,
+  where a caller annotated `-> str` that returns the result draws
+  `invalid-explicit-return`. A new default falsifies the first half.
+- Chapter 46, the last paragraph of "Retrofitting an Effect",
+  pinned to 1.4.0: `ty` infers no return type for an unannotated
+  generator function. On 1.4.0 that holds under both values. The first
+  release after 1.4.0 should end it, through ruff PR 31766 (merge
+  commit 84ee4dbc).
+
+The probe for chapter 46, beside the chapter's listings: `greet_all()`
+from `audit_log.py` with its return annotation deleted, then
+`reveal_type(greet_all(["Ann"]))`, `reveal_type(supply(Log())(greet_all))`,
+and `run(supply(Log())(greet_all)(["Ann"]))`. Results from a build of
+the merge commit:
+
+| | default | `"always"` |
+|---|---|---|
+| `greet_all(["Ann"])` | `Unknown` | `GeneratorType[Need[Console] \| Need[Log], Any, None]` |
+| `supply(Log())(greet_all)` | `Unknown` | `Unknown` |
+| `run(...)` of the half-supplied Effect | accepted | accepted |
+
+`run(greet_all(["Ann"]))`, a direct call, is rejected under `"always"`.
+The middle row is the one the book cares about: `supply()`, `catch()`,
+and `@throws` take the function itself, whose signature stays
+`Unknown` (a TODO in ty's own test file), so inference does not
+replace the annotation on an Effect. Pyright infers both and rejects
+the `run()`. On the release that carries the fix, rerun the probe. If
+it matches the table, reword the paragraph's second sentence to say
+that `ty` infers no return type by default, and add that under
+`return-type-inference = "always"` it infers the union for a direct
+call and still reads `supply(Log())(greet_all)` as `Unknown`. If the
+middle row reveals `Need[Console]`, the paragraph's point is gone
+under that setting; rewrite it around the default. On 2026-12-16 both
+build trees checked clean under `"always"`, on 1.4.0 and on the merge
+commit, so turning the setting on would break no listing.
 
 ## Pyright: a periodic review, never a gate
 

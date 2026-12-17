@@ -753,6 +753,14 @@ Every Ability and failure a function declares stays visible at the point of use.
 Before you shorten one with an alias,
 confirm that your type checker reports an undeclared Ability in a function annotated with the alias.
 
+Without the annotation, `ty` stops checking the requests.
+`ty` 1.4.0 infers no return type for an unannotated generator function.
+If you delete `greet_all()`'s return annotation,
+`supply(Log())(greet_all)` has the type `Unknown`,
+and `ty` accepts a `run()` of it with the `Need[Console]` unsupplied.
+The program then raises a `MissingAbilityError` at runtime.
+Pyright infers the union from the `yield from` and reports the `run()` call.
+
 ## A Missing `yield from`
 
 Calling an effectful function builds a description.
