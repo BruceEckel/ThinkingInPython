@@ -9272,6 +9272,50 @@ wording, on a sentence Claude wrote the day before (`40a61a5b`):
 **Home.** cohesion (old before new; Accrued patterns) | super-prose
 (pass 4) | this file.
 
+### C121. Take out the magic wand: "Python supplies X" says what has X, performs it, or produces it
+
+**Test.** "Python" or "the language" is the subject of a verb of
+delivery (supplies, provides, gives, delivers, does), or a sentence
+ends on "automatically", "for you", or "on your behalf", and nothing
+in the sentence says how the result comes about. Name the construct
+that has it or performs it, or state the step. Cut the sentence when
+the next one states the step, and cut the adverb when it is the only
+wand.
+
+**Keep when.** The sentence sets Python against another language or
+against code the reader writes by hand; the verb is the step itself
+("Python calls `__set_name__()`"); or a library has the named tool.
+
+**Sightings.** 1, book-wide, 2026-12-17, Bruce, after the chapter 22
+sentence in R55: "watch out for places where it says 'Python supplies'
+or similar, and see if you can take out the magic wand". The sweep
+made 36 edits in 15 chapters and 4 Solutions files, Claude's choices.
+Samples:
+- `45`: "Python gives every asynchronous generator an `__aiter__()`
+  and an `__anext__()`" -> "Every asynchronous generator has".
+- `31`: "Python passes `self` automatically as the first argument.
+  However, Python supplies `self` only when the lookup finds the
+  function on the class." -> "the lookup finds a function on the class
+  and binds it to the instance, which the call then passes as `self`."
+- `22`: "The language calls both on your behalf." -> "A `for` loop
+  calls both."
+- `17`: "Python delivers that name automatically." cut, since the next
+  sentence gives the `__set_name__()` call.
+- `44`: "The language does the bookkeeping." -> "because two modules
+  can define the same name without a conflict."
+- Kept: `44` "A type system that verifies purity does the work for
+  you" (approved wording, R43); `03` "Python builds its containers into
+  the grammar", with the literals in the next sentence; `20` "what
+  Python delivers", of OOP's promises; `35` "CPython interns
+  identifier-like string constants automatically", beside
+  `sys.intern()`; and the availability sentences ("Python provides
+  three queue classes", "The standard library supplies whole modules").
+
+**Promotion.** Proposed: the sweep found it in 15 chapters.
+
+**Home.** activate (Accrued patterns) | super-prose (pass 7) | this
+file; R55 names the actor, and this entry shows the step.
+
 ## Retired
 
 Rejected by Bruce, or promoted and later withdrawn. Never propose these

@@ -177,7 +177,7 @@ reserves a position so you can preset a later positional argument and leave an e
 
 The same idea as `partial()`, but for a method.
 `partialmethod` returns a descriptor,
-which binds `self` automatically when you access the method on an instance.
+which binds `self` when you access the method on an instance.
 
 ```python
 # functools_partialmethod.py

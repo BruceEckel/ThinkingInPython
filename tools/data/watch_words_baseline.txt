@@ -445,7 +445,6 @@ Chapters/36_Patterns--Memento.md	only: Only unpickle data you trust
 Chapters/36_Patterns--Memento.md	only: so a history of CODE states stores each stroke once and duplicates only the pointers
 Chapters/36_Patterns--Memento.md	reads no: The caretaker reads no field of the states it holds
 Chapters/37_Patterns--Pattern_Refactoring.md	has no: The loop has no list of materials to maintain and no case to forget
-Chapters/37_Patterns--Pattern_Refactoring.md	itself: so each one can register itself in CODE automatically
 Chapters/37_Patterns--Pattern_Refactoring.md	names the shape: CODE names the shape the sorting sections use
 Chapters/37_Patterns--Pattern_Refactoring.md	needs no: CODE needs no special handling
 Chapters/37_Patterns--Pattern_Refactoring.md	wants: Now the safety officer wants a disposal hazard printed beside the instruction
@@ -880,7 +879,7 @@ Solutions/46_Effects--Stateless/README.md	only: read both diagnostics and ask wh
 Solutions/46_Effects--Stateless/README.md	yield no: CODE in the yield channel means the function may yield no value of any type
 Solutions/47_Effects--Stateless_in_Practice/README.md	already: CODE is for a value you already have
 Solutions/47_Effects--Stateless_in_Practice/README.md	already: The two factories in CODE already have the same signature
-Solutions/47_Effects--Stateless_in_Practice/README.md	already: because a function is already an object with a type
+Solutions/47_Effects--Stateless_in_Practice/README.md	already: and a function is already an object with a type
 Solutions/47_Effects--Stateless_in_Practice/README.md	contains no: or CODE that contains no CODE and whose body is more than a single CODE statement
 Solutions/47_Effects--Stateless_in_Practice/README.md	has no: hour 20 has no supplier
 Solutions/47_Effects--Stateless_in_Practice/README.md	has no: the request has no field to carry the range

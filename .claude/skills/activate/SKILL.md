@@ -605,3 +605,28 @@ and it becomes part of every future pass.
   raises `StopIteration` on the generator's behalf").
   Grep the scope for `and Python`.
   R55 in `bruce_edit_db.md`.
+- **The magic wand: "Python supplies X", with no step shown.**
+  Bruce, 2026-12-17: "watch out for places where it says 'Python
+  supplies' or similar, and see if you can take out the magic wand".
+  The sentence says a result arrives and not what produces it. The
+  forms are "Python" or "the language" with `supplies`, `provides`,
+  `gives`, `delivers`, or `does`, and any sentence that ends on
+  "automatically", "for you", or "on your behalf".
+  Take the first repair that fits:
+  - The construct has it: "Python gives every asynchronous generator
+    an `__aiter__()`" -> "Every asynchronous generator has an
+    `__aiter__()`".
+  - A construct performs it: "The language calls both on your behalf"
+    -> "A `for` loop calls both".
+  - A step produces it: "Python passes `self` automatically" -> "the
+    lookup finds a function on the class and binds it to the instance,
+    which the call then passes as `self`".
+  - The next sentence gives the step: cut the wand ("Python delivers
+    that name automatically", above the `__set_name__()` call).
+  - Only "automatically" or "for you" is the wand: cut the phrase.
+  Keep a contrast with code the reader writes by hand or with another
+  language ("C++ and Java call the base-class constructor
+  automatically"), a verb that is the step ("Python calls
+  `__set_name__()`"), and a library that has the named tool ("The
+  standard library provides ... `contextlib.suppress`").
+  C121 in `bruce_edit_db.md`.

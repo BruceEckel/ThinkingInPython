@@ -176,14 +176,14 @@ a different design, a detail, or an equivalent alternative.
 
 > Take a pattern you know from another language and list its parts:
 > the classes, the interfaces, and the methods its usual form requires.
-> Cross out every part Python supplies for you.
+> Cross out every part that a Python feature replaces.
 > Describe what remains in one sentence.
 
 <details>
 <summary>Where to look</summary>
 
 [When a Pattern Dissolves](../../Chapters/21_Patterns--Design_Patterns.md#when-a-pattern-dissolves)
-shows a pattern whose parts Python supplies.
+shows Python features replacing a pattern's parts.
 List the interface, the concrete classes, the context,
 and the wiring the usual form needs.
 Cross out each part that a function or a type annotation covers,
@@ -216,7 +216,7 @@ def checkout(
 
 your list covers every interface, class, method,
 and call-site construct the usual form requires,
-each crossed-out part has the Python feature that supplies it written beside it,
+each crossed-out part has the Python feature that replaces it written beside it,
 and the remainder fits in one sentence that states the pattern's intent and names none of its classes.
 
 <details>
@@ -233,7 +233,7 @@ Its usual form requires:
 - A constructor argument or setter on the context to install a `ShippingStrategy`
 - At the call site, a `new FlatRate()` to pass in
 
-Now cross out what Python supplies:
+Now cross out each part that a Python feature replaces:
 
 - The interface goes.
   A function is a value with a call signature,

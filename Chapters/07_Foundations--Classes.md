@@ -41,7 +41,7 @@ x.show_twice()
 The first method of `Simple`, `__init__()`, is the *initializer*.
 The double underscores on both ends make it a dunder
 ([Tour](02_Foundations--Tour.md#booleans-none-and-truthiness) introduces the term),
-a method the language calls for you.
+a method the interpreter calls.
 The `__new__()` method is the constructor, which you rarely use
 ([*Singleton*](23_Patterns--Singleton.md) shows a case that needs it).
 Most programmers call `__init__()` the *constructor*,
@@ -49,7 +49,7 @@ since it sets up the new object's attributes,
 as a constructor does in other OOP languages.
 This book follows that practice.
 
-Python calls the constructor automatically when it creates an object.
+Python calls the constructor when it creates an object.
 In the demo, `Simple("Constructor argument")` creates an object with what looks like a call to a function named after the class.
 
 Ordinary methods require a reference to the current object.
@@ -74,8 +74,8 @@ except TypeError as e:
 #: Oops.show() takes 0 positional arguments but 1 was given
 ```
 
-When you call a method for an object, as in `x.show()`,
-Python passes the object reference automatically.
+When you call a method for an object, as in `x.show()`, Python passes `x`,
+the object reference, as the first argument.
 A method defined without `self` has no parameter to receive the reference.
 The "1" in the error message counts that reference.
 

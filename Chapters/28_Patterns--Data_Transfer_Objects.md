@@ -45,7 +45,8 @@ with expected(AttributeError):
 #: 'inof'
 ```
 
-The constructor replaces the object's `__dict__` with the `dict` that the `**kwargs` parameter automatically creates.
+The constructor replaces the object's `__dict__` with `kwargs`,
+the `dict` that holds the call's keyword arguments.
 `m.more = 11` adds a key to that `dict`,
 as passing `more=11` to the constructor does.
 `vars(m)` returns that same `__dict__`.

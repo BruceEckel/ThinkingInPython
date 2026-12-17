@@ -37,8 +37,7 @@ The two dispatches go through methods named `compete()` and `eval_*()`.
 If two different type hierarchies interact,
 you need a dispatching method call for each hierarchy.
 
-When the interaction is an operator,
-Python performs this second dispatch for you.
+When the interaction is an operator, that operator performs the second dispatch.
 If `a.__add__(b)` declines, `a + b` retries as `b.__radd__(a)`.
 That [retry](#operators-dispatch-twice)
 answers the opening `Number + Number` question.

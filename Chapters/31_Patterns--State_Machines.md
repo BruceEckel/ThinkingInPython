@@ -57,10 +57,11 @@ This is a *Moore machine*, where what a state does depends on the state alone.
 A state that does more than print its message supplies an `action` as the third constructor argument.
 
 `self.action()` has the form of a method call.
-In a method call, Python passes `self` automatically as the first argument.
-However, Python supplies `self` only when the lookup finds the function on the class.
-Here, `next` and `action` are references to external (non-method) functions.
-`self.action()` therefore looks up and calls the stored function with no arguments.
+In a method call, the lookup finds a function on the class and binds it to the instance,
+which the call then passes as `self`.
+Here, `next` and `action` are fields that refer to external (non-method)
+functions.
+`self.action()` therefore looks up the stored function and calls it with no arguments.
 
 The annotation on `next` names `State[I]` inside the `State` class body,
 which works because Python [evaluates annotations lazily](08_Foundations--Static_Types.md#self-and-forward-references).

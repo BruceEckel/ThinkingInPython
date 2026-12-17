@@ -2316,8 +2316,8 @@ The shared signature recovers the *Abstract Factory*'s interface.
 and its body gives each cast a narrator.
 Each cast chooses its actors.
 Independence from the family is the property the pattern exists to provide.
-Python provides that property,
-because a function is already an object with a type.
+`run_season()` has that property because it takes each cast as a function,
+and a function is already an object with a type.
 A one-line `Cast` alias says so, in place of an abstract factory class.
 
 **Show the mismatch getting through.**

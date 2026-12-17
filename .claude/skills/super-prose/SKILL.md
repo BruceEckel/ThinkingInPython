@@ -809,7 +809,15 @@ each pass hands the next one less to do.
    and `__next__()`" -> "A generator is an iterator that supplies
    both", R55). The clause also put "Python" between the generator
    and the next sentence's "Its". Grep the scope for `and Python`,
-   and read the sentence after each for a pronoun.
+   and read the sentence after each for a pronoun. "Python supplies
+   X" with no step shown is a magic wand (Bruce's phrase, C121): say
+   which construct has it, which one performs it, or which step
+   produces it ("The language calls both on your behalf" -> "A `for`
+   loop calls both"), and cut the sentence when the next one gives
+   the step. Grep the scope for `(Python|[Tt]he language)
+   (supplies|provides|gives|delivers|does)`, `automatically`,
+   `for you`, and `on your behalf`. The activate skill lists the
+   repairs and the keeps.
 8. `bruce-edit-apply`: the Rules section of `bruce_edit_db.md`.
 9. `elements-of-style:writing-clearly-and-concisely`: Strunk's rules,
    mostly needless words and emphatic words at the end.
@@ -1162,7 +1170,10 @@ iterable", which `twice_iterable()` breaks.
    could"`, with a phrase quoted inside the value
    (`ARGS='--only "has no"'`).
 4. Read `git diff Chapters/`: a changed `#:` marker means an edit
-   strayed into code.
+   strayed into code. Grep `tools/data/index_terms.toml` for the
+   phrases the pass removed: an index entry can match on a sentence's
+   wording, and no gate reports a lost match ("Python builds
+   iterators" and "automatically a namespace", 2026-12-17).
 5. When the pass added a link to another chapter, or reworded a
    sentence that holds one, run `uv run tip self-reference-report`.
    `tip verify-ch` passes a new link that no verdict has judged,

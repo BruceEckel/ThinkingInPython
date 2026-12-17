@@ -508,7 +508,7 @@ The traceback reports the cause when one exists,
 so the context stays in its attribute and out of the report.
 
 `__context__` answers "what was the `except` block handling when `raise` ran,"
-and Python fills in that attribute automatically.
+and the `raise` statement fills in that attribute.
 `__cause__` answers "what do you, the author, say explains this,"
 and the `from` clause fills that one in.
 `from None` leaves `__cause__` as `None` and sets `__suppress_context__`,

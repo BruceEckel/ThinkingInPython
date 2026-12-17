@@ -1174,13 +1174,13 @@ To prevent collisions, the programmer chose distinct names.
 Collisions were often silent, producing hidden bugs,
 and third-party libraries made the problem worse.
 The solution divided names among separate namespaces.
-In Python, every module is automatically a namespace.
+In Python, every module is a namespace.
 The practice is so settled that Tim Peters' Zen of Python celebrates it:
 <!-- vale House.EmDash = NO -->
 "Namespaces are one honking great idea -- let's do more of those!"
 <!-- vale House.EmDash = YES -->
-Programmers stopped auditing their imports for name collisions.
-The language does the bookkeeping.
+Programmers stopped auditing their imports for name collisions,
+because two modules can define the same name without a conflict.
 
 The same pattern repeats across the field.
 Version control gives every state of the code a name to which you can return,

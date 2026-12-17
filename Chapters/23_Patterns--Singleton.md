@@ -5,10 +5,10 @@
 > A *Singleton* creates that one instance and shares it.
 
 The classic form is a class that refuses a second instance.
-Before writing one, ask whether the language solves the problem for you,
+Before writing one, ask whether a language feature solves the problem,
 the question [When a Pattern Dissolves](21_Patterns--Design_Patterns.md#when-a-pattern-dissolves)
 poses for every pattern.
-For *Singleton*, the language has an answer.
+For *Singleton*, that feature is the module.
 
 ## A Module Is Already a Singleton
 
@@ -804,8 +804,7 @@ since either gives you one instance and leaves construction alone.
 Use the lightest tool that fits:
 
 - For almost everything, use a module with module-level state.
-  It is the default Python singleton,
-  which the import system builds and caches for you.
+  It is the default Python singleton, which the import system builds and caches.
 - If you want a class, hide construction behind a cached factory (`@cache`),
   or override `__new__()` as `singleton_class_variable.py` does.
   Both create the instance on the first call, so both have the first-call race.

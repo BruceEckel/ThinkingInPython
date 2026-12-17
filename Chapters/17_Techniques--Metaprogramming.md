@@ -457,7 +457,7 @@ because the class comes from a `type()` call rather than a `class` statement in 
 
 Often a base class needs to keep track of its subclasses.
 Tracking subclasses is the textbook justification for a metaclass.
-Python calls `__init_subclass__()` automatically for every new subclass,
+Python calls `__init_subclass__()` for every new subclass,
 so a base class can register its subclasses in a few lines.
 Here, each base class tracks its "leaf" subclasses (those with no subclasses),
 using `__init_subclass__()` instead of a metaclass:
@@ -923,13 +923,12 @@ Telling a class attribute its name is another job that once needed a metaclass.
 In `x = Field()` below, `Field()` runs before the assignment,
 so `Field`'s constructor finishes before Python binds the name `x`,
 too early to learn it.
-Python delivers that name automatically.
 When a `class` body finishes executing,
 Python calls `__set_name__(owner, name)` on every class attribute that defines it,
 descriptor or otherwise.
 The call passes the freshly created class as `owner` and the attribute's name as `name`.
 `Field` pairs `__set_name__()` with `__get__()` and `__set__()`,
-the descriptor protocol, and uses the delivered name to build its storage key.
+the descriptor protocol, and uses the name to build its storage key.
 A `print()` at the top of each method traces the descriptor's whole life,
 from naming at class creation through every read and write:
 

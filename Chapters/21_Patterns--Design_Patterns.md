@@ -158,7 +158,7 @@ shows that a Python module already is one.].
 [*Iterator*](22_Patterns--Iterators.md#the-pattern-that-disappeared)
 is the clear case.
 It was implicit in the `for` loop from the start,
-and Python 2.2 made it a protocol whose methods the `for` loop calls on your behalf.
+and Python 2.2 made it a protocol whose methods the `for` loop calls.
 More often the language had the piece all along,
 and the pattern came from a language that didn't.
 [*Strategy*](27_Patterns--Function_Objects.md#strategy-choosing-the-algorithm-at-runtime)
@@ -563,7 +563,7 @@ Most of the chapters ahead take a pattern,
 or a family of patterns that share a structure, and ask three questions of it.
 What changes and what stays the same?
 That describes the problem the pattern exists to solve.
-How much of the answer does Python supply on its own?
+How much of the answer is a language feature or a standard-library tool?
 That decides how much remains for you to write.
 What remains after you subtract Python's share?
 That remainder is the part to learn,
@@ -597,7 +597,7 @@ Try each exercise before opening its [solution](../Solutions/21_Patterns--Design
     and which parts you edited.
 2.  Take a pattern you know from another language and list its parts:
     the classes, the interfaces, and the methods its usual form requires.
-    Cross out every part Python supplies for you.
+    Cross out every part that a Python feature replaces.
     Describe what remains in one sentence.
 3.  Apply *Subtraction* to a design of your own.
     Remove one class, one interface, or one level of inheritance,

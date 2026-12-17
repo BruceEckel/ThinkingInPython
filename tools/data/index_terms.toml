@@ -1115,7 +1115,7 @@ match = ["re:(?<=\\*)iterable(?=\\*)", "re:(?<=\\*)iterables(?=\\*)", "re:(?<=[ 
 [[entry]]
 term = "iterator"
 kind = "concept"
-match = ["re:(?<=\\*)(?-i:iterators?)(?=\\*)", "re:(?-i:Python builds iterators)", "re:(?m)^Sharing an Iterator Between Threads$"]
+match = ["re:(?<=\\*)(?-i:iterators?)(?=\\*)", "re:(?-i:follows the \\*iterator protocol)", "re:(?m)^Sharing an Iterator Between Threads$"]
 
 [[entry]]
 term = "Iterator pattern"
@@ -1409,7 +1409,7 @@ under = "namespace"
 [[entry]]
 term = "against name collisions"
 kind = "concept"
-match = ["re:global namespace", "re:separate namespaces", "re:automatically a namespace", "re:single-instance namespace", "re:clean namespace"]
+match = ["re:global namespace", "re:separate namespaces", "re:every module is a namespace", "re:single-instance namespace", "re:clean namespace"]
 under = "namespace"
 
 [[entry]]

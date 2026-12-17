@@ -557,7 +557,7 @@ then validating it at construction makes it legal for its lifetime.
 
 If you make `Stars` a frozen data class,
 you can guarantee that every `Stars` object is legal.
-The generated `__init__()` calls `__post_init__()` automatically:
+The generated `__init__()` calls `__post_init__()`:
 
 ```python
 # stars.py

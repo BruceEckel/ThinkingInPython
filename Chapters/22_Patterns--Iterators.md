@@ -10,8 +10,7 @@ It asks only for the next item.
 calls this approach designing the communication, not the parts.
 The caller states what it needs and leaves the container's type unnamed.
 
-Python builds iterators into the language.
-Any object that follows the *iterator protocol* works with `for`,
+In Python, any object that follows the *iterator protocol* works with `for`,
 comprehensions, `sum()`, `sorted()`, unpacking,
 and every function that takes an iterable.
 
@@ -809,7 +808,7 @@ It names them `First()`, `Next()`, `IsDone()`, and `CurrentItem()`.
 Nothing in the chapter so far looks like that.
 Those four methods [dissolved](21_Patterns--Design_Patterns.md#when-a-pattern-dissolves)
 into two: `__iter__()` and `__next__()`.
-The language calls both on your behalf.
+A `for` loop calls both.
 
 ### `first()` and `current_item()` Rebuild the List
 
@@ -907,7 +906,7 @@ so a second call reports the same answer as the first.
 Python puts that test inside `__next__()`,
 so finding out whether the iterator has finished means requesting the next item.
 `__next__()` reports the end by raising `StopIteration`,
-which the `for` loop absorbs on your behalf.
+which a `for` loop catches.
 You can catch that exception yourself,
 or hand `next()` a default to return at the end.
 Either way, the call that tests for the end consumes an item,

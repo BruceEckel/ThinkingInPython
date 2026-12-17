@@ -192,7 +192,7 @@ the same object now bound to `add`, and `wraps` has set its `__name__` to `add`.
 
 `wraps` also sets `__wrapped__` on the wrapper, pointing at the original.
 A call to `add.__wrapped__(2, 3)` runs the original `add` and bypasses the tracing.
-`inspect.signature()` follows the `__wrapped__` chain automatically.
+`inspect.signature()` follows the `__wrapped__` chain.
 
 The tests verify two things: the wrapper reports the original function's name,
 and it still returns the original result:

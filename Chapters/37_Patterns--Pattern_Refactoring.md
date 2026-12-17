@@ -33,7 +33,7 @@ To sort the pile, you must recover the type of each piece.
 
 In the `Trash` hierarchy, each material class declares a per-pound `value`.
 The base class keeps a `registry` of its subclasses,
-which `__init_subclass__()` fills automatically.
+which `__init_subclass__()` fills.
 The base class's `create()` method is the [dictionary factory](26_Patterns--Factory.md#the-pythonic-factory-a-dictionary).
 
 ```python
@@ -92,7 +92,7 @@ a classmethod, so the `@classmethod` decorator is optional.
 The method's first parameter is the new subclass.
 `__init_subclass__()` runs once per subclass,
 immediately after Python creates that subclass,
-so each one can register itself in `Trash.registry` automatically.
+so each one can register itself in `Trash.registry`.
 
 `create()` is a class method reading `cls.registry`.
 [Factory](26_Patterns--Factory.md#hazards-of-self-registration)

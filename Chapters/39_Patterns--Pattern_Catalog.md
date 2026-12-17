@@ -268,11 +268,11 @@ which uses the operating system's I/O completion ports.
 
 Several entries above are in the catalog because the literature documents them,
 not because you need to write them.
-For each of them, Python provides a language feature or a standard-library tool in place of the classes the pattern describes.
+For each of them, a language feature or a standard-library tool replaces the classes the pattern describes.
 
-| Pattern | What Python gives you instead |
+| Pattern | Python form |
 |---------|------------------------------|
-| [*Iterator*](22_Patterns--Iterators.md#the-pattern-that-disappeared) | The iteration protocol, called for you by `for` |
+| [*Iterator*](22_Patterns--Iterators.md#the-pattern-that-disappeared) | The iteration protocol, whose methods `for` calls |
 | [*Singleton*](23_Patterns--Singleton.md#a-module-is-already-a-singleton) | A module, imported once and cached |
 | [*Factory Method*](26_Patterns--Factory.md#the-pythonic-factory-a-dictionary) | A dictionary of classes, since a class is an object |
 | [*Prototype*](26_Patterns--Factory.md#prototype) | `copy.deepcopy()` and `copy.replace()` |
@@ -284,6 +284,7 @@ For each of them, Python provides a language feature or a standard-library tool 
 
 Each link leads to the section that shows the Python form of its pattern.
 
-Python supplies each pattern's structure, but the pattern's intent remains.
+The Python form replaces a pattern's structure,
+but the pattern's intent remains.
 You still choose which algorithm to pass, which action to save for later,
 or which values to share.

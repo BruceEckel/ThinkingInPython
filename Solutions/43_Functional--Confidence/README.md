@@ -388,7 +388,7 @@ are lowercase without being the lowercase of anything.
 `"ß".upper()` is `"SS"`, two characters.
 Lowering `"SS"` gives `"ss"`, which differs from `"ß"`.
 
-For case-insensitive comparison Python provides `str.casefold()` rather than `str.lower()`.
+For case-insensitive comparison, use `str.casefold()` rather than `str.lower()`.
 `casefold()` maps `µ` to the Greek `μ` and `ß` to `"ss"`,
 the results of their round trips,
 so `s.upper().casefold() == s.casefold()` holds for both characters.

@@ -167,7 +167,7 @@ Chapters/47_Effects--Stateless_in_Practice.md	two runs	The two runs differ in th
 Solutions/04_Foundations--Control_Flow/README.md	The `except` clause	The `except` clause specifies `ValueError`, so the `TypeError` propagates past it.	exercise_4.py
 Solutions/04_Foundations--Control_Flow/README.md	The `finally` block	The `finally` block still runs, since `finally` runs whether or not an exception is propagating.	exercise_4.py
 Solutions/04_Foundations--Control_Flow/README.md	The second `2`	The second `2` shifts down into slot 0, which the loop has passed, so the next iteration looks at position 1 and finds `1`.	exercise_9.py
-Solutions/04_Foundations--Control_Flow/README.md	the `except` block	`__context__` answers "what was the `except` block handling when `raise` ran," and Python fills in that attribute automatically.	exercise_7.py
+Solutions/04_Foundations--Control_Flow/README.md	the `except` block	`__context__` answers "what was the `except` block handling when `raise` ran," and the `raise` statement fills in that attribute.	exercise_7.py
 Solutions/04_Foundations--Control_Flow/README.md	the `except` clause	The `else` clause runs only when the `try` block finishes without an exception, so the `TypeError` bypasses the `else` clause as well as the `except` clause.	exercise_4.py
 Solutions/04_Foundations--Control_Flow/README.md	the `try` block	The `else` clause runs only when the `try` block finishes without an exception, so the `TypeError` bypasses the `else` clause as well as the `except` clause.	exercise_4.py
 Solutions/05_Foundations--Functions/README.md	the first call	A tuple has no `append()`, so the first call that omits `target` raises an `AttributeError`.	exercise_1.py
