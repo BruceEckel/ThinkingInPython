@@ -33,7 +33,7 @@ What I checked:
 
 `tip verify-ch CH=46` and `tip verify-ch CH=44` pass 28 of 28, and
 `tip prose CH=46` and `CH=44` show no new hit after the keeps below were
-read and accepted. The whole-book `tip verify` was not run.
+read and accepted. The whole-book `tip verify` passes.
 
 ## Applied directly
 
