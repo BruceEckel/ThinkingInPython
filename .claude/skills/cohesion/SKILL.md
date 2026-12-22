@@ -353,7 +353,12 @@ and it becomes part of every future pass.
   that section's word.
   Keep a word for a different state ("a half-spent generator", one
   partly consumed).
-  R77 in `bruce_edit_db.md`, sighting 3.
+  The verb for the act has a taught form too (2026-12-21, chapter
+  46, in a pass Bruce asked for; the reading is Claude's): "because
+  it is a generator, and driving a generator consumes it:" stood
+  above a walkthrough that says "The `run()` at `[1]` exhausts the
+  generator", and became "and one `run()` exhausts a generator:".
+  R77 in `bruce_edit_db.md`, sightings 3 and 5.
 - **Two paragraphs that make one point between them.**
   Chapter 45's "Half a Coroutine by Design" opened with a paragraph
   that recalled a premise ("The chapter's opening treats a function's

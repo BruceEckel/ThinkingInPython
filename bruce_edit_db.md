@@ -5120,7 +5120,7 @@ and it evaluates to the coroutine's return value."
 **Keep when.** The likeness is partial and the difference would need
 a paragraph, or the taught section is in a later chapter.
 
-**Sightings.** 4, three chapters. Promoted by Bruce 2026-12-12 (his
+**Sightings.** 5, four chapters. Promoted by Bruce 2026-12-12 (his
 "do the suggestions"); was C79, whose other four sightings are R76.
 The second sighting is Claude's reading, reported to Bruce the same
 day.
@@ -5186,6 +5186,26 @@ day.
   - "A half-spent generator" became "a half-spent iterator" and keeps
     its word, for a state between new and exhausted.
   - Left: "a spent Effect", twice in Solutions 46.
+- `46_Effects--Stateless` 2026-12-21, in the super-prose pass Bruce
+  asked for (the reading is Claude's), the sites the last two
+  sightings left, and a second verb for the act:
+  - Solutions 46, exercise 8: "shows a spent Effect returning `None`"
+    -> "an exhausted Effect"; "for a spent Effect" -> "for an
+    exhausted Effect"; "Resuming a finished generator raises
+    `StopIteration`" -> "an exhausted generator"; "a generator, which
+    `run()` consumes once" -> "which one `run()` exhausts".
+  - The chapter's own section: "because it is a generator, and
+    driving a generator consumes it:" -> "and one `run()` exhausts a
+    generator:". The walkthrough under that listing says "The `run()`
+    at `[1]` exhausts the generator", so the lead-in and the
+    walkthrough had two verbs for one act.
+  - The verb is found the way the adjective is: for each verb the
+    scope gives the act that ends an object's use (consumes, spends,
+    uses up, drains), write the verb of the section that taught the
+    state.
+  - A grep of both trees for `spent` in this sense now finds chapter
+    15's "a spent manager", a context manager, and chapter 22's "a
+    half-spent iterator".
 
 **Home.** `cohesion` (Accrued patterns) | `super-prose` pass 4 | this
 file. No tool lists the shape: for each sentence that describes a
@@ -9332,6 +9352,42 @@ promotion:
   new test has no loop. -> "the code that runs such a conversation". A
   listing added to a chapter goes through the term list, as a repair
   does.
+
+3, `46_Effects--Stateless` 2026-12-21, in the super-prose pass Bruce
+asked for, at its last step, the read of the chapter against itself
+(the readings are Claude's, not counted toward promotion). The place
+that disproved each sentence follows it:
+- "Every Effect in this chapter is such a generator." Cut. It has the
+  shape of sighting 1's scale note, an "every" with "in this
+  chapter". The listing `success_effect.py`, 100 lines on, prints a
+  `SuccessEffect`, and An Effect Runs Once says "`success()` returns a
+  `SuccessEffect` instead of a generator object". The chapter's two
+  other claims of that shape held: no listing makes a request with a
+  bare `yield`, and no listing defines an Ability.
+- "Dependencies are one half of the `Effect` type. The other half is
+  failure." -> "The Ability channel is one half of an Effect's yield
+  channel. The other half is the error channel." The opening gives
+  `Effect` three type parameters, and it says of `A` and `E` that
+  "Both are parts of the Effect's yield channel".
+- "the type checker rejects a `run()` call whose Effect still declares
+  an Ability" -> "still declares a `Need`". The sentence above the
+  list says the Effect passed to `run()` "can still declare `Async`",
+  and Waiting on a Coroutine says "`Async` is an Ability".
+- "A bare `supply(recorder)` answers `Need[Recorder]`" -> "To the type
+  checker, a bare `supply(recorder)` answers `Need[Recorder]`". The
+  next sentence says that at runtime `supply()` matches the request
+  with `isinstance()`, which accepts `recorder` for a `Need[Console]`.
+- Two of the pass's own repairs failed the term list, and a reread of
+  the committed diff found them (`520a46c6`, repaired in the next
+  commit). "so today the inheritance has one effect:" put a lowercase
+  "effect" in a chapter where the word is otherwise the term or "side
+  effect" -> "has one consequence:". In Solutions 46, "so
+  `all_handled()`'s return type is a bare `str`" stood nine lines
+  under "`all_handled()`'s return type" said of `Success[str]` ->
+  "`all_handled()`'s return channel carries a bare `str`", the noun
+  of the sentence between them ("They differ in the return channel").
+  For a chapter in the Effects Part, the term list includes "effect"
+  in lowercase, and a Solutions file is read with its chapter.
 
 **Home.** super-prose (the reader's read, its last part, and pass 6) |
 ambiguity (Accrued shapes) | this file.

@@ -941,8 +941,8 @@ and the inheritance satisfies the runtime check.
 Through the inheritance,
 `Recorder` also receives every method `Console` gains later.
 `Recorder` overrides everything it inherits from `Console`,
-so today the inheritance has one effect: a `Recorder` counts as a `Console`,
-for the type checker and for `isinstance()`.
+so today the inheritance has one consequence:
+a `Recorder` counts as a `Console`, for the type checker and for `isinstance()`.
 If you add a `read_line()` method to `Console` tomorrow,
 `Recorder` inherits the real one,
 so a test meant to record performs live console I/O.
@@ -1090,7 +1090,7 @@ Here Stateless lacks a check that ZIO performs.
 ZIO reports two implementations of one requirement as a compile-time error naming both candidates,
 because its `provide` resolves the dependency graph during compilation.
 `supply()` resolves each request at runtime by scanning its arguments.
-It accepts two implementations of one Ability and answers each request with the first one in the argument list.
+It accepts two implementations of one Ability and answers each request with the implementation that comes first in the argument list.
 Give Abilities distinct method names when that ambiguity is possible,
 and supply one implementation per Ability.
 
@@ -1098,7 +1098,7 @@ and supply one implementation per Ability.
 
 Two instances in one `supply()` call take precedence in argument order.
 Two `supply()` calls have an order of their own.
-A handler answers each request that one of its instances satisfies and re-yields every other request to the next handler out.
+A handler answers each request that matches one of its instances and re-yields every other request to the next handler out.
 A second `supply()` wrapped around the first answers the requests the inner one re-yields.
 `answering_proxy.py` in [Generators](45_Effects--Generators.md#a-generator-in-the-middle)
 shows that mechanism written out as a generator function:

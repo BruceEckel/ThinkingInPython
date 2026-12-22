@@ -375,7 +375,10 @@ each pass hands the next one less to do.
    for each word the scope gives an object's state after use
    (`spent`, `used up`, `consumed`, `drained`, `finished`), open the
    section the sentence links, or the chapter that taught the state,
-   and write that section's word. A form the
+   and write that section's word. The verb for the act goes with the
+   word for the state ("driving a generator consumes it:" -> "one
+   `run()` exhausts a generator:", above a walkthrough that says
+   "exhausts the generator", R77 sighting 5). A form the
    definition above did not lead the reader to expect gets its
    reason beside it ("why isn't it just `Console`?"), never a
    sentence that reads the form aloud (R47) or a link to a later
@@ -1139,6 +1142,14 @@ test each item against the whole chapter, later listings included:
   A listing added to the chapter goes through this list too. Chapter
   45 defined a driver as "the loop that runs such a conversation"
   until a test with no loop became one (C119 sighting 2).
+  In the Effects Part a lowercase "effect" is on the list ("the
+  inheritance has one effect:" -> "has one consequence:", in a
+  chapter whose other lowercase uses are "side effect"), and the
+  chapter's Solutions file is read with it ("`all_handled()`'s
+  return type is a bare `str`", nine lines under "`all_handled()`'s
+  return type" for `Success[str]` -> "return channel carries a bare
+  `str`", C119 sighting 3). Both were repairs of the pass that found
+  them, so the pass's own diff is read against this list too.
 - Every claim with "every", "no", "nothing", or "any", and every
   reason after "because". Which listing breaks it? ("Nothing in this
   chapter looks like that", above the listing that defines the four

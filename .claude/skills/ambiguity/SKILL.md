@@ -676,3 +676,18 @@ Shapes Bruce flags that the catalog above did not name, dated, with the sentence
   2026-12-17: "the *driver* (the loop that runs such a conversation)"
   -> "the code", when a test with no loop became a driver).
   C119 in `bruce_edit_db.md`.
+- 2026-12-21, chapter 46 and its Solutions file: two repairs of a
+  super-prose pass gave a word of the Part a second sense (found in
+  a reread of the pass's own diff; the reading is Claude's).
+  "so today the inheritance has one effect:" used "effect" for a
+  consequence, in a chapter where every other lowercase use is "side
+  effect" and the capital form is the term. -> "has one
+  consequence:".
+  "so `all_handled()`'s return type is a bare `str`" stood nine lines
+  under "`all_handled()`'s return type" said of `Success[str]`, the
+  type of the generator. -> "`all_handled()`'s return channel carries
+  a bare `str`", with the noun of the sentence between the two.
+  In an Effects chapter, grep each new sentence for a lowercase
+  `effect` and for `return type`, and say which type is meant: the
+  function's annotation, or the `R` inside it.
+  C119 in `bruce_edit_db.md`, sighting 3.

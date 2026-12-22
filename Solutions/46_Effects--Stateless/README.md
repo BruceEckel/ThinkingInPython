@@ -349,7 +349,7 @@ They differ in the return channel: `str` for `all_handled()`,
 The difference is which function consumes each caught error.
 The `match` in `all_handled()` has a `case` for each of the three types,
 and each of those cases returns a `str`,
-so `all_handled()`'s return type is a bare `str`.
+so `all_handled()`'s return channel carries a bare `str`.
 The type checker accepts the `assert_never()` under `case _` because those three cover every type in `value`'s annotation.
 
 **Pass the remaining error up.**
@@ -1293,16 +1293,16 @@ widening `announce()`'s error parameter from `KeyError` to `KeyError | ValueErro
 
 The listing annotates `line` and `value` by choice,
 not because the type checker requires it.
-The type checker infers the type of each `yield from` expression from the return type that its `@throws` function declares:
-`int` for `score()` and `str` for `format_score()`.
-When you write that type on the variable,
+The type checker infers `value`'s type from the `int` that `score()` declares as its return type,
+and `line`'s type from the `str` that `format_score()` declares.
+When you write the type on the variable,
 the type checker compares its inference with your annotation.
 
 **Let `run()` raise each failure.**
 `Cyd` has a score, so the lookup succeeds and `format_score()` fails.
 `Dana` is missing from `SCORES`,
 so the lookup fails and the Effect ends before it calls `format_score()`.
-In both cases `announce()`'s `yield from` relays the error value unchanged,
+In both cases a `yield from` in `announce()` relays the error value unchanged,
 and the `supply()` handler passes that value outward to the driver.
 `run()` is the first code to act on the error,
 and it raises the error as an ordinary exception.

@@ -751,7 +751,7 @@ Chapters/46_Effects--Stateless.md	[BOUND] CODE is the one decorator that gives a
 Chapters/46_Effects--Stateless.md	[BOUND] CODE is the only CODE here
 Chapters/46_Effects--Stateless.md	[BOUND] CODE is the only extra call in that test
 Chapters/46_Effects--Stateless.md	[BOUND] CODE likewise leaves the body alone, but it specifies the exception types it lifts and puts them in the signature rather than in a returned wrapper
-Chapters/46_Effects--Stateless.md	[BOUND] CODE overrides everything it inherits from CODE, so today the inheritance has one effect
+Chapters/46_Effects--Stateless.md	[BOUND] CODE overrides everything it inherits from CODE, so today the inheritance has one consequence
 Chapters/46_Effects--Stateless.md	[BOUND] CODE produces the same static type as CODE, but the type checker checks the two calls differently
 Chapters/46_Effects--Stateless.md	[BOUND] CODE supplies two Abilities at one call site
 Chapters/46_Effects--Stateless.md	[BOUND] Each of the next three functions has one Effect, a different kind in each
