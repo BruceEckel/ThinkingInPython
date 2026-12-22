@@ -680,8 +680,8 @@ Chapters/45_Effects--Generators.md	[TWO] Coroutines, he writes, are "subroutines
 Chapters/45_Effects--Generators.md	[TWO] Explain why a driver must prime with CODE rather than CODE, given that the two are equivalent at runtime.
 Chapters/46_Effects--Stateless.md	[ADD] An CODE function's callers must also be CODE, all the way to CODE. | after: Effects propagate the way CODE does.
 Chapters/46_Effects--Stateless.md	[ADD] An Effect written as a bare statement is a discarded value there too. | after: ZIO allows the same mistake for the same reason.
-Chapters/46_Effects--Stateless.md	[ADD] CODE likewise leaves the body alone, but it specifies the exception types it lifts and puts them in the signature rather than in a returned wrapper. | after: For CODE, you either rewrite the body to return an CODE or an CODE, or wrap the function in CODE, which turns every exception into an CODE.
-Chapters/46_Effects--Stateless.md	[ADD] Nothing awaits the coroutine, so the program also prints a CODE to standard error. | after: CODE builds the CODE coroutine and hands it to CODE, which raises a CODE because a loop is already running.
+Chapters/46_Effects--Stateless.md	[ADD] CODE likewise leaves the body alone, but it specifies the exception types it lifts and puts them in the signature rather than in a returned wrapper. | after: For CODE, you either rewrite the body to return an CODE or an CODE, or wrap the function in CODE, which turns every ordinary exception into an CODE.
+Chapters/46_Effects--Stateless.md	[ADD] Nothing awaits the coroutine, so the program also prints a CODE to standard error. | after: CODE builds the CODE coroutine and hands it to CODE, which raises a CODE because an event loop is running.
 Chapters/46_Effects--Stateless.md	[ADD] Stateless has CODE and CODE too, but each takes a schedule and returns a decorator of type CODE. | after: In ZIO, CODE repeats the Effect that CODE describes.
 Chapters/46_Effects--Stateless.md	[CAN] A function handed a CODE can receive a recorder in a test, a terminal in production, and a scripted one in a demo.
 Chapters/46_Effects--Stateless.md	[CAN] CODE creates a delayed binding, so different runs can bind different implementations.
@@ -1063,9 +1063,8 @@ Solutions/46_Effects--Stateless/README.md	[CAUS] makes CODE print: your handler,
 Solutions/46_Effects--Stateless/README.md	[SAME+NEW] call: Supplying a real CODE is the same call with CODE in place of CODE, and the session reads:
 Solutions/46_Effects--Stateless/README.md	[SAME+NEW] choice: A caller can supply a CODE, which ends the requirement, or declare CODE in its own return type, which puts the same choice to its callers.
 Solutions/46_Effects--Stateless/README.md	[SAME+NEW] function: ** CODE is the same function, character for character, with either object supplied.
-Solutions/46_Effects--Stateless/README.md	[SAME+NEW] reasoning: The same reasoning explains CODE and CODE.
+Solutions/46_Effects--Stateless/README.md	[SAME+NEW] reasoning: The same reasoning explains CODE, which needs a fresh Effect for each repetition.
 Solutions/46_Effects--Stateless/README.md	[SAME+NEW] work: Retrying means running the same work more than once.
-Solutions/46_Effects--Stateless/README.md	[TWO] So CODE gives the same result for a spent Effect as for one that succeeds and returns CODE.
 Solutions/46_Effects--Stateless/README.md	[TWO] When the body raises a CODE, CODE catches the exception and yields it as a value instead of letting it propagate up the stack.
 Solutions/47_Effects--Stateless_in_Practice/README.md	[CAN] A caller that takes a CODE can no longer assemble a mismatched set by accident, because it receives a whole cast, with the actors chosen inside it.
 Solutions/47_Effects--Stateless_in_Practice/README.md	[CAN] A feed that is offline on one attempt can be online on the next, so another attempt can succeed.

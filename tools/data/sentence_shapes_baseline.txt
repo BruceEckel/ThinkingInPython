@@ -33,7 +33,6 @@ Chapters/45_Effects--Generators.md	[PRT] Because each CODE hands a result back t
 Chapters/45_Effects--Generators.md	[PRT] Each CODE passes the CODE up and the CODE down unchanged, so the trace repeats the three request lines of CODE before the new one.
 Chapters/46_Effects--Stateless.md	[COLON+AND] The easiest things to forget about a function are its Effects: how it changes its environment, what it needs from its environment, and how it can fail.
 Chapters/46_Effects--Stateless.md	[IMP] Then define a second dependency class and request it too, and report which requests your handler answered at runtime and which ones the type checker believes it answered.
-Chapters/46_Effects--Stateless.md	[PRT] A handler answers the Abilities CODE gives it and re-yields the rest to the next handler out.
 Chapters/47_Effects--Stateless_in_Practice.md	[IMP] Explain what the types claim, what the run does, and which line restores the guarantee.
 Chapters/47_Effects--Stateless_in_Practice.md	[PRT] If you leave the CODE out, the type checker rejects the CODE call.
 Chapters/47_Effects--Stateless_in_Practice.md	[PRT] If you leave the annotation off, CODE raises a CODE at the point of decoration, since that annotation specifies the type a request must match.

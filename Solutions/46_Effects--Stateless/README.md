@@ -220,7 +220,7 @@ The body of `greet_all()` was correct before the fix.
 Its signature described a pure function.
 
 The new annotation changes what `greet_all()`'s callers must declare.
-Before the fix, a caller could hand `greet_all()` to `run()` with no environment:
+Before the fix, the type checker accepted a caller that handed `greet_all()` to `run()` with no environment:
 `run(greet_all(names))`.
 Now every caller has two options, the same two `greet()`'s callers have.
 A caller can supply a `Console`, which ends the requirement,
@@ -347,8 +347,9 @@ They differ in the return channel: `str` for `all_handled()`,
 
 **Consume every caught error.**
 The difference is which function consumes each caught error.
-The `match` in `all_handled()` has a `case` for each of the three types and returns a `str` from it,
-so no error remains in its return type.
+The `match` in `all_handled()` has a `case` for each of the three types,
+and each of those cases returns a `str`,
+so `all_handled()`'s return type is a bare `str`.
 The type checker accepts the `assert_never()` under `case _` because those three cover every type in `value`'s annotation.
 
 **Pass the remaining error up.**
@@ -364,8 +365,8 @@ A caller needing a bare `str` has one case left to handle.
 Both functions have handled every error `read_score()` declares.
 `all_handled()` turns each error it catches into a `str`.
 The wrapped `one_unhandled()` returns the `ValueError` as `catch()` caught it.
-`catch()` turns a failure into a value,
-and a `match` turns that value into a result.
+`catch()` turns an error into a value,
+and a `match` turns that value into a `str`.
 Skipping the `match` leaves the caught error in the return type.
 
 Before you move on, name what separates your attempt from this one:
@@ -596,7 +597,7 @@ applied to a test.
 `holds()` declares two requirements and leaves the instances to `supply()`,
 so every combination of instances is a valid environment for it.
 The `parametrize` table is a list of environments,
-and the test body is the driver that runs the Effect in each one.
+and the test body runs the Effect in each one.
 Six rows share one assertion.
 A version that constructs its own `Material` inside `holds()` needs three copies of the function,
 one per material.
@@ -910,7 +911,7 @@ a different design, a detail, or an equivalent alternative.
 <summary>Where to look</summary>
 
 [An Effect Runs Once](../../Chapters/46_Effects--Stateless.md#an-effect-runs-once)
-shows a spent Effect returning `None` when you run it again.
+shows an exhausted Effect returning `None` when you run it again.
 Store the Effects in one dictionary and functions that build them in another,
 then run each twice.
 `retry()` starts the work over after a failure,
@@ -1003,13 +1004,13 @@ and `run()` returns `None` for each entry.
 Each Effect in `built` is a generator, and a generator runs once.
 The exceptions are a `success()` Effect, which gives every `run()` its value,
 and a `memoize()` Effect, which hands a second `run()` its cached result.
-Resuming a finished generator raises `StopIteration` immediately,
+Resuming an exhausted generator raises `StopIteration` immediately,
 with `None` as its value, and `run()` returns that value.
-So `run()` gives the same result for a spent Effect as for one that succeeds and returns `None`.
+So `run()` gives the same result for an exhausted Effect as for one that succeeds and returns `None`.
 
 **Build a fresh Effect per run.**
-The stored value changes from a generator, which `run()` consumes once,
-to a function, which a caller can call each time it needs a fresh Effect.
+The stored value changes from a generator, which one `run()` exhausts,
+to a function, which builds a fresh Effect on every call.
 
 Because a function can build a fresh Effect again and again,
 `retry()` takes a schedule and returns a decorator of type `Callable[P, Effect[...]] -> Callable[P, Effect[...]]` rather than a function of type `Effect[...] -> Effect[...]`.
@@ -1023,12 +1024,12 @@ and the function that builds the Effect supplies one on each call.
 So `retry()` decorates the function, calls it once per attempt,
 and hands back a function that takes the decorated function's arguments.
 
-The Effect the returned function builds has a wider type.
+The returned function builds an Effect with a wider type.
 [`retry()`](../../Chapters/47_Effects--Stateless_in_Practice.md#retry-and-a-flaky-database)
 adds `Need[Time]` and `Async` for the sleeps between attempts and replaces the error with a `RetryError`.
 
 The same reasoning explains [`repeat()`](../../Chapters/47_Effects--Stateless_in_Practice.md#repeat-and-memoize),
-which builds a fresh Effect for each repetition.
+which needs a fresh Effect for each repetition.
 It also explains the mistake in storing Effects in a registry, a queue,
 or a cache.
 A stored Effect works on its first run and silently returns `None` on its second.
@@ -1135,7 +1136,7 @@ asyncio.run(main())
 **Relay the request, collect the results.**
 `report()` declares `Async`,
 and `yield from` relays each `Async` request to `report_all()`'s caller,
-so `report_all()` must declare it too.
+so `report_all()` must declare `Async` too.
 The Ability channel becomes a union such as `Need[Console] | Need[Log]` when the delegated Effects request different Abilities.
 Here every delegation is to `report()`, so the Ability channel stays `Async`.
 The return type changes, from one `str` to a `list[str]`,
@@ -1146,7 +1147,7 @@ since `report_all()` collects the results rather than relaying them.
 `asyncio.run()` raises a `RuntimeError` when called inside a running event loop,
 so calling `run()` from `main()` fails.
 `run_async()` is the same driver in coroutine form,
-so `main()` awaits it on the running loop.
+so `main()` awaits it on the running event loop.
 
 The type checker accepts both calls because both are correctly typed.
 `run()` takes an Effect and returns its result.
@@ -1292,7 +1293,8 @@ widening `announce()`'s error parameter from `KeyError` to `KeyError | ValueErro
 
 The listing annotates `line` and `value` by choice,
 not because the type checker requires it.
-`yield from` on a `@throws` function has the declared success type.
+The type checker infers the type of each `yield from` expression from the return type that its `@throws` function declares:
+`int` for `score()` and `str` for `format_score()`.
 When you write that type on the variable,
 the type checker compares its inference with your annotation.
 
@@ -1300,14 +1302,15 @@ the type checker compares its inference with your annotation.
 `Cyd` has a score, so the lookup succeeds and `format_score()` fails.
 `Dana` is missing from `SCORES`,
 so the lookup fails and the Effect ends before it calls `format_score()`.
-In both cases each `yield from` relays the error value unchanged,
-through `announce()` and the `supply()` handler, to the driver.
+In both cases `announce()`'s `yield from` relays the error value unchanged,
+and the `supply()` handler passes that value outward to the driver.
 `run()` is the first code to act on the error,
 and it raises the error as an ordinary exception.
 
 Declaring a failure is not handling it.
 The declaration says the failure can occur.
-`catch()` turns it into a value the program handles.
+To handle the failure, a program uses `catch()`,
+which turns the failure into a value.
 
 If you delete `ValueError` from the annotation, `ty` reports:
 

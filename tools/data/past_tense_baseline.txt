@@ -213,8 +213,8 @@ Chapters/45_Effects--Generators.md	[PAST] started: CODE and CODE raise a CODE fo
 Chapters/45_Effects--Generators.md	[PAST] told: Which one told you more, and what does the type checker say once you remove CODE's annotation?
 Chapters/46_Effects--Stateless.md	[PAST] annotated: CODE reads its handler's parameter annotation to decide what it answers, so a function annotated CODE and returning CODE hands back a default-constructed instance of the requested class.
 Chapters/46_Effects--Stateless.md	[PAST] came: My understanding of Effects came from work with Bill Frasure and James Ward as we created Effect Oriented Programming.
+Chapters/46_Effects--Stateless.md	[PAST] complained: People complained of the same churn in Java's checked exceptions, where an exception added three levels down meant editing every signature above it.
 Chapters/46_Effects--Stateless.md	[PAST] let: Other Effect systems let you describe the work once and decide later how many times to perform it.
-Chapters/46_Effects--Stateless.md	[PAST] made: People made the same complaint against Java's checked exceptions, where an exception added three levels down meant editing every signature above it.
 Chapters/46_Effects--Stateless.md	[PAST] measured: On Linux it measured about 35 microseconds.
 Chapters/46_Effects--Stateless.md	[PAST] measured: On Windows, CODE measured about 320 microseconds, more than four orders of magnitude above a plain function call.
 Chapters/46_Effects--Stateless.md	[PAST] provided: CODE throws a failure back into the generator, so a CODE/CODE around a CODE catches it, provided no handler and no CODE sits between CODE and that generator.
@@ -287,6 +287,7 @@ Solutions/45_Effects--Generators/README.md	[PAST] found: Under CODE a generator 
 Solutions/45_Effects--Generators/README.md	[PAST] stopped: The interview stopped after one answer, waiting at its second question, before it built a CODE, and CODE is not a CODE in any case.
 Solutions/45_Effects--Generators/README.md	[PAST] told: The type checker told you more.
 Solutions/46_Effects--Stateless/README.md	[PAST-HEADING] declared: 2. An undeclared need, declared
+Solutions/46_Effects--Stateless/README.md	[PAST] accepted: Before the fix, the type checker accepted a caller that handed CODE to CODE with no environment: CODE.
 Solutions/46_Effects--Stateless/README.md	[PAST] answered: At runtime the handler answered three requests across the two CODE calls, two for CODE and one for CODE, although CODE annotates its parameter CODE.
 Solutions/46_Effects--Stateless/README.md	[PAST] applied: That split between the table and the body is the chapter's split between an Effect and its environment, applied to a test.
 Solutions/46_Effects--Stateless/README.md	[PAST] described: Its signature described a pure function.

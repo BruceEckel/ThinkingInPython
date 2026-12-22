@@ -555,7 +555,6 @@ Chapters/45_Effects--Generators.md	never: so you can compose a conversation from
 Chapters/45_Effects--Generators.md	prints nothing: Closing CODE before its first CODE therefore prints nothing
 Chapters/46_Effects--Stateless.md	already: CODE is already CODE
 Chapters/46_Effects--Stateless.md	already: For a function that already returns an Effect
-Chapters/46_Effects--Stateless.md	already: which raises a CODE because a loop is already running
 Chapters/46_Effects--Stateless.md	captures nothing: The test captures nothing from stdout and mocks nothing
 Chapters/46_Effects--Stateless.md	contains no: CODE contains no CODE
 Chapters/46_Effects--Stateless.md	contains no: CODE is not an CODE and contains no CODE
@@ -869,7 +868,6 @@ Solutions/45_Effects--Generators/README.md	holds no: The machine holds no CODE a
 Solutions/45_Effects--Generators/README.md	only: A generator's return value arrives only on its CODE
 Solutions/45_Effects--Generators/README.md	only: put inside the CODE only the call whose CODE you mean to interpret
 Solutions/45_Effects--Generators/README.md	want: So annotate a local whenever you want the checker to verify the type of the call that produces its value
-Solutions/46_Effects--Stateless/README.md	could: a caller could hand CODE to CODE with no environment
 Solutions/46_Effects--Stateless/README.md	names the role: Each wrapper names the role this instance fills
 Solutions/46_Effects--Stateless/README.md	never: so the body never yields its CODE request
 Solutions/46_Effects--Stateless/README.md	nothing runs: Nothing Runs Yet shows that calling a generator function builds an Effect without running its body

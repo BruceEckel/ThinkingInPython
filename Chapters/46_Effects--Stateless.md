@@ -22,8 +22,6 @@ Stateless implements Effects using generators.
 - A driver that answers a generator's requests one `send()` at a time
 - `yield from`, which composes generators and evaluates to the inner generator's return value
 
-Every Effect in this chapter is such a generator.
-
 An Effect's type declares three things: the dependencies the Effect needs,
 the ways it can fail, and the result it produces.
 The Effect yields its requests for dependencies and its failures,
@@ -113,8 +111,9 @@ A `yield` in the body makes a function a generator function.
 the way an ordinary function returns a list.
 The annotation describes that returned object.
 
-In a generator function, `return value` sets the Effect's `R`.
-`return success(value)` there produces a `Success[R]` where the signature expects an `R`,
+In a generator function, the value after `return` is the Effect's result,
+of type `R`.
+`return success(value)` there makes the result a `Success[R]` where the signature expects an `R`,
 so the type checker rejects that `return`.
 
 `run()` is the Stateless library's driver,
@@ -244,8 +243,7 @@ The decorator changes the return type of `inverse()` from `float` to `Try[ZeroDi
 with `ZeroDivisionError` in the error channel.
 When the body raises a `ZeroDivisionError`,
 `@throws` catches the exception and yields it as the Effect's failure.
-The failure of `inverse(0)` reaches `run()`,
-which raises that failure as an ordinary exception.
+`run()` receives the failure of `inverse(0)` and raises it as an ordinary exception.
 
 ## Declaring a Dependency
 
@@ -336,14 +334,15 @@ so the type checker rejects `Effect[Console, KeyError, None]`.
 At runtime, the driver tells a request from a failure with `case Exception() as error`.
 A yielded value that matches `Exception` is a failure.
 Everything else is an Ability request.
-The two bounds overlap.
-A class that subclasses both satisfies each at once,
+
+The two bounds, `Ability[Any]` and `Exception`, overlap.
+A class that subclasses both satisfies each bound,
 and at runtime it counts as a failure.
 The listings here keep requests and failures in separate classes.
 
-The second type parameter is `Any`,
-which [Generators](45_Effects--Generators.md#annotating-a-generator)
-teaches you to read as the type the `yield` expression produces inside the generator.
+The second type parameter is `Any`.
+It is the `SendType` of [Generators](45_Effects--Generators.md#annotating-a-generator):
+the type a `yield` expression produces inside the generator.
 
 ### Why `yield from`
 
@@ -376,7 +375,7 @@ That is the second detail: to the type checker, `console` is a `Console`.
 
 For that reason every request in this chapter uses `yield from` rather than `yield`,
 and each custom Ability in [Abilities Are Not Special](47_Effects--Stateless_in_Practice.md#abilities-are-not-special)
-gets a small function of its own.
+gets a small function like `need()`.
 
 ## Nothing Runs Yet
 
@@ -496,7 +495,7 @@ the `Never` from the alias table.
 Handling an Ability *subtracts* it from the type.
 Here the subtraction empties the Ability channel.
 `greet()` declares one Ability and cannot fail, so `bound` returns a `Success`.
-Binding an implementation and satisfying the type checker are the same act.
+One `supply()` call binds an implementation and satisfies the type checker.
 
 ## Forgetting to Supply
 
@@ -515,8 +514,8 @@ with expected(MissingAbilityError):
 ```
 
 At runtime, `run()` raises a `MissingAbilityError` that shows the unanswered `Need`.
-The `# type: ignore` silences an earlier report.
-If you remove it, `ty` rejects the program before it runs:
+The `# type: ignore` comment silences the type checker's report.
+If you remove the comment, `ty` rejects the program before it runs:
 
 ```text
 error[invalid-argument-type]: Argument to function `run` is incorrect
@@ -540,7 +539,7 @@ The expected type in that message names `Async` and `Exception`:
   the subject of [The Error Channel](#the-error-channel).
 
 `run()` accepts an Effect whose yield channel has narrowed to those two,
-which is all that remains once you supply every other Ability.
+which are all that remain once you supply every other Ability.
 `greet("Alice")` still has `Need[Console]`, so it fails type checking.
 
 ## Swapping the Implementation
@@ -589,7 +588,7 @@ so the test reads the messages back out of `recorder` afterward.
 It tells the type checker to treat `recorder` as a `Console`,
 and at runtime it returns its argument.
 `supply()` requires `as_type()` because it reads the Ability from the static type of its argument.
-A bare `supply(recorder)` answers `Need[Recorder]`,
+To the type checker, a bare `supply(recorder)` answers `Need[Recorder]`,
 whereas `greet()` asks for `Need[Console]`.
 At runtime, `supply()` matches the request with `isinstance()`,
 which accepts `recorder` because `Recorder` derives from `Console`.
@@ -663,7 +662,7 @@ error[invalid-yield]: Yield expression type does not match annotation
 ```
 
 An annotation cannot declare a function pure while its body yields from an impure one.
-The type checker compares the annotation with what the body yields.
+The type checker compares the annotation with the type of each value the body yields.
 A body that calls the built-in `print()` performs an Effect directly.
 [That Effect stays outside the check](47_Effects--Stateless_in_Practice.md#nothing-stops-an-undeclared-effect).
 
@@ -672,8 +671,8 @@ A body that calls the built-in `print()` performs an Effect directly.
 A working program often gains an Effect late:
 a function deep in a call chain starts to write a log.
 The second exercise in [Effect Management](44_Effects--Effect_Management.md#exercises)
-makes that change to a program that passes its dependencies as parameters,
-and has you count how many of the signatures that declare the `Log` use it.
+has you make that change in a program that passes its dependencies as parameters.
+You then count how many of the signatures that declare the `Log` use it.
 Here is that change in Stateless:
 
 ```python
@@ -743,14 +742,14 @@ and wrapping that in `supply(Console())` leaves `(list[str]) -> Success[None]`.
 You can bind some Abilities near the Effect and the others at the edge.
 After each layer, the type lists the Abilities still to supply.
 
-A `type` alias normally shortens a repeated union like this one.
+A `type` alias normally shortens a repeated union such as `Need[Console] | Need[Log]`.
 Elsewhere the book writes such an alias.
 `ty` 1.4.0 reports an `invalid-yield` for an undeclared Ability when the return annotation is an alias such as `type Greeting = Depend[...]`,
 as it does for the written-out signature of `greet_all()`.
 This book still writes out Effect signatures in full,
 because the union is the information.
 Every Ability and failure a function declares stays visible at the point of use.
-Before you shorten one with an alias,
+Before you shorten a signature with an alias,
 confirm that your type checker reports an undeclared Ability in a function annotated with the alias.
 
 Without the annotation, `ty` stops checking the requests.
@@ -942,12 +941,12 @@ and the inheritance satisfies the runtime check.
 Through the inheritance,
 `Recorder` also receives every method `Console` gains later.
 `Recorder` overrides everything it inherits from `Console`,
-so today the inheritance only makes a `Recorder` count as a `Console`,
+so today the inheritance has one effect: a `Recorder` counts as a `Console`,
 for the type checker and for `isinstance()`.
 If you add a `read_line()` method to `Console` tomorrow,
 `Recorder` inherits the real one,
-and a test meant to record performs live console I/O.
-No check reports it.
+so a test meant to record performs live console I/O.
+No check reports the live I/O.
 
 ### An Interface Instead of a Base Class
 
@@ -1050,7 +1049,7 @@ so `supply(screen)` builds a `Need[Terminal]` handler again.
 
 ## When Two Implementations Match
 
-A structural check matches on method names alone,
+`isinstance()` checks a `Protocol` by method names alone,
 so it accepts every supplied object that defines `print()`.
 If you supply two of them, argument order decides which one answers the request:
 
@@ -1091,7 +1090,7 @@ Here Stateless lacks a check that ZIO performs.
 ZIO reports two implementations of one requirement as a compile-time error naming both candidates,
 because its `provide` resolves the dependency graph during compilation.
 `supply()` resolves each request at runtime by scanning its arguments.
-It accepts two implementations of one Ability and hands each request to the instance that comes first in the argument list.
+It accepts two implementations of one Ability and answers each request with the first one in the argument list.
 Give Abilities distinct method names when that ambiguity is possible,
 and supply one implementation per Ability.
 
@@ -1099,7 +1098,7 @@ and supply one implementation per Ability.
 
 Two instances in one `supply()` call take precedence in argument order.
 Two `supply()` calls have an order of their own.
-A handler answers the Abilities `supply()` gives it and re-yields the rest to the next handler out.
+A handler answers each request that one of its instances satisfies and re-yields every other request to the next handler out.
 A second `supply()` wrapped around the first answers the requests the inner one re-yields.
 `answering_proxy.py` in [Generators](45_Effects--Generators.md#a-generator-in-the-middle)
 shows that mechanism written out as a generator function:
@@ -1215,8 +1214,8 @@ because an `object` is not a `T`.
 `Any` passes as a `T`, so the values are `Any`.
 `register()`'s signature therefore states the invariant that the container's type cannot express:
 the value under key `type[T]` is a `T`.
-The signature states that invariant and leaves it unenforced.
-The type checker accepts `register(Console, 42)`, because with `T` as `object`,
+The type checker does not enforce that invariant.
+It accepts a call such as `register(Console, 42)`, because with `T` as `object`,
 both arguments fit the signature.
 
 `greet()`'s body matches `greeter.py`'s `greet()` line for line,
@@ -1279,15 +1278,16 @@ Three consequences follow:
 ### Churn in Every Signature
 
 An Ability that every caller inherits is also a drawback.
-[Adding an Ability](#retrofitting-an-effect)
-such as `Need[Log]` to a working function changes its return type and the return type of every function between it and the `supply()` call.
+When you [add an Ability](#retrofitting-an-effect)
+such as `Need[Log]` to a working function, its return type changes,
+and so does the return type of every function between it and the `supply()` call.
 With a service locator, the same change leaves every signature as it was.
 
 Type checking is the earliest practical time to discover a forgotten dependency,
 so the drawback concerns churn and coupling rather than correctness.
 A pass-through function such as `greet_all()` still declares `Need[Log]` in its type.
 Removing that Ability later changes every signature on the path a second time.
-People made the same complaint against [Java's checked exceptions](44_Effects--Effect_Management.md#catch-the-exception-you-expect),
+People complained of the same churn in [Java's checked exceptions](44_Effects--Effect_Management.md#catch-the-exception-you-expect),
 where an exception added three levels down meant editing every signature above it.
 That complaint is the reason [Effects Propagate](#effects-propagate)
 compares the propagation to `async`.
@@ -1322,7 +1322,7 @@ if __name__ == "__main__":
 Every `Depend` signature so far reads `Depend[Need[...], ...]`,
 while this one writes the Ability bare.
 One rule covers both cases: the first parameter of `Depend` holds Abilities.
-`Async` is an Ability, so it sits there bare.
+`Async` is an Ability, so the signature writes it bare.
 `Console` is an ordinary class,
 and `Need[Console]` is the Ability that asks for it.
 The first type parameter's bound is `Ability`,
@@ -1462,7 +1462,7 @@ more than four orders of magnitude above a plain function call.
 On Linux it measured about 35 microseconds.
 Each `run()` call takes that time, so you call `run()` once,
 at the outermost edge of a program.
-`test_nailer.py` starts a loop once per parametrized case,
+`test_nailer.py` starts an event loop once per parametrized case,
 which is fine for four rows and adds up over a much longer parametrized list.
 
 The event loop has a second consequence when you incorporate Stateless into an existing application.
@@ -1489,7 +1489,7 @@ asyncio.run(main())
 ```
 
 `run()` builds the `run_async()` coroutine and hands it to `asyncio.run()`,
-which raises a `RuntimeError` because a loop is already running.
+which raises a `RuntimeError` because an event loop is running.
 Nothing awaits the coroutine,
 so the program also prints a `RuntimeWarning` to standard error.
 The output above shows standard output alone, so it leaves out the warning.
@@ -1512,7 +1512,7 @@ calling `run_async()` without `await` in synchronous code,
 
 A description you can hold as a value looks like one you can run twice.
 In Stateless that description runs once, because it is a generator,
-and driving a generator consumes it:
+and one `run()` exhausts a generator:
 
 ```python
 # effect_runs_once.py
@@ -1540,7 +1540,7 @@ A second call to `bound("Alice")` builds a fresh one too.
 An Effect from `success()` can run more than once,
 because `success()` returns a `SuccessEffect` instead of a generator object.
 A `SuccessEffect`'s `send()` raises `StopIteration` carrying the value on every call,
-so a constant Effect delivers its value on every `run()` call.
+so every `run()` of that Effect returns the value.
 
 Here Stateless differs from Effect systems in other languages.
 A ZIO or Effect-TS value is an immutable description that you can interpret as often as you like,
@@ -1572,8 +1572,8 @@ Like `repeat()` and `retry()`, `memoize()` decorates the function.
 
 ## The Error Channel
 
-Dependencies are one half of the `Effect` type.
-The other half is failure.
+The Ability channel is one half of an Effect's yield channel.
+The other half is the error channel.
 
 ### Declaring a Failure with `@throws`
 
@@ -1617,7 +1617,7 @@ Like the [`Result` type](42_Functional--Error_Handling.md#a-result-type),
 The two differ in form.
 A `Result` is a wrapper the function returns at once,
 and the caller matches on it.
-A `Try` is a description that runs when something drives it,
+A `Try` is a description that a driver runs later,
 and its failure is a yielded value rather than a returned one.
 A `Result`-shaped value appears in Stateless only after [`stateless.catch()`](#turning-an-error-into-a-value),
 and there it is the bare union `int | KeyError` rather than a wrapper object.
@@ -1644,8 +1644,8 @@ print(repr(next(effect)))
 ```
 
 The body raises the exception.
-`@throws` wraps that body in an ordinary `try`/`except`,
-so the wrapper catches the `KeyError` and yields the exception object on the yield channel,
+`@throws` wraps that body in an ordinary `try`/`except`.
+The wrapper catches the `KeyError` and yields the exception object on the yield channel,
 which also carries Ability requests.
 That is why the `Effect` alias puts `A | E` in the `Generator`'s first parameter.
 Requests and failures are both values a description yields to its driver.
@@ -1713,8 +1713,8 @@ Stateless handles a declared failure with `catch()`.
 `catch()` empties the error channel the way `supply()` empties the Ability channel,
 but the two do different things with what they remove.
 `supply()` answers the Ability inside the Effect,
-so [the Ability parameter becomes `Never`](#supplying-the-dependency)
-and the result type stays as it was.
+so [the Ability parameter becomes `Never`](#supplying-the-dependency),
+while the result type stays as it was.
 `catch()` takes out the exception that `@throws` puts into the error channel and returns it as a value in the result:
 
 ```python
@@ -1853,9 +1853,9 @@ The caught error moves to the result,
 while the uncaught one remains in the error channel.
 `one_unhandled()` leaves `ValueError` in the error channel,
 so its signature must declare that failure.
-Calling it on `"Bob"` propagates that failure to the `run()` call at the program's edge,
-which raises it as an ordinary exception,
-as `error_escapes.py` does for a single error.
+When `run()` drives `one_unhandled("Bob")`,
+it receives that failure and raises it as an ordinary exception,
+as in `error_escapes.py`.
 Testing confirms each outcome:
 
 ```python
@@ -1943,7 +1943,7 @@ The two differ in their types.
 while `moved()` is a `Success`.
 Wrapping `guarded()` in a `catch()` makes its inner `except` dead code.
 `catch()` matches the yielded value before the driver gets it.
-It returns that value as the result and leaves the inner generator suspended.
+It returns that value as the result and leaves `guarded()` suspended at its `yield from`.
 
 `supply()` returns a [`Handler`](#supplying-the-dependency),
 and that `Handler` sits between `run()` and the generator.
@@ -1971,7 +1971,7 @@ pass the `KeyError` outward.
 has the same shape: `supply()` wraps a function that `run()` drives.
 Its `catch()` still works, because `catch()` matches the yielded value.
 The `except` clause in `guarded()` relies on the driver to throw the error back in,
-and the `Handler` that `supply()` puts between them passes the error outward.
+but the `Handler` that `supply()` puts between them passes the error outward.
 
 A `catch()` that names a different error type passes the `KeyError` outward as the `Handler` does.
 With `catch(ValueError)(guarded)`,
@@ -2006,7 +2006,7 @@ Its parameter is `Effect[Async, Exception, R]`,
 so the Effect you pass to it can still declare `Async` or a failure.
 The type checker and `run()` treat the two channels differently:
 
-- In `unsupplied.py`, the type checker rejects a `run()` call whose Effect still declares an Ability,
+- In `unsupplied.py`, the type checker rejects a `run()` call whose Effect still declares a `Need`,
   before the program starts.
 - In `error_escapes.py`,
   `run()` accepts an Effect that still declares a failure,
@@ -2021,7 +2021,7 @@ which Python does with or without the Effect type.
 So the two channels guarantee different things.
 You must resolve a dependency before anything runs,
 while a declared failure stays in the type until you choose where to handle it.
-The type checker compares both declarations with what the function yields.
+The type checker compares both declarations with the type of each value the function yields.
 Leaving out an Ability or a failure that a `yield from` relays is a type error.
 
 Every Ability in this chapter comes from the library.
