@@ -738,15 +738,12 @@ Chapters/45_Effects--Generators.md	[BOUND] The generator-driver pair resembles t
 Chapters/45_Effects--Generators.md	[BOUND] The one assignment CODE replaces the CODE and the CODE
 Chapters/45_Effects--Generators.md	[BOUND] Without generators, you have three ways to write such a producer in a single thread
 Chapters/45_Effects--Generators.md	[BOUND] Written as a generator function, the squasher delivers a single asterisk and the character after it with two statements in a row
-Chapters/46_Effects--Stateless.md	[BOUND] A caller now has two options
 Chapters/46_Effects--Stateless.md	[BOUND] A channel empties in one of three ways, two of which have a vocabulary of their own
 Chapters/46_Effects--Stateless.md	[BOUND] A dependency injection container often lets you register a fallback for a type that no other registration provides
 Chapters/46_Effects--Stateless.md	[BOUND] A failure leaves the error channel in one of two ways
 Chapters/46_Effects--Stateless.md	[BOUND] A structural check matches on method names alone, so it accepts every supplied object that defines CODE
 Chapters/46_Effects--Stateless.md	[BOUND] An Effect's type declares three things
-Chapters/46_Effects--Stateless.md	[BOUND] Because the one CODE runs in the driver, neither CODE nor anything that calls it needs CODE
 Chapters/46_Effects--Stateless.md	[BOUND] CODE accepts an Effect whose yield channel has narrowed to those two, which is all that remains once you supply every other Ability
-Chapters/46_Effects--Stateless.md	[BOUND] CODE binds for one execution of one Effect, so two bindings for the same type can be live at once
 Chapters/46_Effects--Stateless.md	[BOUND] CODE defines its own CODE, rather than using the one Stateless provides, to show that a dependency is an ordinary class
 Chapters/46_Effects--Stateless.md	[BOUND] CODE in CODE stores its values as CODEs, so looking up a name is the only step and CODE is the only failure
 Chapters/46_Effects--Stateless.md	[BOUND] CODE in CODE, a clock whose one method is CODE
@@ -780,6 +777,7 @@ Chapters/46_Effects--Stateless.md	[BOUND] This version changes the table row alo
 Chapters/46_Effects--Stateless.md	[BOUND] Those three parameters carry the Effect information, as the three type parameters of CODE do in Effect Management
 Chapters/46_Effects--Stateless.md	[BOUND] Those two lines do three things
 Chapters/46_Effects--Stateless.md	[BOUND] Three consequences follow
+Chapters/46_Effects--Stateless.md	[BOUND] To run CODE, a caller now has two options
 Chapters/46_Effects--Stateless.md	[BOUND] Two details in CODE matter
 Chapters/46_Effects--Stateless.md	[BOUND] Two implementations sharing one method name stay ambiguous under both CODEs, so say what the technique does and does not prevent
 Chapters/46_Effects--Stateless.md	[BOUND] Varying the environment there again changes the table row alone

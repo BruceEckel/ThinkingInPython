@@ -581,12 +581,11 @@ Chapters/46_Effects--Stateless.md	only: A CODE-shaped value appears in Stateless
 Chapters/46_Effects--Stateless.md	only: A library acts only on objects handed to it
 Chapters/46_Effects--Stateless.md	only: CODE is the only CODE here
 Chapters/46_Effects--Stateless.md	only: CODE is the only extra call in that test
-Chapters/46_Effects--Stateless.md	only: Fix the error by changing only the annotation
 Chapters/46_Effects--Stateless.md	only: Only the static type changes
 Chapters/46_Effects--Stateless.md	only: That CODE is the only CODE in CODE
 Chapters/46_Effects--Stateless.md	only: You can catch both errors or only one
 Chapters/46_Effects--Stateless.md	only: so looking up a name is the only step and CODE is the only failure
-Chapters/46_Effects--Stateless.md	provided no: provided no handler sits between CODE and that generator
+Chapters/46_Effects--Stateless.md	provided no: provided no handler and no CODE sits between CODE and that generator
 Chapters/46_Effects--Stateless.md	share no: CODE and CODE share no base class
 Chapters/46_Effects--Stateless.md	takes no: and CODE takes no default argument
 Chapters/47_Effects--Stateless_in_Practice.md	already: CODE and CODE already share a signature
@@ -874,7 +873,6 @@ Solutions/46_Effects--Stateless/README.md	could: a caller could hand CODE to COD
 Solutions/46_Effects--Stateless/README.md	names the role: Each wrapper names the role this instance fills
 Solutions/46_Effects--Stateless/README.md	never: so the body never yields its CODE request
 Solutions/46_Effects--Stateless/README.md	nothing runs: Nothing Runs Yet shows that calling a generator function builds an Effect without running its body
-Solutions/46_Effects--Stateless/README.md	only: and only the annotation
 Solutions/46_Effects--Stateless/README.md	only: read both diagnostics and ask what the function has become once it loses its only CODE
 Solutions/46_Effects--Stateless/README.md	yield no: CODE in the yield channel means the function may yield no value of any type
 Solutions/47_Effects--Stateless_in_Practice/README.md	already: CODE is for a value you already have

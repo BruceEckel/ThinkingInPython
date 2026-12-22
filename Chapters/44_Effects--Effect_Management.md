@@ -1120,7 +1120,7 @@ One library supplies all three parts.
 encodes each Effect's dependencies and failures into the return type of every function that performs that Effect.
 A type checker verifies that each caller carries them forward.
 Leaving a declared dependency unbound is a type error.
-Calling an effectful function from one annotated as pure is a type error.
+Running an effectful function from one annotated as pure is a type error.
 Stateless therefore supplies tracking, interface separation,
 and delayed binding, the three properties of a full EMS,
 inside Python's existing type system.

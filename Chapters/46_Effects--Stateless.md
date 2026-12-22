@@ -285,7 +285,7 @@ the call to the built-in `print()` moves out of the function body and into `Cons
 so the code that answers the request decides where the greeting goes.
 
 `Depend[Need[Console], None]` declares the dependency.
-A caller now has two options: supply a `Console`,
+To run `greet()`, a caller now has two options: supply a `Console`,
 or declare `Need[Console]` in its own signature and pass the Ability to its caller.
 A caller that does neither fails the type check.
 
@@ -663,18 +663,18 @@ error[invalid-yield]: Yield expression type does not match annotation
 ```
 
 An annotation cannot declare a function pure while its body yields from an impure one.
-Compare that to `ask_tell.py` in [Effect Management](44_Effects--Effect_Management.md#effects-by-hand),
-where `greet(ask, tell)` takes its dependencies as arguments.
-There, an intermediate function is free to construct its own `Console` and perform an Effect that no signature declares and no check reports.
-Here, the signature and the body must agree.
+The type checker compares the annotation with what the body yields.
+A body that calls the built-in `print()` performs an Effect directly.
+[That Effect stays outside the check](47_Effects--Stateless_in_Practice.md#nothing-stops-an-undeclared-effect).
 
 ## Retrofitting an Effect
 
 A working program often gains an Effect late:
 a function deep in a call chain starts to write a log.
 The second exercise in [Effect Management](44_Effects--Effect_Management.md#exercises)
-has you add a `Log` Effect alongside `greet()` and count how many of the edited signatures use it.
-Here is that exercise in Stateless:
+makes that change to a program that passes its dependencies as parameters,
+and has you count how many of the signatures that declare the `Log` use it.
+Here is that change in Stateless:
 
 ```python
 # audit_log.py
@@ -1034,7 +1034,7 @@ but you cannot instantiate a `Protocol`,
 so each object has an implementation's static type.
 
 `console_protocol.py` is the form to write in production.
-Most listings in this chapter and the next use a concrete `Console`,
+Where this chapter's listings need a `Console`, most use a concrete class,
 because an interface adds an `as_type()` call wherever a listing passes an implementation directly to `supply()`.
 [Composing a Program](47_Effects--Stateless_in_Practice.md#composing-a-program)
 declares its dependencies as `Protocol`s and shows the annotation that replaces that call.
@@ -1084,7 +1084,7 @@ The handler answers the request with the first instance that `isinstance()` acce
 `greet()`'s body is the same in both runs.
 The type checker accepts both runs alike,
 because both bindings have the same type.
-Both instances need the `as_type(Console)` upcast,
+The listing upcasts both instances with `as_type(Console)`,
 because each one's static type is its own class, `Terminal` or `Capture`.
 
 Here Stateless lacks a check that ZIO performs.
@@ -1160,7 +1160,7 @@ a terminal in production, and a scripted one in a demo.
 Conventional DI meets that goal with a container.
 The container maps each type to the instance that satisfies it,
 and hands out those instances during execution.
-The simplest form is a service locator,
+The simplest container is a service locator,
 where a function body asks the container for what it needs:
 
 ```python
@@ -1204,8 +1204,8 @@ The DI registration key matches lookups and sets the type for which an instance 
 A call such as `register(Console, Recorder())` binds an implementation to the type the caller requests,
 as `as_type(Console)` does for `supply()`.
 `supply()` [reads each Ability from its argument's static type](#supplying-an-interface),
-so `supply(recorder)` is a `Handler[Need[Recorder]]`,
-and no `Need[Console]` matches it.
+so to the type checker `supply(recorder)` is a `Handler[Need[Recorder]]`,
+which leaves `greet()`'s `Need[Console]` in place.
 
 `DI_CONTAINER` holds instances of unrelated types.
 A `dict` gives every value the same type.
@@ -1215,6 +1215,9 @@ because an `object` is not a `T`.
 `Any` passes as a `T`, so the values are `Any`.
 `register()`'s signature therefore states the invariant that the container's type cannot express:
 the value under key `type[T]` is a `T`.
+The signature states that invariant and leaves it unenforced.
+The type checker accepts `register(Console, 42)`, because with `T` as `object`,
+both arguments fit the signature.
 
 `greet()`'s body matches `greeter.py`'s `greet()` line for line,
 apart from `console: Console = get(Console)` in place of `console = yield from need(Console)`.
@@ -1226,9 +1229,9 @@ The second, at `[2]`, succeeds because the binding now exists.
 The two calls are identical.
 No type records whether `register()` has run, so the type checker accepts both.
 
-DI meets its goal.
+The service locator meets DI's goal.
 The `Console` is swappable.
-But DI relocates a [side cause](44_Effects--Effect_Management.md#what-is-an-effect)
+But the service locator relocates a [side cause](44_Effects--Effect_Management.md#what-is-an-effect)
 rather than declaring one, so the type checker does not validate the dependency.
 
 Constructor injection is the stronger, more common form of DI,
@@ -1260,7 +1263,7 @@ Three consequences follow:
 
 2. Stateless bindings are per call rather than per process.
    DI usually holds one binding per type for the life of the program.
-   `supply()` binds for one execution of one Effect,
+   Each `supply()` call binds its instances for the function it wraps,
    so two bindings for the same type can be live at once.
    The screen and memory `Console`s in [When Two Implementations Match](#when-two-implementations-match)
    are two such bindings.
@@ -1268,8 +1271,8 @@ Three consequences follow:
    A typical DI container has one flat registry and no equivalent to [handler layering](#layering-handlers).
 
 3. Stateless Abilities appear in the function's type.
-   DI leaves that information in the function bodies.
-   You must read the implementation to learn what a DI function needs.
+   A service locator leaves that information in the function bodies.
+   You must read the implementation to learn what a function that calls `get()` needs.
    `holds()` declares `Need[Material] | Need[Nailer]` in its signature.
    A caller that does not supply them inherits both Abilities.
 
@@ -1277,8 +1280,8 @@ Three consequences follow:
 
 An Ability that every caller inherits is also a drawback.
 [Adding an Ability](#retrofitting-an-effect)
-such as `Need[Log]` to a working function changes the return type of every function above it.
-Under DI, the same change leaves every signature as it was.
+such as `Need[Log]` to a working function changes its return type and the return type of every function between it and the `supply()` call.
+With a service locator, the same change leaves every signature as it was.
 
 Type checking is the earliest practical time to discover a forgotten dependency,
 so the drawback concerns churn and coupling rather than correctness.
@@ -1335,7 +1338,7 @@ So the driver, rather than a `supply()`, answers `Async`.
 `report()` is not an `async def` and contains no `await`,
 yet its result comes from a coroutine.
 `wait()` yields the coroutine as a request, and the driver awaits it.
-Because the one `await` runs in the driver,
+Because the driver does the awaiting,
 neither `report()` nor anything that calls it needs `async`.
 
 ### `sleep()` Carries Two Abilities
@@ -1452,11 +1455,11 @@ Freezing prevents rebinding `waited`.
 
 `run()` starts an event loop and drives the Effect inside it.
 Its body is `return asyncio.run(run_async(effect))`.
-Building and tearing down that loop takes time,
-even for an Effect with no `Async` in it.
-On Windows, `run(success(42))` measured about 650 microseconds,
+[Building and tearing down that loop](47_Effects--Stateless_in_Practice.md#run-builds-a-loop-per-call)
+takes time, even for an Effect with no `Async` in it.
+On Windows, `run(success(42))` measured about 320 microseconds,
 more than four orders of magnitude above a plain function call.
-On Linux it measured about 75 microseconds.
+On Linux it measured about 35 microseconds.
 Each `run()` call takes that time, so you call `run()` once,
 at the outermost edge of a program.
 `test_nailer.py` starts a loop once per parametrized case,
@@ -1621,7 +1624,7 @@ and there it is the bare union `int | KeyError` rather than a wrapper object.
 
 For `Result`, you either rewrite the body to return an `Ok` or an `Err`,
 or wrap the function in [`@safe`](42_Functional--Error_Handling.md#turning-exceptions-into-results),
-which turns every exception into an `Err`.
+which turns every ordinary exception into an `Err`.
 `@throws` likewise leaves the body alone,
 but it specifies the exception types it lifts and puts them in the signature rather than in a returned wrapper.
 
@@ -1666,7 +1669,8 @@ def announce(
     console.print(f"{name}: {value}")
 ```
 
-If you drop the `KeyError` from the annotation,
+If you change the annotation to `Depend[Need[Console], None]`,
+whose error channel is empty,
 `ty` reports an `invalid-yield` at the `yield from score(name)` line,
 as it does for an undeclared Ability.
 Every function on the path must declare the `KeyError`.
@@ -1756,7 +1760,8 @@ or a `KeyError` that reports the missing score.
 A raised `KeyError` is a failure.
 A returned `KeyError` is data.
 
-With the error in the result, every caller must match on it.
+With the error in the result,
+a caller must narrow the value to an `int` before using it as a number.
 If you drop the `match` and use `value` as a number,
 the type checker reports an error:
 
@@ -1885,7 +1890,7 @@ An ordinary `try`/`except` can also catch a declared failure.
 It differs from `catch()` in what the signature then declares and in where it works.
 `run()` throws a failure back into the generator,
 so a `try`/`except` around a `yield from` catches it,
-provided no handler sits between `run()` and that generator.
+provided no handler and no `catch()` sits between `run()` and that generator.
 The generator yields the exception as a value,
 `run()` receives it and calls the generator's `throw()` method,
 and `throw()` raises the exception at the [innermost suspended `yield`](45_Effects--Generators.md#throw-and-close-reach-the-innermost-generator).
@@ -1968,6 +1973,12 @@ Its `catch()` still works, because `catch()` matches the yielded value.
 The `except` clause in `guarded()` relies on the driver to throw the error back in,
 and the `Handler` that `supply()` puts between them passes the error outward.
 
+A `catch()` that names a different error type passes the `KeyError` outward as the `Handler` does.
+With `catch(ValueError)(guarded)`,
+the driver's `throw()` raises the error in the stack frame of the `catch()` wrapper.
+`guarded()` stays suspended at its `yield from`,
+and the `KeyError` propagates out of `run()`.
+
 ## Emptying the Channels
 
 A channel empties in one of three ways,
@@ -2010,8 +2021,8 @@ which Python does with or without the Effect type.
 So the two channels guarantee different things.
 You must resolve a dependency before anything runs,
 while a declared failure stays in the type until you choose where to handle it.
-The type checker checks both declarations.
-Forgetting to declare either is a type error.
+The type checker compares both declarations with what the function yields.
+Leaving out an Ability or a failure that a `yield from` relays is a type error.
 
 Every Ability in this chapter comes from the library.
 [Stateless in Practice](47_Effects--Stateless_in_Practice.md)
@@ -2027,7 +2038,7 @@ Try each exercise before opening its [solution](../Solutions/46_Effects--Statele
     and confirm `ask_and_greet()` stays unchanged between them.
 2.  Take `undeclared_need.py`, remove the `# type: ignore`,
     and run `ty check` on it.
-    Fix the error by changing only the annotation,
+    Fix the error in the annotation and leave the body as it is,
     then check what `greet_all()`'s callers must now declare.
 3.  Apply `reveal_type()` to `catch(ValueError)(one_unhandled)` and run `ty check`.
     Explain why its result type differs from `all_handled()`'s result type,
@@ -2047,7 +2058,7 @@ Try each exercise before opening its [solution](../Solutions/46_Effects--Statele
     Run it against `greeter.py`'s `greet()`,
     whose `Console` constructs with no arguments,
     and confirm the greeting prints.
-    Then declare a second Ability and request that one too,
+    Then define a second dependency class and request it too,
     and report which requests your handler answered at runtime and which ones the type checker believes it answered.
     Account for the difference,
     using `handle()`'s `t = get_origin(t) or t` as the evidence.
@@ -2059,7 +2070,8 @@ Try each exercise before opening its [solution](../Solutions/46_Effects--Statele
     and instead remove the `yield from` in front of `need(Console)` in `greeter.py`'s `greet()`.
     This time the type checker produces two diagnostics.
     Explain what each one catches,
-    and why the checker catches assigning a dropped request but not discarding one.
+    and why the type checker reports a dropped request when the body uses its value,
+    and accepts one that the body discards.
 8.  Build a registry of Effects:
     a `dict[str, Success[None]]` that maps each of two names to `supply(Console())(greet)(name)`.
     Run every entry, then run every entry a second time,

@@ -51,9 +51,9 @@ Chapters/40_Functional--Foundations.md	[conj] key .. is: A dictionary key, a cac
 Chapters/41_Functional--Toolkits.md	[relcl] CODE .. calls: The CODE that CODE supplies for CODE calls your CODE, then calls CODE too when CODE returns CODE.
 Chapters/42_Functional--Error_Handling.md	[prep] prints .. paths: The listing prints with CODE, which renders the message and the notes and leaves out the file paths a full traceback carries.
 Chapters/44_Effects--Effect_Management.md	[prep] Which .. applies: Which of the three conversions from Converting Effectful to Pure applies to the exceptions, and which technique from Effects by Hand applies to the rest?
-Chapters/46_Effects--Stateless.md	[advmod,cc,conj] one .. believes: Then declare a second Ability and request that one too, and report which requests your handler answered at runtime and which ones the type checker believes it answered.
 Chapters/46_Effects--Stateless.md	[cc,conj,dobj,prep] Supply .. stays: Supply a scripted CODE in a test and a real one in a demo, and confirm CODE stays unchanged between them.
 Chapters/46_Effects--Stateless.md	[relcl] Effect .. answers: An Effect that uses a CODE yields a CODE to request one, and CODE answers that request with a CODE.
+Chapters/46_Effects--Stateless.md	[relcl] report .. believes: Then define a second dependency class and request it too, and report which requests your handler answered at runtime and which ones the type checker believes it answered.
 Chapters/47_Effects--Stateless_in_Practice.md	[cc,conj,dobj,xcomp] Change .. stays: Change CODE to use a CODE instead of a CODE, and confirm CODE stays unchanged.
 Solutions/02_Foundations--Tour/README.md	[conj,prep] division .. is: C and Java truncate integer division toward zero, so their integer CODE is CODE and CODE is CODE.
 Solutions/07_Foundations--Classes/README.md	[advmod,cc,conj] CODE .. add: Define CODE first and print one object and a list, then add CODE and print both again.

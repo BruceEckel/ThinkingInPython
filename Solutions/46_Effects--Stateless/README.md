@@ -127,7 +127,7 @@ a different design, a detail, or an equivalent alternative.
 
 > Take `undeclared_need.py`, remove the `# type: ignore`,
 > and run `ty check` on it.
-> Fix the error by changing only the annotation,
+> Fix the error in the annotation and leave the body as it is,
 > then check what `greet_all()`'s callers must now declare.
 
 <details>
@@ -163,7 +163,7 @@ def greet_all(names: list[str]) -> Depend[
 <details>
 <summary>Done when</summary>
 
-`uv run ty check` passes on your file with the `# type: ignore` gone and only the annotation of `greet_all()` changed,
+`uv run ty check` passes on your file with the `# type: ignore` gone and the body of `greet_all()` unchanged,
 and running it with a `Console` supplied prints `Hello, Alice!` and `Hello, Bob!`.
 The type checker reports an `invalid-argument-type` for a call that hands `greet_all()` to `run()` with no `Console` supplied.
 
@@ -190,7 +190,7 @@ an Effect with empty Ability and error channels and a `None` result.
 `Never` in the yield channel means the function may yield no value of any type,
 so the `Need[Console]` that `yield from greet(name)` relays contradicts the annotation.
 
-The fix is the annotation, and only the annotation:
+The fix changes the annotation and leaves the body as it was:
 
 ```python
 # exercise_2.py
@@ -362,7 +362,8 @@ and the return type becomes `str | ValueError`.
 A caller needing a bare `str` has one case left to handle.
 
 Both functions have handled every error `read_score()` declares.
-Only `all_handled()` has turned what it caught into a result.
+`all_handled()` turns each error it catches into a `str`.
+The wrapped `one_unhandled()` returns the `ValueError` as `catch()` caught it.
 `catch()` turns a failure into a value,
 and a `match` turns that value into a result.
 Skipping the `match` leaves the caught error in the return type.
@@ -620,7 +621,7 @@ a different design, a detail, or an equivalent alternative.
 > Run it against `greeter.py`'s `greet()`,
 > whose `Console` constructs with no arguments,
 > and confirm the greeting prints.
-> Then declare a second Ability and request that one too,
+> Then define a second dependency class and request it too,
 > and report which requests your handler answered at runtime and which ones the type checker believes it answered.
 > Account for the difference,
 > using `handle()`'s `t = get_origin(t) or t` as the evidence.
@@ -753,7 +754,8 @@ and leaves `Need[Clock]` in place.
 
 `handle()` and the type checker are each right about what they describe.
 `isinstance()` cannot test a type argument.
-`Need[Clock]` and `Need[Console]` are the same runtime class.
+At runtime a `Need[Clock]` request and a `Need[Console]` request are instances of one class,
+`Need`.
 The two requests differ in their `t` field, which `default()` prints,
 but `handle()`'s `isinstance(ability, Need)` test accepts both.
 The annotation holds the type argument, and the type checker reads it there.
@@ -778,7 +780,8 @@ a different design, a detail, or an equivalent alternative.
 > and instead remove the `yield from` in front of `need(Console)` in `greeter.py`'s `greet()`.
 > This time the type checker produces two diagnostics.
 > Explain what each one catches,
-> and why the checker catches assigning a dropped request but not discarding one.
+> and why the type checker reports a dropped request when the body uses its value,
+> and accepts one that the body discards.
 
 <details>
 <summary>Where to look</summary>
@@ -795,7 +798,7 @@ and whether the next line uses the dropped value.
 <details>
 <summary>Done when</summary>
 
-for the first deletion your record shows `ty check` and `ruff check` silent and the script printing `['greeted Alice', 'greeted Bob']` with no greetings,
+for the first deletion your record shows `ty check` and `ruff check` passing and the script printing `['greeted Alice', 'greeted Bob']` with no greetings,
 and for the second it shows `invalid-implicit-return` and `missing-attribute`.
 You can say which line makes the second break visible to the type checker.
 
@@ -880,8 +883,9 @@ so the type checker checks that statement alone and accepts it.
 Assigning `need(Console)` binds a generator to `console`,
 and the next line calls `print()` on it as if it were a `Console`.
 The type checker checks that call and rejects it.
-A type checker verifies how a program uses its values,
-so an unused value goes unchecked.
+A type checker verifies how a program uses its values.
+`ty` warns about a discarded coroutine, as `unused-coroutine`,
+and accepts a discarded generator.
 
 Before you move on, name what separates your attempt from this one:
 a different design, a detail, or an equivalent alternative.
@@ -1011,10 +1015,10 @@ Because a function can build a fresh Effect again and again,
 `retry()` takes a schedule and returns a decorator of type `Callable[P, Effect[...]] -> Callable[P, Effect[...]]` rather than a function of type `Effect[...] -> Effect[...]`.
 Retrying means running the same work more than once.
 An Effect supplies one run.
-By the time the first attempt fails,
-that attempt has run the generator to its end,
-and a finished generator stays finished.
-`retry()` needs a fresh Effect per attempt,
+When an attempt fails, `retry()` discards that attempt's generator,
+suspended where it yielded the failure.
+A generator cannot start again from its first line,
+so `retry()` needs a fresh Effect per attempt,
 and the function that builds the Effect supplies one on each call.
 So `retry()` decorates the function, calls it once per attempt,
 and hands back a function that takes the decorated function's arguments.
@@ -1023,7 +1027,8 @@ The Effect the returned function builds has a wider type.
 [`retry()`](../../Chapters/47_Effects--Stateless_in_Practice.md#retry-and-a-flaky-database)
 adds `Need[Time]` and `Async` for the sleeps between attempts and replaces the error with a `RetryError`.
 
-The same reasoning explains [`repeat()` and `memoize()`](../../Chapters/47_Effects--Stateless_in_Practice.md#repeat-and-memoize).
+The same reasoning explains [`repeat()`](../../Chapters/47_Effects--Stateless_in_Practice.md#repeat-and-memoize),
+which builds a fresh Effect for each repetition.
 It also explains the mistake in storing Effects in a registry, a queue,
 or a cache.
 A stored Effect works on its first run and silently returns `None` on its second.
