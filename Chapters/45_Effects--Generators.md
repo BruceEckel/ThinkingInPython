@@ -2476,6 +2476,14 @@ so a caller that awaits that function suspends at its own `await` and must be `a
 [The Driver You Already Use](#the-driver-you-already-use) states the result:
 every awaiting caller is `async` in turn.
 
+Python calls the object that an `async def` call returns a coroutine.
+That object keeps PEP 255's restriction as well:
+an `await` that suspends it hands control back to the event loop that resumed it.
+In Peters's terms, an `async def` coroutine is half a coroutine,
+with the event loop as its driver.
+A full coroutine is the kind that Conway and Peters describe,
+free to resume any other.
+
 A driver does for a generator what a native handler does for a function that requests an Effect.
 The handler receives the request and a [continuation](44_Effects--Effect_Management.md#continuations),
 the rest of the computation from the request forward.
