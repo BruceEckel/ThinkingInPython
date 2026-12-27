@@ -217,6 +217,8 @@ Resuming several times needs a separate copy of the suspended state for each res
 Python cannot copy a generator.
 `copy.copy()` on a suspended generator raises `TypeError`.
 A generator is therefore a *one-shot continuation*.
+A table in [The Restriction Behind the Driver](#the-restriction-behind-the-driver)
+compares a suspended generator with a native Effect system's continuation.
 
 Calling a generator function creates the generator.
 The generator body runs later, one `yield` at a time,
@@ -2427,6 +2429,17 @@ In May 1999, two years before PEP 255,
 Tim Peters called generators "half a coroutine" on python-dev.
 Coroutines, he wrote, are "equal partners," each free to resume any other,
 while a generator returns control to its caller.
+
+The table compares a generator with a full coroutine:
+
+| Question | Generator | Full coroutine |
+|---|---|---|
+| What does it keep while suspended? | Its position and its locals | Its position and its locals |
+| Where does control go when it suspends? | Back to the code that resumed it | To any other coroutine |
+| Who resumes it? | The driver, the code that calls `next()` or `send()` | Any other coroutine |
+| What does CPython preserve at a suspension? | One execution frame | In 2001, the execution frame and part of the C stack |
+
+The first row is the half of a coroutine that a generator keeps.
 
 PEP 342, written in 2005, kept PEP 255's restriction and added the send channel,
 adopted in Python 2.5 (2006).
